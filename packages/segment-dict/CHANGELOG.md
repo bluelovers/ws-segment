@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.215](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.214...segment-dict@2.3.215) (2026-11-21)
+
+
+
+### ⚙️　Continuous Integration
+
+* **build:** 優化版本同步機制並移除動態 require ([8336629](https://github.com/bluelovers/ws-segment/commit/833662919491f15e29427882a1e4e367c9a2fd12))
+
+
+### ♻️　Chores
+
+* sync version ([b2cf8eb](https://github.com/bluelovers/ws-segment/commit/b2cf8eba96fa9431fe575fb7efe6172ac799274c))
+* sync version ([057ae76](https://github.com/bluelovers/ws-segment/commit/057ae76d47855d51ca2b07edb67cee609601f97e))
+
+
 ## [2.3.214](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.213...segment-dict@2.3.214) (2026-10-14)
 
 **Note:** Version bump only for package segment-dict

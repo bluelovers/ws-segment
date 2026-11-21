@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.31](https://github.com/bluelovers/ws-segment/compare/@novel-segment/pretty-diff@1.0.30...@novel-segment/pretty-diff@1.0.31) (2026-11-21)
+
+
+
+### 🛠　Build System
+
+* **deps:** 更新多個依賴套件版本並優化工作區配置 ([95b2b0a](https://github.com/bluelovers/ws-segment/commit/95b2b0ae2e3f2d36ded0de1a2d3b5af73af866bd))
+
+
 ## [1.0.30](https://github.com/bluelovers/ws-segment/compare/@novel-segment/pretty-diff@1.0.29...@novel-segment/pretty-diff@1.0.30) (2026-10-14)
 
 **Note:** Version bump only for package @novel-segment/pretty-diff

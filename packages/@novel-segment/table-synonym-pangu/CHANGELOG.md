@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.27](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-synonym-pangu@1.0.26...@novel-segment/table-synonym-pangu@1.0.27) (2026-11-21)
+
+
+
+### 🛠　Build System
+
+* **deps:** 更新多個依賴套件版本並優化工作區配置 ([95b2b0a](https://github.com/bluelovers/ws-segment/commit/95b2b0ae2e3f2d36ded0de1a2d3b5af73af866bd))
+
+
 ## [1.0.26](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-synonym-pangu@1.0.25...@novel-segment/table-synonym-pangu@1.0.26) (2026-10-14)
 
 **Note:** Version bump only for package @novel-segment/table-synonym-pangu
