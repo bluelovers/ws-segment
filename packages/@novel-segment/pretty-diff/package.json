@@ -121,13 +121,13 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@lazy-cjk/zh-convert": "^1.0.58",
+    "@lazy-cjk/zh-convert": "^2.0.0",
     "@novel-segment/stringify": "^1.0.20",
     "@novel-segment/types": "^1.0.15",
     "crlf-normalize": "^1.0.26",
     "debug-color2": "^1.3.2",
     "diff": "^9.0.0",
-    "ts-type": "^3.0.18"
+    "ts-type": "^3.0.19"
   },
   "publishConfig": {
     "access": "public"

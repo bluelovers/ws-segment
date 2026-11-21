@@ -44,8 +44,8 @@
   "dependencies": {
     "@bluelovers/string-natural-compare": "^2.0.17",
     "@lazy-cjk/fullhalf": "^1.0.4",
-    "@lazy-cjk/zh-slugify": "^1.0.96",
-    "regexp-helper": "^1.0.46",
+    "@lazy-cjk/zh-slugify": "^2.0.0",
+    "regexp-helper": "^2.0.0",
     "tslib": ">=2"
   },
   "peerDependencies": {

@@ -21,13 +21,14 @@ saveWorkspaceProtocol: false
 preferWorkspacePackages: true
 
 minimumReleaseAgeExclude:
-  - '@types/node@26.5.0'
-  - '@lazy-num/sum@3.0.0'
-  - '@lazy-random/df-sum@3.0.0'
-  - '@lazy-random/distributions@4.0.0'
-  - '@lazy-random/preset-seedrandom@3.0.0'
-  - '@lazy-random/random-core@4.0.0'
-  - random-extra@7.0.0
+  - '@types/node'
+  - '@lazy-num/sum'
+  - '@lazy-random/df-sum'
+  - '@lazy-random/distributions'
+  - '@lazy-random/preset-seedrandom'
+  - '@lazy-random/random-core'
+  - random-extra
+  - undici-types
 
 allowBuilds:
   '@parcel/watcher': true

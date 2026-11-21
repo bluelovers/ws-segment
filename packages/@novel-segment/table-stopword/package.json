@@ -125,7 +125,7 @@
     "@novel-segment/table-core-abstract": "^1.0.27",
     "@novel-segment/table-line": "^1.0.26",
     "@novel-segment/types": "^1.0.15",
-    "ts-type": "^3.0.18"
+    "ts-type": "^3.0.19"
   },
   "publishConfig": {
     "access": "public"
