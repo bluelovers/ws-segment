@@ -23,8 +23,12 @@
     "test:jest:coverage": "pnpm run test:jest -- --coverage",
     "test:jest:snapshot": "pnpm run test:jest -- -u",
     "test:node": "tsx --test --test-update-snapshots **/*.node-spec.ts **/*.node-test.ts **/*.spec.ts **/*.test.ts",
+    "test:node:bin": "tsx --test --test-update-snapshots --",
+    "test:node:bin:coverage": "node --run test:node:bin -- --experimental-test-coverage --",
     "test:snapshot": "pnpm run test -- -u",
     "test:tsc": "tsc --noEmit & echo typescript check done",
+    "test:tsc:all": "node --run test:tsc && node --run test:tsc:sub",
+    "test:tsc:sub": "cd test && tsc --noEmit & echo Type checking completed (test)",
     "test:tsd": "ynpx tsd",
     "npm:publish": "npm publish",
     "preversion": "pnpm run test",
@@ -37,11 +41,11 @@
     "now-build:install": "pnpm add novel-segment vercel",
     "now-build:run": "node ./build.js",
     "now-deploy": "pnpm run now-build:run && ynpx vercel deploy",
-    "vercel-login": "vercel login",
     "sort-package-json": "yarn-tool sort",
     "tsc:default": "tsc -p tsconfig.json",
     "tsc:esm": "tsc -p tsconfig.esm.json",
-    "tsc:showConfig": "ynpx get-current-tsconfig -p"
+    "tsc:showConfig": "ynpx get-current-tsconfig -p",
+    "vercel-login": "vercel login"
   },
   "dependencies": {
     "@lazy-cjk/zh-convert": "^2.0.0",
@@ -57,7 +61,7 @@
     "@types/fs-extra": "*"
   },
   "peerDependencies": {
-    "novel-segment": "^2.7.125",
+    "novel-segment": "^2.7.126",
     "vercel": "<38 >=37.14.0"
   },
   "engines": {
