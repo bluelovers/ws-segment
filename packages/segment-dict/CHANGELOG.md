@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.216](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.215...segment-dict@2.3.216) (2026-11-23)
+
+
+
+### ♻️　Chores
+
+* sync version ([91bd806](https://github.com/bluelovers/ws-segment/commit/91bd80692f77c0aac31497c3b7327c30e971da73))
+* **dict:** save dict before new version ([4516588](https://github.com/bluelovers/ws-segment/commit/451658841174d170adad3dd0bbc0c7b372003efb))
+* **segment-dict:** 更新分詞字典內容 ([abcc6b9](https://github.com/bluelovers/ws-segment/commit/abcc6b968d8dedc088d7ff151b93c32267231474))
+
+
 ## [2.3.215](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.214...segment-dict@2.3.215) (2026-11-21)
 
 

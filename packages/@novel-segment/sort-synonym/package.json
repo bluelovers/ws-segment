@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/sort-synonym",
-  "version": "1.0.30",
+  "version": "1.0.31",
   "description": "",
   "keywords": [
     "NLP",
@@ -121,10 +121,10 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/loader-line": "^1.0.37",
-    "@novel-segment/types": "^1.0.15",
+    "@novel-segment/loader-line": "^1.0.38",
+    "@novel-segment/types": "^1.0.16",
     "@novel-segment/util": "^1.0.82",
-    "@novel-segment/util-compare": "^1.0.30",
+    "@novel-segment/util-compare": "^1.0.31",
     "array-hyper-unique": "^2.1.10"
   },
   "publishConfig": {

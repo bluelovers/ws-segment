@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.88](https://github.com/bluelovers/ws-segment/compare/@novel-segment/api-server@1.0.87...@novel-segment/api-server@1.0.88) (2026-11-23)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([b6cb7fc](https://github.com/bluelovers/ws-segment/commit/b6cb7fce442bd9a8f5093209bf0f0cb8350d4eef))
+
+
 ## [1.0.87](https://github.com/bluelovers/ws-segment/compare/@novel-segment/api-server@1.0.86...@novel-segment/api-server@1.0.87) (2026-11-21)
 
 
