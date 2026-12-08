@@ -111,6 +111,7 @@
     "tslib": ">=2"
   },
   "devDependencies": {
+    "@novel-segment/postag": "^1.0.33",
     "@novel-segment/sort-dict-table": "^1.0.35",
     "@novel-segment/sort-synonym": "^1.0.31"
   },
