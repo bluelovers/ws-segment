@@ -13,6 +13,7 @@
 
 import Promise = require('bluebird');
 import { outputFile, appendFile, writeFile } from "fs-extra";
+// @ts-ignore
 import { POSTAG } from '@novel-segment/postag/lib/postag/ids';
 import { zhRegExp } from 'regexp-cjk';
 import { load, parseLine, stringifyLine, serialize } from '@novel-segment/loader-line';
@@ -428,10 +429,12 @@ Promise
 				bool = true;
 			}
 
+			let re = zhRegExp.create(/㴑|朔|泝|溯|硕|碩|遡/u);
+
 			// 過濾包含特定字元的詞條（如「致」與「緻」）
 			// Filter words containing specific characters (like 致 and 緻)
 			if (1 && !bool
-				&& zhRegExp.create(/比|批/u).test(w)
+				&& re.test(w)
 			)
 			{
 				bool = true;
