@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.31](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-dict@1.0.30...@novel-segment/table-dict@1.0.31) (2026-12-09)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化 TypeScript 導入方式與調整編譯配置 ([f0f6705](https://github.com/bluelovers/ws-segment/commit/f0f67054ae7c01ef154fbeffdab08b191882bbae))
+
+
+### 🛠　Build System
+
+* update build ([cd8baba](https://github.com/bluelovers/ws-segment/commit/cd8baba6f720ee34bc1a57fba214d509c47a25e1))
+
+
+### ♻️　Chores
+
+* **deps:** 更新依賴項版本與新增測試指令 ([d10d5de](https://github.com/bluelovers/ws-segment/commit/d10d5ded6dec116d46ec0c87a882af8d6fcdd9f2))
+
+
+### 🔖　Miscellaneous
+
+* . ([a5c4520](https://github.com/bluelovers/ws-segment/commit/a5c45208dd6a3c0c25d21d227694469be4a45269))
+
+
 ## [1.0.30](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-dict@1.0.29...@novel-segment/table-dict@1.0.30) (2026-11-23)
 
 **Note:** Version bump only for package @novel-segment/table-dict

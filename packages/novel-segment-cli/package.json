@@ -1,6 +1,6 @@
 {
   "name": "novel-segment-cli",
-  "version": "1.1.145",
+  "version": "1.1.146",
   "description": "cli & lazy version for novel-segment 修正常見簡轉繁時難以處理的字詞",
   "homepage": "https://github.com/bluelovers/ws-segment/tree/master/packages/novel-segment-cli#readme",
   "bugs": {
@@ -60,7 +60,7 @@
     "iconv-jschardet": "^2.0.41",
     "lazy-cacache": "^3.0.2",
     "lodash": "^4.18.1",
-    "novel-segment": "^2.7.127",
+    "novel-segment": "^2.7.128",
     "pkg-up": "<4 >=3.1.0",
     "prettyuse": "^0.0.0",
     "ts-type": "^3.0.24",

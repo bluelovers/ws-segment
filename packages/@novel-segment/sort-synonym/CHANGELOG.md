@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.32](https://github.com/bluelovers/ws-segment/compare/@novel-segment/sort-synonym@1.0.31...@novel-segment/sort-synonym@1.0.32) (2026-12-09)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([a5c4520](https://github.com/bluelovers/ws-segment/commit/a5c45208dd6a3c0c25d21d227694469be4a45269))
+
+
 ## [1.0.31](https://github.com/bluelovers/ws-segment/compare/@novel-segment/sort-synonym@1.0.30...@novel-segment/sort-synonym@1.0.31) (2026-11-23)
 
 **Note:** Version bump only for package @novel-segment/sort-synonym

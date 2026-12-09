@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.32](https://github.com/bluelovers/ws-segment/compare/@novel-segment/util-compare@1.0.31...@novel-segment/util-compare@1.0.32) (2026-12-09)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化 TypeScript 導入方式與調整編譯配置 ([f0f6705](https://github.com/bluelovers/ws-segment/commit/f0f67054ae7c01ef154fbeffdab08b191882bbae))
+
+
+### 🛠　Build System
+
+* update build ([cd8baba](https://github.com/bluelovers/ws-segment/commit/cd8baba6f720ee34bc1a57fba214d509c47a25e1))
+
+
 ## [1.0.31](https://github.com/bluelovers/ws-segment/compare/@novel-segment/util-compare@1.0.30...@novel-segment/util-compare@1.0.31) (2026-11-23)
 
 

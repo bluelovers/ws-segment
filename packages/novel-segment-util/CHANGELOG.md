@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.83](https://github.com/bluelovers/ws-segment/compare/@novel-segment/util@1.0.82...@novel-segment/util@1.0.83) (2026-12-09)
+
+
+
+### ♻️　Chores
+
+* **deps:** 更新依賴項版本與新增測試指令 ([d10d5de](https://github.com/bluelovers/ws-segment/commit/d10d5ded6dec116d46ec0c87a882af8d6fcdd9f2))
+
+
 ## [1.0.82](https://github.com/bluelovers/ws-segment/compare/@novel-segment/util@1.0.81...@novel-segment/util@1.0.82) (2026-11-21)
 
 

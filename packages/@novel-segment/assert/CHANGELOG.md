@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.16](https://github.com/bluelovers/ws-segment/compare/@novel-segment/assert@1.0.15...@novel-segment/assert@1.0.16) (2026-12-09)
+
+
+
+### 🛠　Build System
+
+* update build ([cd8baba](https://github.com/bluelovers/ws-segment/commit/cd8baba6f720ee34bc1a57fba214d509c47a25e1))
+
+
 ## [1.0.15](https://github.com/bluelovers/ws-segment/compare/@novel-segment/assert@1.0.14...@novel-segment/assert@1.0.15) (2026-11-23)
 
 

@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.3.217](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.216...segment-dict@2.3.217) (2026-12-09)
+
+
+
+### 📦　Code Refactoring
+
+* **dict:** 㴑|朔|泝|溯|硕|碩|遡 ([995a761](https://github.com/bluelovers/ws-segment/commit/995a7614fbe522b1cae28f037de07156f985d7e8))
+
+
+### ♻️　Chores
+
+* sync version ([d4e3536](https://github.com/bluelovers/ws-segment/commit/d4e35369a83461f7cca792f78447e5afd5e89e48))
+* sync version ([e787e42](https://github.com/bluelovers/ws-segment/commit/e787e42d283eac30f287a1f9277edd929526c228))
+* sync version ([f68bb40](https://github.com/bluelovers/ws-segment/commit/f68bb4012e13e081f726e3660034f8519ea5d4d6))
+* **deps:** 更新依賴項版本與新增測試指令 ([d10d5de](https://github.com/bluelovers/ws-segment/commit/d10d5ded6dec116d46ec0c87a882af8d6fcdd9f2))
+* **dict:** save dict before new version ([868c809](https://github.com/bluelovers/ws-segment/commit/868c809a1ee9ea5e1a74581f4e61ea50a9edf0a0))
+
+
+### 🔖　Miscellaneous
+
+* . ([a5c4520](https://github.com/bluelovers/ws-segment/commit/a5c45208dd6a3c0c25d21d227694469be4a45269))
+
+
 ## [2.3.216](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.215...segment-dict@2.3.216) (2026-11-23)
 
 

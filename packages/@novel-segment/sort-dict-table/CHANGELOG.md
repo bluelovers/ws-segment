@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.36](https://github.com/bluelovers/ws-segment/compare/@novel-segment/sort-dict-table@1.0.35...@novel-segment/sort-dict-table@1.0.36) (2026-12-09)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化 TypeScript 導入方式與調整編譯配置 ([f0f6705](https://github.com/bluelovers/ws-segment/commit/f0f67054ae7c01ef154fbeffdab08b191882bbae))
+
+
+### 🛠　Build System
+
+* update build ([cd8baba](https://github.com/bluelovers/ws-segment/commit/cd8baba6f720ee34bc1a57fba214d509c47a25e1))
+
+
+### 🔖　Miscellaneous
+
+* . ([a5c4520](https://github.com/bluelovers/ws-segment/commit/a5c45208dd6a3c0c25d21d227694469be4a45269))
+
+
 ## [1.0.35](https://github.com/bluelovers/ws-segment/compare/@novel-segment/sort-dict-table@1.0.34...@novel-segment/sort-dict-table@1.0.35) (2026-11-23)
 
 **Note:** Version bump only for package @novel-segment/sort-dict-table
