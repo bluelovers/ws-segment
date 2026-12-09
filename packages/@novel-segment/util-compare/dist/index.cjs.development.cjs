@@ -2,7 +2,7 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-var index = require('@novel-segment/loaders/segment/index');
+var segment = require('@novel-segment/loaders/segment');
 var loaderLine = require('@novel-segment/loader-line');
 var arrayHyperUnique = require('array-hyper-unique');
 
@@ -89,7 +89,7 @@ function handleDictLines(lines, fn, options) {
 function loadDictFile(file, fn, options) {
   options = options || {};
   // @ts-ignore
-  const parseFn = options.parseFn = options.parseFn || index.parseLine;
+  const parseFn = options.parseFn = options.parseFn || segment.parseLine;
   return loaderLine.load(file).then(function (b) {
     return handleDictLines(b, fn, {
       parseFn

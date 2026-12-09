@@ -5,7 +5,7 @@ Object.defineProperty(exports, '__esModule', { value: true });
 var utilCompare = require('@novel-segment/util-compare');
 var loaderLine = require('@novel-segment/loader-line');
 var util = require('@novel-segment/util');
-var index = require('@novel-segment/loaders/segment/index');
+var segment = require('@novel-segment/loaders/segment');
 
 /**
  * 排序字典行
@@ -35,7 +35,7 @@ function sortLines(lines, file, options) {
     return true;
   }, {
     // @ts-ignore
-    parseFn: index.parseLine
+    parseFn: segment.parseLine
   });
   return SortList(list);
 }

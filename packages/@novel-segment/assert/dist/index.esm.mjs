@@ -14,14 +14,14 @@ function _lazyMatchCore(e, t, n = {}) {
   let r = null;
   const {firstOne: o} = _handleLazyMatchOptions(n), a = [];
   let c = t.every(function(t, n, c) {
-    let i = -1, l = r;
+    let l = -1, i = r;
     return null == r && (r = -1), Array.isArray(t) ? o ? t.some(function(t) {
-      let n = e.indexOf(t, l);
-      if (n > -1 && n > r) return i = n, !0;
-    }) : i = t.reduce(function(t, n) {
-      let o = e.indexOf(n, l);
+      let n = e.indexOf(t, i);
+      if (n > -1 && n > r) return l = n, !0;
+    }) : l = t.reduce(function(t, n) {
+      let o = e.indexOf(n, i);
       return o > -1 && o > r ? -1 == t ? o : Math.min(o, t) : t;
-    }, -1) : i = e.indexOf(t, l), i > -1 && i > r ? (r = i, !0) : (a.push(Array.isArray(t) ? t.join("/") : t), 
+    }, -1) : l = e.indexOf(t, i), l > -1 && l > r ? (r = l, !0) : (a.push(Array.isArray(t) ? t.join("/") : t), 
     !1);
   });
   return -1 === r && (c = !1), {
@@ -60,11 +60,10 @@ function _lazyMatchSynonym001Core(e, t, n = {}) {
     let n = r;
     null == r && (r = -1);
     let a = -1, c = null;
-    var i;
     return Array.isArray(t) ? t.some(t => {
       let r = e.indexOf(t, n);
       if (r > -1) return a = r, c = t, !0;
-    }) : (a = e.indexOf(t, n), c = t), a > -1 && a >= r ? (r = a + ((null === (i = c) || void 0 === i ? void 0 : i.length) || 0), 
+    }) : (a = e.indexOf(t, n), c = t), a > -1 && a >= r ? (r = a + ((null == c ? void 0 : c.length) || 0), 
     !0) : (o.push(Array.isArray(t) ? t.join("/") : t), !1);
   });
   return -1 === r && (a = !1), {
@@ -107,14 +106,14 @@ function _lazyMatchNotCore(e, t, n = {}) {
   let r = null;
   const {firstOne: o} = _handleLazyMatchOptions(n), a = [];
   let c = t.every(function(t, n, c) {
-    let i = -1, l = r;
+    let l = -1, i = r;
     return null == r && (r = -1), Array.isArray(t) ? o ? t.some(function(t) {
-      let n = e.indexOf(t, l);
-      if (n > -1 && n > r) return i = n, !0;
-    }) : i = t.reduce(function(t, n) {
-      let o = e.indexOf(n, l);
+      let n = e.indexOf(t, i);
+      if (n > -1 && n > r) return l = n, !0;
+    }) : l = t.reduce(function(t, n) {
+      let o = e.indexOf(n, i);
       return o > -1 && o > r ? -1 == t ? o : Math.min(o, t) : t;
-    }, -1) : i = e.indexOf(t, l), !(i > -1 && (r = i, a.push(Array.isArray(t) ? t.join("/") : t), 
+    }, -1) : l = e.indexOf(t, i), !(l > -1 && (r = l, a.push(Array.isArray(t) ? t.join("/") : t), 
     1));
   });
   return -1 === r && (c = !0), {

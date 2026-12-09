@@ -1,4 +1,4 @@
-import { parseLine as n } from "@novel-segment/loaders/segment/index";
+import { parseLine as n } from "@novel-segment/loaders/segment";
 
 import { load as e } from "@novel-segment/loader-line";
 

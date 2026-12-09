@@ -2,7 +2,7 @@
 
 Object.defineProperty(exports, '__esModule', { value: true });
 
-var index = require('@novel-segment/loaders/segment/index');
+var segment = require('@novel-segment/loaders/segment');
 var list = require('@lazy-cjk/zh-table-list/list');
 var tableCoreAbstract = require('@novel-segment/table-core-abstract');
 
@@ -272,7 +272,7 @@ class TableDict extends tableCoreAbstract.AbstractTableDictCore {
       p,
       f
     }]) {
-      let line = index.stringifyLine([w, p, f]);
+      let line = segment.stringifyLine([w, p, f]);
       a.push(line);
       return a;
     }, []).join(typeof LF === 'string' ? LF : "\n");

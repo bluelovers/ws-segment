@@ -258,8 +258,7 @@ function _lazyMatchSynonym001Core(a, b_arr, options = {}) {
       matchedWord = bb;
     }
     if (j > -1 && j >= i) {
-      var _matchedWord;
-      i = j + (((_matchedWord = matchedWord) === null || _matchedWord === void 0 ? void 0 : _matchedWord.length) || 0);
+      i = j + ((matchedWord === null || matchedWord === void 0 ? void 0 : matchedWord.length) || 0);
       return true;
     } else {
       failedWords.push(Array.isArray(bb) ? bb.join('/') : bb);

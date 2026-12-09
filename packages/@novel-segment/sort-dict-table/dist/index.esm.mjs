@@ -4,7 +4,7 @@ import { load as o } from "@novel-segment/loader-line";
 
 import { getCjkName as r, zhDictCompare as l } from "@novel-segment/util";
 
-import { parseLine as s } from "@novel-segment/loaders/segment/index";
+import { parseLine as s } from "@novel-segment/loaders/segment";
 
 function sortLines(o, l, d) {
   var u;

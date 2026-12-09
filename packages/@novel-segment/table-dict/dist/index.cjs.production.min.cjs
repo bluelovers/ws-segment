@@ -4,76 +4,76 @@ Object.defineProperty(exports, "__esModule", {
   value: !0
 });
 
-var e = require("@novel-segment/loaders/segment/index"), t = require("@lazy-cjk/zh-table-list/list"), r = require("@novel-segment/table-core-abstract");
+var t = require("@novel-segment/loaders/segment"), e = require("@lazy-cjk/zh-table-list/list"), r = require("@novel-segment/table-core-abstract");
 
-function notNum(e) {
-  return "number" != typeof e || Number.isNaN(e);
+function notNum(t) {
+  return "number" != typeof t || Number.isNaN(t);
 }
 
 class TableDict extends r.AbstractTableDictCore {
-  exists(e) {
-    return super.exists(e);
+  exists(t) {
+    return super.exists(t);
   }
-  __handleInput(e, t) {
-    let r, n, s, i;
-    if ("string" == typeof e ? r = e : Array.isArray(e) ? [r, n, s, ...i] = e : ({w: r, p: n, f: s} = e), 
-    "string" != typeof r || "" === r) throw new TypeError(JSON.stringify(e));
-    if (!t && (null === n || null === s)) {
-      let e = this.exists(r);
-      e && (null === n && (n = e.p), null === s && (s = e.f));
+  __handleInput(t, e) {
+    let r, s, n, i;
+    if ("string" == typeof t ? r = t : Array.isArray(t) ? [r, s, n, ...i] = t : ({w: r, p: s, f: n} = t), 
+    "string" != typeof r || "" === r) throw new TypeError(JSON.stringify(t));
+    if (!e && (null === s || null === n)) {
+      let t = this.exists(r);
+      t && (null === s && (s = t.p), null === n && (n = t.f));
     }
-    return n = notNum(n) ? 0 : n, s = notNum(s) ? 0 : s, {
+    return s = notNum(s) ? 0 : s, n = notNum(n) ? 0 : n, {
       data: {
         w: r,
-        p: n,
-        f: s
+        p: s,
+        f: n
       },
       plus: i
     };
   }
-  add(e, r) {
-    let n, s, i;
+  add(t, r) {
+    let s, n, i;
     {
-      let t = this.__handleInput(e, r);
-      ({w: n, p: s, f: i} = t.data);
+      let e = this.__handleInput(t, r);
+      ({w: s, p: n, f: i} = e.data);
     }
-    if (r && this.exists(n)) return this;
+    if (r && this.exists(s)) return this;
     this._add({
-      w: n,
-      p: s,
+      w: s,
+      p: n,
       f: i,
       s: !0
     });
     let u = this;
-    return this.options.autoCjk && t.textList(n).forEach(function(e) {
-      e === n || u.exists(e) || u._add({
-        w: e,
-        p: s,
+    return this.options.autoCjk && e.textList(s).forEach(function(t) {
+      t === s || u.exists(t) || u._add({
+        w: t,
+        p: n,
         f: i
       });
     }), this;
   }
-  _add({w: e, p: t, f: r, s: n}) {
-    let s = e.length;
-    this.TABLE[e] = {
-      p: t,
+  _add({w: t, p: e, f: r, s}) {
+    let n = t.length;
+    this.TABLE[t] = {
+      p: e,
       f: r,
-      s: n
-    }, this.TABLE2[s] || (this.TABLE2[s] = {}), this.TABLE2[s][e] = this.TABLE[e];
+      s
+    }, this.TABLE2[n] || (this.TABLE2[n] = {}), this.TABLE2[n][t] = this.TABLE[t];
   }
-  remove(e) {
-    let {data: t} = this.__handleInput(e);
-    return this._remove(t), this;
+  remove(t) {
+    let {data: e} = this.__handleInput(t);
+    return this._remove(e), this;
   }
-  _remove({w: e}) {
-    let t = e.length;
-    return delete this.TABLE[e], this.TABLE2[t] && delete this.TABLE2[t][e], this;
+  _remove({w: t}) {
+    let e = t.length;
+    return delete this.TABLE[t], this.TABLE2[e] && delete this.TABLE2[e][t], this;
   }
-  stringify(t = "\n") {
-    return Object.entries(this.TABLE).reduce(function(t, [r, {p: n, f: s}]) {
-      let i = e.stringifyLine([ r, n, s ]);
-      return t.push(i), t;
-    }, []).join("string" == typeof t ? t : "\n");
+  stringify(e = "\n") {
+    return Object.entries(this.TABLE).reduce(function(e, [r, {p: s, f: n}]) {
+      let i = t.stringifyLine([ r, s, n ]);
+      return e.push(i), e;
+    }, []).join("string" == typeof e ? e : "\n");
   }
 }
 

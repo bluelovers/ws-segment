@@ -41,11 +41,10 @@ function _lazyMatchSynonym001Core(e, t, n = {}) {
     let n = r;
     null == r && (r = -1);
     let a = -1, c = null;
-    var l;
     return Array.isArray(t) ? t.some(t => {
       let r = e.indexOf(t, n);
       if (r > -1) return a = r, c = t, !0;
-    }) : (a = e.indexOf(t, n), c = t), a > -1 && a >= r ? (r = a + ((null === (l = c) || void 0 === l ? void 0 : l.length) || 0), 
+    }) : (a = e.indexOf(t, n), c = t), a > -1 && a >= r ? (r = a + ((null == c ? void 0 : c.length) || 0), 
     !0) : (o.push(Array.isArray(t) ? t.join("/") : t), !1);
   });
   return -1 === r && (a = !1), {

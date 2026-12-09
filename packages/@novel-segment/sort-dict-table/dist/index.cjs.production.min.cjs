@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
   value: !0
 });
 
-var e = require("@novel-segment/util-compare"), n = require("@novel-segment/loader-line"), t = require("@novel-segment/util"), i = require("@novel-segment/loaders/segment/index");
+var e = require("@novel-segment/util-compare"), n = require("@novel-segment/loader-line"), t = require("@novel-segment/util"), i = require("@novel-segment/loaders/segment");
 
 function sortLines(n, r, o) {
   var s;

@@ -4,7 +4,7 @@
  *
  * Created by user on 2018/4/15/015.
  */
-import { IDictRow } from '@novel-segment/loaders/segment/index';
+import { IDictRow } from '@novel-segment/loaders/segment';
 import { AbstractTableDictCore, IDICT, IDICT2, IOptions } from '@novel-segment/table-core-abstract';
 import { IWord } from '@novel-segment/types';
 /**

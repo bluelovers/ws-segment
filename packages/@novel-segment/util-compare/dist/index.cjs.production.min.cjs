@@ -4,7 +4,7 @@ Object.defineProperty(exports, "__esModule", {
   value: !0
 });
 
-var e = require("@novel-segment/loaders/segment/index"), n = require("@novel-segment/loader-line"), t = require("array-hyper-unique");
+var e = require("@novel-segment/loaders/segment"), n = require("@novel-segment/loader-line"), t = require("array-hyper-unique");
 
 let i = /*#__PURE__*/ function(e) {
   return e[e.BASE = 0] = "BASE", e[e.COMMENT = 1] = "COMMENT", e[e.COMMENT_TAG = 2] = "COMMENT_TAG", 
