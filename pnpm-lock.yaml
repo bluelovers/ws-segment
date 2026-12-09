@@ -5426,11 +5426,13 @@ snapshots:
     transitivePeerDependencies:
       - ts-toolbelt
 
-  '@lazy-cjk/jp-table-alias@1.0.50':
+  '@lazy-cjk/jp-table-alias@1.0.50(ts-toolbelt@9.6.0)':
     dependencies:
       '@lazy-cjk/jp-table-convert': 1.0.55
-      array-hyper-unique: 2.1.8
+      array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       tslib: 2.8.1
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   '@lazy-cjk/jp-table-alias@2.0.3(ts-toolbelt@9.6.0)':
     dependencies:
@@ -5557,7 +5559,7 @@ snapshots:
 
   '@lazy-cjk/zh-table-alias@1.0.72(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/jp-table-alias': 1.0.50
+      '@lazy-cjk/jp-table-alias': 1.0.50(ts-toolbelt@9.6.0)
       '@lazy-cjk/zh-convert': 1.0.58(ts-toolbelt@9.6.0)
       array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       deepmerge-plus: 4.0.1(ts-toolbelt@9.6.0)
@@ -5593,7 +5595,7 @@ snapshots:
 
   '@lazy-cjk/zh-table-list@1.0.94(ts-toolbelt@9.6.0)':
     dependencies:
-      '@lazy-cjk/jp-table-alias': 1.0.50
+      '@lazy-cjk/jp-table-alias': 1.0.50(ts-toolbelt@9.6.0)
       '@lazy-cjk/jp-table-convert': 1.0.55
       '@lazy-cjk/zh-convert': 1.0.58(ts-toolbelt@9.6.0)
       '@lazy-cjk/zh-table-alias': 1.0.72(ts-toolbelt@9.6.0)

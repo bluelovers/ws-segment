@@ -8,8 +8,8 @@
  * Created by user on 2018/4/13/013.
  */
 import Bluebird from 'bluebird';
-import { IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { ICallback } from '@novel-segment/stream-loader-core/stream';
+import { type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import createLoadStream, { type ICallback } from '@novel-segment/stream-loader-core/stream';
 /**
  * 載入器選項介面
  * Loader Options Interface
