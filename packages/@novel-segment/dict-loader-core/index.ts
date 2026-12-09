@@ -10,8 +10,8 @@
 
 import Bluebird from 'bluebird';
 import { LF } from 'crlf-normalize';
-import { wrapStreamToPromise, IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { ICallback } from '@novel-segment/stream-loader-core/stream';
+import { wrapStreamToPromise, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import createLoadStream, { type ICallback } from '@novel-segment/stream-loader-core/stream';
 import createLoadStreamSync from '@novel-segment/stream-loader-core/sync';
 import { autobind } from 'core-decorators';
 

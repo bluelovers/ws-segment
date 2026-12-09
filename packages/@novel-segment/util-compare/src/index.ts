@@ -1,5 +1,5 @@
 import BluebirdPromise from 'bluebird';
-import { parseLine as parseLineSegment } from '@novel-segment/loaders/segment/index';
+import { parseLine as parseLineSegment } from '@novel-segment/loaders/segment';
 import { IDict, load } from '@novel-segment/loader-line';
 import { array_unique } from 'array-hyper-unique';
 

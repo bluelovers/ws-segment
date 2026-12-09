@@ -4,7 +4,7 @@
  *
  * Created by user on 2018/4/15/015.
  */
-import { IDictRow, stringifyLine } from '@novel-segment/loaders/segment/index';
+import { IDictRow, stringifyLine } from '@novel-segment/loaders/segment';
 import { textList as text_list } from '@lazy-cjk/zh-table-list/list';
 import { AbstractTableDictCore, IDICT, IDICT2, IOptions } from '@novel-segment/table-core-abstract';
 import { IWord } from '@novel-segment/types';

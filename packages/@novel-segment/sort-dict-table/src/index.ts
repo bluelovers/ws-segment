@@ -7,7 +7,7 @@ import {
 } from '@novel-segment/util-compare';
 import { load } from '@novel-segment/loader-line';
 import { getCjkName, zhDictCompare } from '@novel-segment/util';
-import { parseLine as parseFn } from '@novel-segment/loaders/segment/index';
+import { parseLine as parseFn } from '@novel-segment/loaders/segment';
 
 /**
  * 字典表格行資料類型

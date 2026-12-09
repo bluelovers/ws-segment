@@ -5,8 +5,8 @@
  * Created by user on 2018/4/19/019.
  */
 
-import { IDictRow } from '@novel-segment/loaders/segment/index';
-import { IWord } from '@novel-segment/types';
+import type { IDictRow } from '@novel-segment/loaders/segment';
+import type { IWord } from '@novel-segment/types';
 import { cloneDeep } from 'lodash';
 
 /**
