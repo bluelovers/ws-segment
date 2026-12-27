@@ -9,8 +9,8 @@ import { Readable } from 'stream';
 import { openSync, readSync } from 'fs';
 import { resolve } from 'path';
 import EventEmitter from 'events';
-import { byLine, IOptions, IStreamLine, IStreamLineWithValue } from './line';
-import { ICallback } from './stream';
+import { IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './line';
+import { createLoadStreamBy, ILoadStreamOptions } from './stream';
 
 /**
  * 建立同步載入串流
@@ -20,63 +20,12 @@ import { ICallback } from './stream';
  *
  * @template T - 資料類型
  * @param {string} file - 檔案路徑
- * @param {Object} options - 串流選項
- * @param {Function} [options.mapper] - 每行轉換函式
- * @param {Function} [options.ondata] - 資料事件處理器
- * @param {ICallback<T>} [options.callback] - 完成回呼函式
- * @param {Function} [options.onready] - 就緒事件處理器
+ * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-export function createLoadStreamSync<T>(file: string, options: {
-
-	mapper?(line: string),
-	ondata?(data),
-
-	callback?: ICallback<T>,
-
-	onready?(...argv),
-
-} = {}): IStreamLineWithValue<T>
+export function createLoadStreamSync<T>(file: string, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
 {
-	/** 預設的就緒處理器：初始化值陣列 */
-	options.onready = options.onready || function (src, ...argv)
-	{
-		// @ts-ignore
-		this['value'] = this['value'] || [];
-	};
-
-	/** 預設的轉換函式：原樣返回每行資料 */
-	options.mapper = options.mapper || function (data)
-	{
-		return data;
-	};
-
-	/** 預設的資料处理器：將資料推入值陣列 */
-	options.ondata = options.ondata || function (data)
-	{
-		// @ts-ignore
-		this['value'] = this['value'] || [];
-		// @ts-ignore
-		(this['value'] as any[]).push(data);
-	};
-
-	let stream: IStreamLineWithValue<any> = createStreamLineSync(file, options.mapper, {
-
-		onready: options.onready,
-
-		ondata: options.ondata,
-
-		/**
-		 * 關閉處理器：以已載入的資料呼叫回呼函式
-		 */
-		onclose()
-		{
-			if (options.callback)
-			{
-				options.callback.call(this, null, stream.value, stream)
-			}
-		}
-	});
+	let stream = createLoadStreamBy(file, options, createStreamLineSync);
 
 	/** 執行同步串流，開始讀取檔案 */
 	// @ts-ignore
@@ -106,9 +55,7 @@ export function createStreamLineSync(file: string, fn?: (data: string) => any, o
 
 export function createStreamLineSync(file: string, fn?, options?: IOptions)
 {
-	return createReadStreamSync(file)
-		.pipe(byLine(fn, options))
-		;
+	return pipeStreamLine(createReadStreamSync(file), fn, options);
 }
 
 /**

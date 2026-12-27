@@ -186,6 +186,21 @@ export function byLine(fn?, options: IOptions = {})
 }
 
 /**
+ * 將來源串流接上逐行轉換
+ *
+ * 以來源串流驅動 byLine 逐行分割，為非同步與同步檔案讀取共用的接線方式。
+ *
+ * @param {any} src - 可讀來源串流
+ * @param {Function} [fn] - 選擇性的每行轉換函式
+ * @param {IOptions} [options] - 串流選項
+ * @returns {IStreamLine} 逐行串流
+ */
+export function pipeStreamLine(src: any, fn?, options?: IOptions): IStreamLine
+{
+	return src.pipe(byLine(fn, options));
+}
+
+/**
  * 建立逐行串流讀取器
  *
  * 建立一個可讀串流，從檔案逐行輸出內容。
@@ -209,9 +224,7 @@ export function createStreamLine(file: string, fn?: (data: string) => any, optio
 
 export function createStreamLine(file: string, fn?, options?: IOptions)
 {
-	return createReadStream(file)
-		.pipe(byLine(fn, options))
-		;
+	return pipeStreamLine(createReadStream(file), fn, options);
 }
 
 /**
