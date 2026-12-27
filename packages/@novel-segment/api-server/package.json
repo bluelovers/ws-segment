@@ -61,7 +61,7 @@
     "@types/fs-extra": "*"
   },
   "peerDependencies": {
-    "novel-segment": "latest",
+    "novel-segment": "*",
     "vercel": "<38 >=37.14.0"
   },
   "engines": {
