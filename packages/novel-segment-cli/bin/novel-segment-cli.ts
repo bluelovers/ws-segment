@@ -14,7 +14,7 @@ import { console, getCacheDirPath, freeGC } from '../lib/util';
 import bluebird from 'bluebird';
 import path from 'upath2';
 import fs from 'fs-iconv';
-import FastGlob from '@bluelovers/fast-glob';
+import { async as globAsync } from 'fast-glob';
 import { array_unique } from 'array-hyper-unique';
 
 /**
@@ -197,7 +197,7 @@ bluebird.resolve()
 
 			if (cli_argv.glob && cli_argv.glob.length)
 			{
-				await FastGlob.async<string>(cli_argv.glob, {
+				await globAsync(cli_argv.glob, {
 					cwd: process.cwd(),
 				})
 					.then(ls => {

@@ -15,11 +15,7 @@
  * @module @novel-segment/loaders/opencc/scheme
  */
 
-import Promise = require('bluebird');
-import { wrapStreamToPromise, IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { ICallback } from '@novel-segment/stream-loader-core/stream';
-import createLoadStreamSync from '@novel-segment/stream-loader-core/sync';
-import { autobind } from 'core-decorators';
+import Bluebird from 'bluebird';
 import { LoaderClass } from '@novel-segment/dict-loader-core';
 
 /**

@@ -1,14 +1,8 @@
 /**
- * 斷言工具模組
- * Assertion Utility Module
+ * 斷言工具模組 (Assertion Utility)
  *
  * 提供用於測試斷詞結果的匹配 (Lazy Match) 功能。
  * 支援有序匹配、多重選項匹配及同義詞匹配等測試場景。
- *
- * Provides lazy match functionality for testing word segmentation results.
- * Supports ordered matching, multi-option matching, and synonym matching test scenarios.
- *
- * @module @novel-segment/assert
  */
 
 import { inspect } from 'util';
@@ -16,34 +10,24 @@ import { fail } from 'assert';
 
 /**
  * 匹配選項介面
- * Lazy Match Options Interface
  *
  * 定義匹配函數的可選參數。
- * Defines optional parameters for lazy match functions.
  */
 export interface IOptionsLazyMatch
 {
 	/**
 	 * 是否只取第一個匹配項
-	 * Whether to take only the first match
 	 *
 	 * 當設為 true 時，對於陣列類型的匹配目標，
 	 * 會在找到第一個符合條件的項目後停止搜尋。
-	 *
-	 * When set to true, for array-type match targets,
-	 * stops searching after finding the first matching item.
 	 */
 	firstOne?: boolean,
 
 	/**
 	 * 自訂檢視函式
-	 * Custom Inspect Function
 	 *
 	 * 用於格式化輸出結果，便於錯誤訊息的除錯。
 	 * 預設使用 Node.js 的 util.inspect。
-	 *
-	 * Used to format output results for debugging error messages.
-	 * Defaults to Node.js util.inspect.
 	 *
 	 * @example
 	 * inspectFn = chai.util.inspect
@@ -153,34 +137,34 @@ export function _handleLazyMatchOptions(options: IOptionsLazyMatch = {})
  */
 export function _lazyMatchCore(a: string[], b: string[] | (string | string[])[], options: IOptionsLazyMatch = {}): ILazyMatchCoreResult
 {
-	// 當前匹配索引位置 / Current match index position
+	/** 當前匹配索引位置 */
 	let i: number = null;
 
 	const { firstOne } = _handleLazyMatchOptions(options);
 
-	// 失敗詞彙清單 / List of failed words
+	/** 失敗詞彙清單 */
 	const failedWords: string[] = [];
 
-	// 檢查每個預期詞彙是否按順序存在 / Check if each expected word exists in order
+	/** 檢查每個預期詞彙是否按順序存在 */
 	let bool = b.every(function (value, index, array)
 	{
-		// 找到的索引位置 / Found index position
+		/** 找到的索引位置 */
 		let j: number = -1;
-		// 搜尋起始位置 / Search start position
+		/** 搜尋起始位置 */
 		let ii = i;
 
-		// 初始化索引 / Initialize index
+		/** 初始化索引 */
 		if (i == null)
 		{
 			i = -1;
 		}
 
-		// 處理陣列類型的匹配目標（多選一）/ Handle array-type match target (multiple choices)
+		/** 處理陣列類型的匹配目標（多選一） */
 		if (Array.isArray(value))
 		{
 			if (firstOne)
 			{
-				// 只取第一個匹配項 / Take only the first match
+				/** 只取第一個匹配項 */
 				value.some(function (bb)
 				{
 					let jj = a.indexOf(bb, ii);
@@ -195,7 +179,7 @@ export function _lazyMatchCore(a: string[], b: string[] | (string | string[])[],
 			}
 			else
 			{
-				// 取最接近的匹配項 / Take the closest match
+				/** 取最接近的匹配項 */
 				j = value.reduce(function (aa, bb)
 				{
 					let jj = a.indexOf(bb, ii);
@@ -216,11 +200,11 @@ export function _lazyMatchCore(a: string[], b: string[] | (string | string[])[],
 		}
 		else
 		{
-			// 單一字串直接搜尋 / Single string direct search
+			/** 單一字串直接搜尋 */
 			j = a.indexOf(value, ii);
 		}
 
-		// 檢查是否找到有效匹配 / Check if valid match is found
+		/** 檢查是否找到有效匹配 */
 		if ((j > -1) && (j > i))
 		{
 			i = j;
@@ -229,13 +213,13 @@ export function _lazyMatchCore(a: string[], b: string[] | (string | string[])[],
 		}
 		else
 		{
-			// 記錄失敗的詞彙 / Record failed word
+			/** 記錄失敗的詞彙 */
 			failedWords.push(Array.isArray(value) ? value.join('/') : value);
 			return false;
 		}
 	});
 
-	// 若索引仍為 -1 表示無任何匹配 / If index is still -1, no match found
+	/** 若索引仍為 -1 表示無任何匹配 */
 	if (i === -1)
 	{
 		bool = false;
@@ -295,14 +279,13 @@ export function lazyMatch(a: string[], b: string[] | (string | string[])[], opti
 
 	const result = _lazyMatchCore(a, b, options);
 
-	// 如果 notThrowError 為 true，直接回傳結果物件
-	// If notThrowError is true, return result object directly
+	/** 如果 notThrowError 為 true，直接回傳結果物件 */
 	if (notThrowError)
 	{
 		return result;
 	}
 
-	// 匹配失敗時拋出錯誤 / Throw error when match fails
+	/** 匹配失敗時拋出錯誤 */
 	!result.matched && fail(`expected ${inspectFn(a)} to have includes ordered members ${inspectFn(b)}`);
 
 	return result.matched;
@@ -342,31 +325,30 @@ export function lazyMatch(a: string[], b: string[] | (string | string[])[], opti
  */
 export function lazyMatch002(a: string[], b_arr: Parameters<typeof lazyMatch>['1'][], options: IOptionsLazyMatch = {})
 {
-	// 匹配結果 / Match result
+	/** 匹配結果 */
 	let bool: boolean;
 
 	options = _handleLazyMatchOptions(options);
 	let result: ILazyMatchCoreResult;
 	let entryIndex = -1;
 
-	// 逐一嘗試每組預期結果 / Try each expected result in order
+	/** 逐一嘗試每組預期結果 */
 	for (let b of b_arr)
 	{
 		result = _lazyMatchCore(a, b, options);
 
-		// 處理新的回傳類型 / Handle new return type
+		/** 處理新的回傳類型 */
 		bool = result.matched;
 		entryIndex++;
 
-		// 找到匹配即停止 / Stop when match is found
+		/** 找到匹配即停止 */
 		if (bool)
 		{
 			break;
 		}
 	}
 
-	// 如果 notThrowError 為 true，直接回傳結果物件
-	// If notThrowError is true, return result object directly
+	/** 如果 notThrowError 為 true，直接回傳結果物件 */
 	if (options.notThrowError)
 	{
 		let entryMatched: Parameters<typeof lazyMatch>['1'];
@@ -386,7 +368,7 @@ export function lazyMatch002(a: string[], b_arr: Parameters<typeof lazyMatch>['1
 		} as ILazyMatchArrayResult;
 	}
 
-	// 所有組合都不匹配時拋出錯誤 / Throw error when no combination matches
+	/** 所有組合都不匹配時拋出錯誤 */
 	!bool && fail(`expected ${options.inspectFn(a)} to have includes one of ordered members in ${options.inspectFn(b_arr)}`);
 
 	return bool;
@@ -413,28 +395,28 @@ export function _lazyMatchSynonym001Core(a: string, b_arr: (string | string[])[]
 	// 當前搜尋位置 / Current search position
 	let i: number = undefined;
 
-	// 失敗詞彙清單 / List of failed words
+	/** 失敗詞彙清單 */
 	const failedWords: string[] = [];
 
 	// 檢查每個預期詞彙是否存在 / Check if each expected word exists
 	let bool = b_arr.every(function (bb)
 	{
-		// 搜尋起始位置 / Search start position
+		/** 搜尋起始位置 */
 		let ii = i;
 
-		// 初始化位置 / Initialize position
+		/** 初始化位置 */
 		if (i == null)
 		{
 			i = -1;
 		}
 
-		// 找到的索引位置 / Found index position
+		/** 找到的索引位置 */
 		let j: number = -1;
 
-		// 記錄當前匹配的詞彙 / Record current matched word
+		/** 記錄當前匹配的詞彙 */
 		let matchedWord: string = null;
 
-		// 處理陣列類型的匹配目標 / Handle array-type match target
+		/** 處理陣列類型的匹配目標 */
 		if (Array.isArray(bb))
 		{
 			bb.some(v =>
@@ -452,28 +434,28 @@ export function _lazyMatchSynonym001Core(a: string, b_arr: (string | string[])[]
 		}
 		else
 		{
-			// 單一字串直接搜尋 / Single string direct search
+			/** 單一字串直接搜尋 */
 			j = a.indexOf(bb, ii);
 			matchedWord = bb;
 		}
 
-		// 檢查是否找到有效匹配 / Check if valid match is found
+		/** 檢查是否找到有效匹配 */
 		if ((j > -1) && (j >= i))
 		{
-			// 更新位置，跳過已匹配的詞彙長度 / Update position, skip matched word length
+			/** 更新位置，跳過已匹配的詞彙長度 */
 			i = j + (matchedWord?.length || 0);
 
 			return true;
 		}
 		else
 		{
-			// 記錄失敗的詞彙 / Record failed word
+			/** 記錄失敗的詞彙 */
 			failedWords.push(Array.isArray(bb) ? bb.join('/') : bb);
 			return false;
 		}
 	});
 
-	// 若位置仍為 -1 表示無任何匹配 / If position is still -1, no match found
+	/** 若位置仍為 -1 表示無任何匹配 */
 	if (i === -1)
 	{
 		bool = false;
@@ -530,14 +512,13 @@ export function lazyMatchSynonym001(a: string, b_arr: (string | string[])[], opt
 
 	const result = _lazyMatchSynonym001Core(a, b_arr, options);
 
-	// 如果 notThrowError 為 true，直接回傳結果物件
-	// If notThrowError is true, return result object directly
+	/** 如果 notThrowError 為 true，直接回傳結果物件 */
 	if (notThrowError)
 	{
 		return result;
 	}
 
-	// 匹配失敗時拋出錯誤 / Throw error when match fails
+	/** 匹配失敗時拋出錯誤 */
 	!result.matched && fail(`expected ${inspectFn(a)} to have index of ordered members in ${inspectFn(b_arr)}`);
 
 	return result.matched;
@@ -564,25 +545,25 @@ export function _lazyMatchSynonym001NotCore(a: string, b_arr: (string | string[]
 	// 當前搜尋位置 / Current search position
 	let i: number = undefined;
 
-	// 找到不應存在的詞彙清單 / List of words found that should not exist
+	/** 找到不應存在的詞彙清單 */
 	const failedWords: string[] = [];
 
-	// 檢查每個詞彙是否不存在 / Check if each word does not exist
+	/** 檢查每個詞彙是否不存在 */
 	let bool = b_arr.every(function (bb)
 	{
-		// 搜尋起始位置 / Search start position
+		/** 搜尋起始位置 */
 		let ii = i;
 
-		// 初始化位置 / Initialize position
+		/** 初始化位置 */
 		if (i == null)
 		{
 			i = -1;
 		}
 
-		// 找到的索引位置 / Found index position
+		/** 找到的索引位置 */
 		let j: number = -1;
 
-		// 處理陣列類型的匹配目標 / Handle array-type match target
+		/** 處理陣列類型的匹配目標 */
 		if (Array.isArray(bb))
 		{
 			bb.some(v =>
@@ -599,21 +580,21 @@ export function _lazyMatchSynonym001NotCore(a: string, b_arr: (string | string[]
 		}
 		else
 		{
-			// 單一字串直接搜尋 / Single string direct search
+			/** 單一字串直接搜尋 */
 			j = a.indexOf(bb, ii);
 		}
 
-		// 如果找到匹配，表示測試失敗 / If match found, test fails
+		/** 如果找到匹配，表示測試失敗 */
 		if ((j > -1) && (j > i))
 		{
-			// 記錄找到不應存在的詞彙 / Record word found that should not exist
+			/** 記錄找到不應存在的詞彙 */
 			failedWords.push(Array.isArray(bb) ? bb.join('/') : bb);
 
 			return false;
 		}
 		else
 		{
-			// 繼續搜尋下一個位置 / Continue searching next position
+			/** 繼續搜尋下一個位置 */
 			i++;
 			return true;
 		}
@@ -670,14 +651,13 @@ export function lazyMatchSynonym001Not(a: string, b_arr: (string | string[])[], 
 
 	const result = _lazyMatchSynonym001NotCore(a, b_arr, options);
 
-	// 如果 notThrowError 為 true，直接回傳結果物件
-	// If notThrowError is true, return result object directly
+	/** 如果 notThrowError 為 true，直接回傳結果物件 */
 	if (notThrowError)
 	{
 		return result;
 	}
 
-	// 匹配成功時拋出錯誤（因為不應該匹配）/ Throw error when match succeeds (because it shouldn't match)
+	/** 匹配成功時拋出錯誤（因為不應該匹配） */
 	!result.matched && fail(`expected ${inspectFn(a)} to not have index of ordered members in ${inspectFn(b_arr)}`);
 
 	return result.matched;
@@ -701,34 +681,34 @@ export function lazyMatchSynonym001Not(a: string, b_arr: (string | string[])[], 
  */
 export function _lazyMatchNotCore(a: string[], b: string[] | (string | string[])[], options: IOptionsLazyMatch = {}): ILazyMatchNotCoreResult
 {
-	// 當前匹配索引位置 / Current match index position
+	/** 當前匹配索引位置 */
 	let i: number = null;
 
 	const { firstOne } = _handleLazyMatchOptions(options);
 
-	// 找到不應存在的詞彙清單 / List of words found that should not exist
+	/** 找到不應存在的詞彙清單 */
 	const failedWords: string[] = [];
 
-	// 檢查每個詞彙是否不存在 / Check if each word does not exist
+	/** 檢查每個詞彙是否不存在 */
 	let bool = b.every(function (value, index, array)
 	{
-		// 找到的索引位置 / Found index position
+		/** 找到的索引位置 */
 		let j: number = -1;
-		// 搜尋起始位置 / Search start position
+		/** 搜尋起始位置 */
 		let ii = i;
 
-		// 初始化索引 / Initialize index
+		/** 初始化索引 */
 		if (i == null)
 		{
 			i = -1;
 		}
 
-		// 處理陣列類型的匹配目標 / Handle array-type match target
+		/** 處理陣列類型的匹配目標 */
 		if (Array.isArray(value))
 		{
 			if (firstOne)
 			{
-				// 只取第一個匹配項 / Take only the first match
+				/** 只取第一個匹配項 */
 				value.some(function (bb)
 				{
 					let jj = a.indexOf(bb, ii);
@@ -743,7 +723,7 @@ export function _lazyMatchNotCore(a: string[], b: string[] | (string | string[])
 			}
 			else
 			{
-				// 取最接近的匹配項 / Take the closest match
+				/** 取最接近的匹配項 */
 				j = value.reduce(function (aa, bb)
 				{
 					let jj = a.indexOf(bb, ii);
@@ -764,16 +744,16 @@ export function _lazyMatchNotCore(a: string[], b: string[] | (string | string[])
 		}
 		else
 		{
-			// 單一字串直接搜尋 / Single string direct search
+			/** 單一字串直接搜尋 */
 			j = a.indexOf(value, ii);
 		}
 
-		// 如果找到匹配，表示測試失敗 / If match found, test fails
+		/** 如果找到匹配，表示測試失敗 */
 		if (j > -1)
 		{
 			i = j;
 
-			// 記錄找到不應存在的詞彙 / Record word found that should not exist
+			/** 記錄找到不應存在的詞彙 */
 			failedWords.push(Array.isArray(value) ? value.join('/') : value);
 
 			return false;
@@ -784,7 +764,7 @@ export function _lazyMatchNotCore(a: string[], b: string[] | (string | string[])
 		}
 	});
 
-	// 若索引仍為 -1 表示無任何匹配（測試通過）/ If index is still -1, no match found (test passed)
+	/** 若索引仍為 -1 表示無任何匹配（測試通過） */
 	if (i === -1)
 	{
 		bool = true;
@@ -841,14 +821,13 @@ export function lazyMatchNot(a: string[], b: string[] | (string | string[])[], o
 
 	const result = _lazyMatchNotCore(a, b, options);
 
-	// 如果 notThrowError 為 true，直接回傳結果物件
-	// If notThrowError is true, return result object directly
+	/** 如果 notThrowError 為 true，直接回傳結果物件 */
 	if (notThrowError)
 	{
 		return result;
 	}
 
-	// 匹配成功時拋出錯誤（因為不應該匹配）/ Throw error when match succeeds (because it shouldn't match)
+	/** 匹配成功時拋出錯誤（因為不應該匹配） */
 	!result.matched && fail(`expected ${inspectFn(a)} should not have includes ordered members ${inspectFn(b)}`);
 
 	return result.matched;

@@ -50,6 +50,10 @@
     "@novel-segment/types": "^1.0.16",
     "tslib": ">=2"
   },
+  "devDependencies": {
+    "@types/core-decorators": "^0.20.0",
+    "fast-glob": "^3.3.3"
+  },
   "publishConfig": {
     "access": "public"
   },

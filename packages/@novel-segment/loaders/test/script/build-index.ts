@@ -1,9 +1,9 @@
-import FastGlob from '@bluelovers/fast-glob/bluebird';
+import { async as globAsync, type Options as IGlobOptions } from 'fast-glob';
 import { join, parse } from 'path';
 import { writeFileSync } from 'fs';
+import Bluebird from 'bluebird';
 
-FastGlob
-	.async([
+Bluebird.resolve(globAsync([
 		'*.ts',
 		'*/*.ts',
 		'!**/*.d.ts',
@@ -13,7 +13,7 @@ FastGlob
 		'!index.ts',
 	], {
 		cwd: join(__dirname, '..', '..'),
-	})
+	}))
 	.map((row) =>
 	{
 		let ps = row.split(/[\\\/]/g) as string[];
