@@ -1,0 +1,58 @@
+//@noUnusedParameters:false
+
+import { basename, extname, resolve } from 'path';
+import { describe, it, type TestContext } from 'node:test';
+import { LoaderClass } from '../index';
+
+type IGroup = {
+	lines: string[],
+};
+
+/** 分析執行期狀態 (Runtime State)：記錄目前所屬群組，供續行判斷與併入 */
+type IAnalyzeRuntime = {
+	current?: IGroup,
+};
+
+describe(basename(__filename, extname(__filename)), () =>
+{
+	const file = resolve(__dirname, './fixtures/slot-log.txt');
+
+	it('以選項建立支援續行的分析器', async (t: TestContext) =>
+	{
+		const selfs: unknown[] = [];
+		const runtimes: IAnalyzeRuntime[] = [];
+
+		const analyzer = LoaderClass.create<IGroup[], IGroup, IAnalyzeRuntime>({
+
+			parseLine(line, oldFn, self, runtime)
+			{
+				selfs.push(self);
+				runtimes.push(runtime);
+
+				/** 續行行：併入目前群組並回傳 undefined，使該行不單獨成為一組 */
+				if (/^\s/.test(line))
+				{
+					runtime.current.lines.push(line);
+					return undefined;
+				}
+
+				/** 非續行：起始新群組並記錄為目前群組，供後續續行併入 */
+				return runtime.current = { lines: [line] };
+			},
+
+		});
+
+		const groups: IGroup[] = await analyzer.load(file);
+
+		t.assert.equal(groups.length, 3);
+		t.assert.deepEqual(groups.map(g => g.lines.length), [1, 5, 1]);
+
+		/** hook 收到的 self 應為載入器實例，runtime 應為同一次載入的同一實例 */
+		t.assert.ok(selfs.every(v => v === analyzer), 'self 為載入器實例');
+		t.assert.equal(new Set(runtimes).size, 1, 'runtime 為同一實例');
+		t.assert.equal(runtimes[0].current, groups[2], 'runtime.current 指向最後一組');
+
+		t.assert.snapshot(groups);
+	});
+
+});

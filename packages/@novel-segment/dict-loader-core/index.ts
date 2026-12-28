@@ -15,8 +15,12 @@ import { autobind } from 'core-decorators';
  * 載入器選項介面
  *
  * 定義字典載入器的設定選項。
+ *
+ * @template T - 載入資料陣列的類型
+ * @template R - 每行資料的類型
+ * @template TRuntime - 執行期物件 (Runtime) 類型，約束各 hook 接收的 runtime 型別
  */
-export type IOptions<T, R> = {
+export type IOptions<T, R, TRuntime extends IRuntime = IRuntime> = {
 
 	/**
 	 * 解析行函式
@@ -24,14 +28,14 @@ export type IOptions<T, R> = {
 	 * 自訂解析字典檔案每行的函式。
 	 * 第二參數為預設解析函式，其後為載入器實例與本次載入的執行期物件。
 	 */
-	parseLine?(input: string, oldFn?: (input: string) => R, self?: LoaderClass<T, R>, runtime?: IRuntime): R,
+	parseLine?(input: string, oldFn?: (input: string) => R, self?: LoaderClass<T, R, TRuntime>, runtime?: TRuntime): R,
 
 	/**
 	 * 映射函式
 	 *
 	 * 解析後轉換每行的函式；接收行內容、載入器實例與執行期物件。
 	 */
-	mapper?(line, self?: LoaderClass<T, R>, runtime?: IRuntime),
+	mapper?(line, self?: LoaderClass<T, R, TRuntime>, runtime?: TRuntime),
 
 	/**
 	 * 過濾函式
@@ -39,7 +43,14 @@ export type IOptions<T, R> = {
 	 * 解析前過濾行的函式；接收行內容、載入器實例與執行期物件。
 	 * 返回 undefined 或 null 可跳過該行。
 	 */
-	filter?(line, self?: LoaderClass<T, R>, runtime?: IRuntime),
+	filter?(line, self?: LoaderClass<T, R, TRuntime>, runtime?: TRuntime),
+
+	/**
+	 * 執行期物件 (Runtime)
+	 *
+	 * 由呼叫端注入的本次載入共享狀態；未提供時於建立串流時自行建立。
+	 */
+	runtime?: TRuntime,
 
 	/**
 	 * 字串化行函式
@@ -58,9 +69,10 @@ export type IOptions<T, R> = {
  *
  * @template T - 載入資料陣列的類型
  * @template R - 每行資料的類型
+ * @template TRuntime - 執行期物件 (Runtime) 類型，約束各 hook 接收的 runtime 型別
  */
 @autobind
-export class LoaderClass<T, R>
+export class LoaderClass<T, R, TRuntime extends IRuntime = IRuntime>
 {
 	/**
 	 * 預設載入方法別名
@@ -70,17 +82,17 @@ export class LoaderClass<T, R>
 	/**
 	 * 預設選項
 	 */
-	protected defaultOptions: IOptions<T, R>;
+	protected defaultOptions: IOptions<T, R, TRuntime>;
 
 	/**
 	 * 建構子
 	 *
 	 * 使用自訂選項初始化載入器。
 	 *
-	 * @param {IOptions<T, R>} options - 載入器選項
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @param {...any} argv - 額外參數
 	 */
-	constructor(options: IOptions<T, R> = {}, ...argv)
+	constructor(options: IOptions<T, R, TRuntime> = {}, ...argv)
 	{
 		if (options.parseLine)
 		{
@@ -108,11 +120,14 @@ export class LoaderClass<T, R>
 	 *
 	 * 建立載入器實例的靜態工廠方法。
 	 *
-	 * @param {IOptions<any, any>} options - 載入器選項
+	 * @template T - 載入資料陣列的類型
+	 * @template R - 每行資料的類型
+	 * @template TRuntime - 執行期物件 (Runtime) 類型
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @param {...any} argv - 額外參數
-	 * @returns {LoaderClass<any, any>} 新的載入器實例
+	 * @returns {LoaderClass<T, R, TRuntime>} 新的載入器實例
 	 */
-	static create(options: IOptions<any, any> = {}, ...argv)
+	static create<T = any, R = any, TRuntime extends IRuntime = IRuntime>(options: IOptions<T, R, TRuntime> = {}, ...argv): LoaderClass<T, R, TRuntime>
 	{
 		return new this(options, ...argv);
 	}
@@ -182,10 +197,10 @@ export class LoaderClass<T, R>
 	 * 載入字典檔案並返回 Promise。
 	 *
 	 * @param {string} file - 檔案路徑
-	 * @param {IOptions<T, R>} options - 載入器選項
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @returns {Bluebird<T>} 解析為載入資料的 Promise
 	 */
-	load(file: string, options: IOptions<T, R> = {}): Bluebird<T>
+	load(file: string, options: IOptions<T, R, TRuntime> = {}): Bluebird<T>
 	{
 		return wrapStreamToPromise(this.loadStream(file, options))
 			.then(function (stream: IStreamLineWithValue<T>)
@@ -201,10 +216,10 @@ export class LoaderClass<T, R>
 	 * 同步載入字典檔案。
 	 *
 	 * @param {string} file - 檔案路徑
-	 * @param {IOptions<T, R>} options - 載入器選項
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @returns {T} 載入的資料
 	 */
-	loadSync(file: string, options: IOptions<T, R> = {})
+	loadSync(file: string, options: IOptions<T, R, TRuntime> = {})
 	{
 		let r = this.loadStreamSync(file, options);
 		let value = r.value;
@@ -219,11 +234,11 @@ export class LoaderClass<T, R>
 	 * 建立可讀取串流以載入字典檔案。
 	 *
 	 * @param {string} file - 檔案路徑
-	 * @param {IOptions<T, R>} options - 載入器選項
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
 	 */
-	loadStream(file: string, options: IOptions<T, R> = {}, callback?: ICallback<T>)
+	loadStream(file: string, options: IOptions<T, R, TRuntime> = {}, callback?: ICallback<T>)
 	{
 		return this._createStream(createLoadStream, file, options, callback)
 	}
@@ -234,11 +249,11 @@ export class LoaderClass<T, R>
 	 * 建立可讀取串流以同步載入字典檔案。
 	 *
 	 * @param {string} file - 檔案路徑
-	 * @param {IOptions<T, R>} options - 載入器選項
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
 	 */
-	loadStreamSync(file: string, options: IOptions<T, R> = {}, callback?: ICallback<T>)
+	loadStreamSync(file: string, options: IOptions<T, R, TRuntime> = {}, callback?: ICallback<T>)
 	{
 		return this._createStream(createLoadStreamSync, file, options, callback)
 	}
@@ -252,13 +267,13 @@ export class LoaderClass<T, R>
 	 * @template T
 	 * @param {typeof createLoadStream} fnStream - 串流工廠函式
 	 * @param {string} file - 檔案路徑
-	 * @param {IOptions<T, R>} options - 載入器選項
+	 * @param {IOptions<T, R, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
 	 */
 	protected _createStream<T>(fnStream: typeof createLoadStream,
 		file: string,
-		options: IOptions<T, R> = {},
+		options: IOptions<T, R, TRuntime> = {},
 		callback?: ICallback<T>
 	)
 	{
@@ -272,10 +287,11 @@ export class LoaderClass<T, R>
 		opts.parseLine = parseLine;
 
 		/**
-		 * 本次載入的執行期物件：注入串流層後於各 hook 間共享，
+		 * 本次載入的執行期物件：優先採用呼叫端注入的實例，
+		 * 注入串流層後於各 hook 間共享，
 		 * 供分析器累積跨行狀態（例如以續行判斷目前行所屬的群組）
 		 */
-		let runtime: IRuntime = {};
+		let runtime: TRuntime = opts.runtime = opts.runtime || ({} as TRuntime);
 
 		let mapperFn = opts.mapper;
 
