@@ -79,4 +79,41 @@ describe(basename(__filename, extname(__filename)), () =>
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 
+	it('同步串流可直接以 for...of 逐列取值', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[], string>();
+
+		const rows: string[] = [];
+		for (let row of loader.loadStreamSync(file))
+		{
+			rows.push(row);
+		}
+
+		t.assert.ok(rows.length > 0, '逐列產出非空');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
+	it('create<string[][], string[]> 的同步串流逐列交付字串陣列', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[][], string[]>({
+
+			parseLine(input: string)
+			{
+				return input.split(/\s+/);
+			},
+
+		});
+
+		/** 值型別為 string[][] 時，迭代列應推導為其元素型別 string[]（與 TRow 一致） */
+		const rows: string[][] = [];
+		for (let row of loader.loadStreamSync(file))
+		{
+			rows.push(row);
+		}
+
+		t.assert.ok(rows.length > 0, '逐列產出非空');
+		t.assert.ok(rows.every(v => Array.isArray(v)), '每列皆為字串陣列');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
 });

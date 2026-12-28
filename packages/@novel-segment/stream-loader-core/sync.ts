@@ -13,6 +13,25 @@ import { IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './l
 import { createLoadStreamBy, ILoadStreamOptions } from './stream';
 
 /**
+ * 同步載入串流類型
+ *
+ * 同步串流於建立時即完成整檔讀取與值收集，
+ * 除既有串流介面外並提供同步迭代器，可直接以 for...of 逐列取得值。
+ *
+ * @template T - 值的類型；為陣列型別時迭代器逐列交付其元素
+ */
+export type IStreamLineWithValueSync<T> = IStreamLineWithValue<T> & {
+
+	/**
+	 * 同步迭代器
+	 *
+	 * 迭代本次載入已收集的值陣列 (value)，可重複迭代。
+	 */
+	[Symbol.iterator](): IterableIterator<T extends readonly (infer R)[] ? R : T>,
+
+};
+
+/**
  * 建立同步載入串流
  *
  * 建立一個可讀串流，同步載入檔案並收集解析後的資料。
@@ -21,11 +40,21 @@ import { createLoadStreamBy, ILoadStreamOptions } from './stream';
  * @template T - 資料類型
  * @param {string} file - 檔案路徑
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
- * @returns {IStreamLineWithValue<T>} 帶值的串流
+ * @returns {IStreamLineWithValueSync<T>} 帶值且可同步迭代的串流
  */
-export function createLoadStreamSync<T>(file: string, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
+export function createLoadStreamSync<T>(file: string, options: ILoadStreamOptions<T> = {}): IStreamLineWithValueSync<T>
 {
-	let stream = createLoadStreamBy(file, options, createStreamLineSync);
+	let stream = createLoadStreamBy(file, options, createStreamLineSync) as IStreamLineWithValueSync<T>;
+
+	/**
+	 * 掛上同步迭代器：於迭代時讀取已收集的值陣列，
+	 * 同步串流經 run() 後即完成整檔收集
+	 */
+	stream[Symbol.iterator] = function* ()
+	{
+		/** 值型別未約束為陣列，以 any 承接以迭代已收集的值 */
+		yield* (stream.value ?? []) as any;
+	};
 
 	/** 執行同步串流，開始讀取檔案 */
 	// @ts-ignore

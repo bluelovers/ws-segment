@@ -8,13 +8,14 @@ import Bluebird from 'bluebird';
 import { LF } from 'crlf-normalize';
 import { wrapStreamToPromise, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
 import createLoadStream, { type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
-import createLoadStreamSync from '@novel-segment/stream-loader-core/sync';
+import createLoadStreamSync, { type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
 import { autobind } from 'core-decorators';
 
 export type {
 	IRuntime,
 	ICallback,
 	IStreamLineWithValue,
+	IStreamLineWithValueSync,
 }
 
 /**
@@ -293,15 +294,16 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 * 以同步串流方式載入字典
 	 *
 	 * 建立可讀取串流以同步載入字典檔案。
+	 * 返回的串流已載入完畢，可直接以 for...of 逐列取得資料行。
 	 *
 	 * @param {string} file - 檔案路徑
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
-	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
+	 * @returns {IStreamLineWithValueSync<T>} 帶有值且可同步迭代的串流
 	 */
-	loadStreamSync(file: string, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>)
+	loadStreamSync(file: string, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValueSync<T>
 	{
-		return this._createStream(createLoadStreamSync, file, options, callback)
+		return this._createStream(createLoadStreamSync, file, options, callback) as IStreamLineWithValueSync<T>;
 	}
 
 	/**
