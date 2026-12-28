@@ -130,6 +130,19 @@ describe(basename(__filename, extname(__filename)), () =>
 			{
 				t.assert.deepEqual(await iterateStreamBy(source), await loadReference());
 			});
+
+			it(`以 ${name} 提供回呼時可 for await 逐列取值`, async (t: TestContext) =>
+			{
+				const rows: string[] = [];
+
+				for await (const row of loader.loadStream(source(), {}, () => undefined))
+				{
+					rows.push(row);
+				}
+
+				t.assert.deepEqual(rows, await loadReference());
+				t.assert.snapshot(rows);
+			});
 		}
 	});
 
@@ -163,6 +176,14 @@ describe(basename(__filename, extname(__filename)), () =>
 			it(`以 ${name} 不提供回呼時可 for...of 逐列取值`, async (t: TestContext) =>
 			{
 				t.assert.deepEqual([...loader.loadStreamSync(source())], await loadReference());
+			});
+
+			it(`以 ${name} 提供回呼時可 for...of 逐列取值`, async (t: TestContext) =>
+			{
+				const rows = [...loader.loadStreamSync(source(), {}, () => undefined)];
+
+				t.assert.deepEqual(rows, await loadReference());
+				t.assert.snapshot(rows);
 			});
 
 			it(`以 ${name} 於完成回呼交付與基準一致的值`, async (t: TestContext) =>
