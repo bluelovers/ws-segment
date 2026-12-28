@@ -4,83 +4,133 @@ import { basename, extname, resolve } from 'path';
 import { describe, it, type TestContext } from 'node:test';
 import { LoaderClass } from '../index';
 import { __TEST_FIXTURES } from './__root';
+import { createLoadSources } from './lib/helpers/load-sources';
 
-const file = resolve(__TEST_FIXTURES, 'slot-log.txt');
-
-const loader = createLoader();
-
-/** 建立預設載入器：各載入方法共用同一設定，結果方能互相比對 */
-function createLoader()
+describe(basename(__filename, extname(__filename)), () =>
 {
-	return LoaderClass.create<string[], string>();
-}
+	const sources = createLoadSources(resolve(__TEST_FIXTURES, 'slot-log.txt'));
 
-/** 基準資料：以非同步載入取得，其餘載入方法須與之相同 */
-function loadReference()
-{
-	return loader.load(file);
-}
-
-describe('loader: file', async () =>
-{
-	const expected = await loadReference();
-
-	it('load 載入非空資料', async (t: TestContext) =>
+	/** 建立預設載入器：各載入方法共用同一設定，結果方能互相比對 */
+	function createLoader()
 	{
-		const rows = expected;
+		return LoaderClass.create<string[], string>();
+	}
 
-		t.assert.ok(rows.length > 0, '載入非空');
-		t.assert.snapshot(rows);
-	});
-
-	it('loadSync 與基準一致', async (t: TestContext) =>
+	/** 基準資料：以檔案路徑非同步載入取得，其餘組合須與之相同 */
+	function loadReference()
 	{
-		t.assert.deepEqual(loader.loadSync(file), expected);
-	});
+		return createLoader().load(sources.file());
+	}
 
-	it('loadIterableSync 逐列產出與基準一致', async (t: TestContext) =>
+	/** 以指定來源呼叫非同步載入，回傳載入結果 */
+	function loadBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
 	{
-		const rows = [...loader.loadIterableSync(file)];
+		return createLoader().load(source());
+	}
 
-		t.assert.deepEqual(rows, expected);
-	});
-
-	it('loadIterableAsync 逐列產出與基準一致', async (t: TestContext) =>
+	/** 以指定來源呼叫同步載入，回傳載入結果 */
+	function loadSyncBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
 	{
-		const rows: string[] = [];
+		return createLoader().loadSync(source());
+	}
 
-		for await (const row of loader.loadIterableAsync(file))
+	describe('load', () =>
+	{
+		for (const [name, source] of Object.entries(sources))
 		{
-			rows.push(row);
+			it(`以 ${name} 載入與基準一致`, async (t: TestContext) =>
+			{
+				const rows = await loadBy(source);
+
+				t.assert.ok(rows.length > 0, '載入非空');
+				t.assert.deepEqual(rows, await loadReference());
+			});
 		}
 
-		t.assert.deepEqual(rows, expected);
+		it('檔案載入的資料結構受快照守護', async (t: TestContext) =>
+		{
+			t.assert.snapshot(await loadReference());
+		});
 	});
 
-	it('loadStream 於完成回呼交付與基準一致的值', async (t: TestContext) =>
+	describe('loadSync', () =>
 	{
-		const value = await new Promise<string[]>((resolvePromise, reject) =>
+		for (const [name, source] of Object.entries(sources))
 		{
-			loader.loadStream(file, {}, (err, data) =>
+			it(`以 ${name} 載入與基準一致`, async (t: TestContext) =>
 			{
-				if (err)
+				t.assert.deepEqual(loadSyncBy(source), await loadReference());
+			});
+		}
+	});
+
+	describe('loadIterableSync', () =>
+	{
+		for (const [name, source] of Object.entries(sources))
+		{
+			it(`以 ${name} 逐列產出與基準一致`, async (t: TestContext) =>
+			{
+				t.assert.deepEqual([...createLoader().loadIterableSync(source())], await loadReference());
+			});
+		}
+	});
+
+	describe('loadIterableAsync', () =>
+	{
+		for (const [name, source] of Object.entries(sources))
+		{
+			it(`以 ${name} 逐列產出與基準一致`, async (t: TestContext) =>
+			{
+				const rows: string[] = [];
+
+				for await (const row of createLoader().loadIterableAsync(source()))
 				{
-					reject(err);
-					return;
+					rows.push(row);
 				}
 
-				resolvePromise(data);
+				t.assert.deepEqual(rows, await loadReference());
 			});
-		});
-
-		t.assert.deepEqual(value, expected);
+		}
 	});
 
-	it('loadStreamSync 建立即交付已載入的值', async (t: TestContext) =>
+	describe('loadStream', () =>
 	{
-		const stream = loader.loadStreamSync(file);
+		/** 以完成回呼等待串流載入結束，回傳交付的值 */
+		function loadStreamBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
+		{
+			return new Promise<string[]>((resolvePromise, reject) =>
+			{
+				createLoader().loadStream(source(), {}, (err, data) =>
+				{
+					if (err)
+					{
+						reject(err);
+						return;
+					}
 
-		t.assert.deepEqual(stream.value, expected);
+					resolvePromise(data);
+				});
+			});
+		}
+
+		for (const [name, source] of Object.entries(sources))
+		{
+			it(`以 ${name} 於完成回呼交付與基準一致的值`, async (t: TestContext) =>
+			{
+				t.assert.deepEqual(await loadStreamBy(source), await loadReference());
+			});
+		}
+	});
+
+	describe('loadStreamSync', () =>
+	{
+		for (const [name, source] of Object.entries(sources))
+		{
+			it(`以 ${name} 建立即交付與基準一致的值`, async (t: TestContext) =>
+			{
+				t.assert.deepEqual(createLoader().loadStreamSync(source()).value, await loadReference());
+			});
+		}
 	});
 
 });

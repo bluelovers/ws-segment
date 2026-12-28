@@ -291,6 +291,10 @@ function toIterator(source: ILineSource): Iterator<string>
  * 自來源逐項拉取資料並推入串流：非同步路徑由 pipe 驅動並保留背壓，
  * 同步路徑則由 run() 一次性驅動至結尾，兩路徑共用同一個來源讀取實作。
  * 採與 ReadableSync 一致的暫停啟動模式。
+ *
+ * 不發出 close 事件：逐行轉換會轉發來源的 close 事件，而此類來源的
+ * close 早於轉換串流結束，會使以 for await 迭代的調用端誤判為提前關閉。
+ * 來源取盡以 end 表達，載入完成仍由轉換串流自身的 close 觸發。
  */
 export class ReadableFromSource extends stream.Readable
 {
@@ -319,7 +323,7 @@ export class ReadableFromSource extends stream.Readable
 	 */
 	constructor(source: ILineSource)
 	{
-		super();
+		super({ emitClose: false });
 
 		this.lineSource = toIterator(source);
 

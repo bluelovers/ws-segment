@@ -1,4 +1,4 @@
-exports[`loader > load 載入非空資料 1`] = `
+exports[`loader-methods.node-test.spec > load > 檔案載入的資料結構受快照守護 1`] = `
 [
   "slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist ",
   "slot launch_slot_: id  0 | task -1 | sampler params: ",
