@@ -3,6 +3,54 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stream-loader-core@1.0.33...@novel-segment/stream-loader-core@2.0.0) (2026-12-28)
+
+
+
+### ✨　Features
+
+* **core:** 優化型別定義並完善串流載入器模組結構 ([deb7c2c](https://github.com/bluelovers/ws-segment/commit/deb7c2cc53869eda33382ad268f8f085d3fcd2a3))
+* **dict-loader:** 新增支援非檔案來源（字串與迭代器）的載入方法 ([5c1272f](https://github.com/bluelovers/ws-segment/commit/5c1272fd26206031b26e9baaa5cf0d72048cd9f9))
+* **loader:** 引入執行期物件 (Runtime) 以支援跨行狀態追蹤 ([89dfb42](https://github.com/bluelovers/ws-segment/commit/89dfb428b818c4f652601aac68b3c82eef84421f))
+* **stream-loader-core:** 擴充支援非同步行來源 (Async Line Source) ([fdf32f4](https://github.com/bluelovers/ws-segment/commit/fdf32f4a8be6d9fd2b5ac582908ab40198bcbb8b))
+* **stream-loader-core:** 重構串流載入邏輯並抽象化建立流程 ([4311122](https://github.com/bluelovers/ws-segment/commit/4311122c232001157abf13916d9cb14dfcfc6dcb))
+
+
+### 📦　Code Refactoring
+
+* **core:** 統一載入 API 入參並簡化非檔案來源處理流程 ([657d613](https://github.com/bluelovers/ws-segment/commit/657d613f9e88825aecf101d90c82b5ea94efe4ea))
+* **core:** 強化同步串流的迭代能力與型別定義 ([3e97976](https://github.com/bluelovers/ws-segment/commit/3e9797679e30b7f2f451101aa425db0191e5d314))
+* **stream-loader:** 區分同步與非同步行輸入型別並優化串流處理 ([2b6306d](https://github.com/bluelovers/ws-segment/commit/2b6306d08bcdec36844dab97b274ec1938fc401f))
+* **stream-loader-core:** 優化串流型別定義與測試型別安全性 ([07abf24](https://github.com/bluelovers/ws-segment/commit/07abf24de37ec797752a94ac4c2535fe5761581a))
+* **stream-loader-core:** 統一同步與非同步載入的輸入解析邏輯 ([c85f5b9](https://github.com/bluelovers/ws-segment/commit/c85f5b9e90bff6a545781140830ba3c7ed1ed251))
+* **stream-loader-core:** 使用字串索引存取屬性以規避 TypeScript 型別檢查 ([eeac482](https://github.com/bluelovers/ws-segment/commit/eeac4826bf1ea8d887633ca705215fab443bbc1c))
+* **test:** 優化載入方法測試架構並修正串流行為 ([4a0ba9f](https://github.com/bluelovers/ws-segment/commit/4a0ba9f066cfe9c4c66374a66c2d5d71c4d6b7c0))
+
+
+### 📚　Documentation
+
+* **core:** 更新 dict-loader 與 stream-loader 的文件與套件資訊 ([2c8b2ee](https://github.com/bluelovers/ws-segment/commit/2c8b2eee8f4ece70b4b0c0d6d722bfa5dcce33b3))
+
+
+### 🚨　Tests
+
+* **stream-loader:** 強化同步串流狀態管理並擴充測試案例 ([eedf2f6](https://github.com/bluelovers/ws-segment/commit/eedf2f626a02c7573c118ca9ca8321bf69144582))
+* **stream-loader-core:** 增加同步載入對非同步串流的型別檢查 ([24da37c](https://github.com/bluelovers/ws-segment/commit/24da37c20d6c372e05b1a61ac007ac81067277a7))
+
+
+### 🛠　Build System
+
+* update build ([959f1be](https://github.com/bluelovers/ws-segment/commit/959f1be223d1bf18ccf57584dc8cc1a3416b82e0))
+* update build ([a2fe510](https://github.com/bluelovers/ws-segment/commit/a2fe51076dd15e3dccacca5cf443f95067c89e31))
+* update build ([523f35e](https://github.com/bluelovers/ws-segment/commit/523f35e95b58eaa161f7104dd269c20f6bce29f4))
+* update build ([1828917](https://github.com/bluelovers/ws-segment/commit/1828917ae6f92233037701ecc5f532c4cd5c7ec9))
+
+
+### 🔖　Miscellaneous
+
+* . ([2ce6580](https://github.com/bluelovers/ws-segment/commit/2ce6580df2163885747213b300d4d3d8577ecb07))
+
+
 ## [1.0.33](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stream-loader-core@1.0.32...@novel-segment/stream-loader-core@1.0.33) (2026-11-23)
 
 

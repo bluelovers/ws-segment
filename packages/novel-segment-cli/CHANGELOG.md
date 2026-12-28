@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/novel-segment-cli@1.1.146...novel-segment-cli@2.0.0) (2026-12-28)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化程式碼註解與文件描述 ([f145dde](https://github.com/bluelovers/ws-segment/commit/f145dde8750be69dc78a3b6374004c054055f63a))
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼中的英文註解與說明 ([5b087be](https://github.com/bluelovers/ws-segment/commit/5b087be8fbd93417f89baf63d6817a3edd58b711))
+
+
+### 🛠　Build System
+
+* update build ([65f2675](https://github.com/bluelovers/ws-segment/commit/65f26750921e20af266f69cceb8bdd71bbf28663))
+* update build ([1828917](https://github.com/bluelovers/ws-segment/commit/1828917ae6f92233037701ecc5f532c4cd5c7ec9))
+* **deps:** 更新依賴項目並優化模組導入方式 ([2d62f6c](https://github.com/bluelovers/ws-segment/commit/2d62f6c38d4631a741fff348353acc5cdbdf8813))
+
+
+### 🔖　Miscellaneous
+
+* . ([2e2e9ee](https://github.com/bluelovers/ws-segment/commit/2e2e9eee2405f929b5838ebda3b2dcd02b9497ca))
+
+
 ## [1.1.146](https://github.com/bluelovers/ws-segment/compare/novel-segment-cli@1.1.145...novel-segment-cli@1.1.146) (2026-12-09)
 
 

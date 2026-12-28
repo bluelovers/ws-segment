@@ -3,6 +3,44 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loaders@1.0.59...@novel-segment/loaders@2.0.0) (2026-12-28)
+
+
+
+### ✨　Features
+
+* **loader:** 引入執行期物件 (Runtime) 以支援跨行狀態追蹤 ([89dfb42](https://github.com/bluelovers/ws-segment/commit/89dfb428b818c4f652601aac68b3c82eef84421f))
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化程式碼註解與文件描述 ([f145dde](https://github.com/bluelovers/ws-segment/commit/f145dde8750be69dc78a3b6374004c054055f63a))
+* **loaders:** 移除載入器模組中的英文註解與冗餘標籤 ([fc0382e](https://github.com/bluelovers/ws-segment/commit/fc0382e371f4ca10779b34c2ea375ee81bc075be))
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼中的英文註解與說明 ([5b087be](https://github.com/bluelovers/ws-segment/commit/5b087be8fbd93417f89baf63d6817a3edd58b711))
+
+
+### 💎　Styles
+
+* **loaders:** 移除程式碼註解中的英文對照 ([79a40be](https://github.com/bluelovers/ws-segment/commit/79a40beaf27249fd496047d2d8bec2cc03ea82a1))
+
+
+### 🛠　Build System
+
+* update build ([65f2675](https://github.com/bluelovers/ws-segment/commit/65f26750921e20af266f69cceb8bdd71bbf28663))
+* update build ([959f1be](https://github.com/bluelovers/ws-segment/commit/959f1be223d1bf18ccf57584dc8cc1a3416b82e0))
+* update build ([1828917](https://github.com/bluelovers/ws-segment/commit/1828917ae6f92233037701ecc5f532c4cd5c7ec9))
+* **deps:** 更新依賴項目並優化模組導入方式 ([2d62f6c](https://github.com/bluelovers/ws-segment/commit/2d62f6c38d4631a741fff348353acc5cdbdf8813))
+
+
+### 🔖　Miscellaneous
+
+* . ([2e2e9ee](https://github.com/bluelovers/ws-segment/commit/2e2e9eee2405f929b5838ebda3b2dcd02b9497ca))
+
+
 ## [1.0.59](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loaders@1.0.58...@novel-segment/loaders@1.0.59) (2026-12-09)
 
 **Note:** Version bump only for package @novel-segment/loaders

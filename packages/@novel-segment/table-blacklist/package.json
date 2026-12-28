@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/table-blacklist",
-  "version": "1.0.26",
+  "version": "2.0.0",
   "description": "",
   "keywords": [
     "NLP",
@@ -128,9 +128,9 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/table-core-abstract": "^1.0.30",
-    "@novel-segment/table-line": "^1.0.29",
-    "@novel-segment/types": "^1.0.16",
+    "@novel-segment/table-core-abstract": "^2.0.0",
+    "@novel-segment/table-line": "^2.0.0",
+    "@novel-segment/types": "^2.0.0",
     "ts-type": "^3.0.24"
   },
   "publishConfig": {

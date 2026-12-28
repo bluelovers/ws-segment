@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-synonym@1.0.26...@novel-segment/table-synonym@2.0.0) (2026-12-28)
+
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼中的英文註解與說明 ([5b087be](https://github.com/bluelovers/ws-segment/commit/5b087be8fbd93417f89baf63d6817a3edd58b711))
+
+
+### 🔖　Miscellaneous
+
+* . ([2e2e9ee](https://github.com/bluelovers/ws-segment/commit/2e2e9eee2405f929b5838ebda3b2dcd02b9497ca))
+
+
 ## [1.0.26](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-synonym@1.0.25...@novel-segment/table-synonym@1.0.26) (2026-12-09)
 
 

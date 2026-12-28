@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/postag@1.0.34...@novel-segment/postag@2.0.0) (2026-12-28)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化程式碼註解與文件描述 ([f145dde](https://github.com/bluelovers/ws-segment/commit/f145dde8750be69dc78a3b6374004c054055f63a))
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼中的英文註解與說明 ([5b087be](https://github.com/bluelovers/ws-segment/commit/5b087be8fbd93417f89baf63d6817a3edd58b711))
+
+
+### 🛠　Build System
+
+* update build ([65f2675](https://github.com/bluelovers/ws-segment/commit/65f26750921e20af266f69cceb8bdd71bbf28663))
+
+
+### 🔖　Miscellaneous
+
+* . ([2e2e9ee](https://github.com/bluelovers/ws-segment/commit/2e2e9eee2405f929b5838ebda3b2dcd02b9497ca))
+
+
 ## [1.0.34](https://github.com/bluelovers/ws-segment/compare/@novel-segment/postag@1.0.33...@novel-segment/postag@1.0.34) (2026-12-09)
 
 

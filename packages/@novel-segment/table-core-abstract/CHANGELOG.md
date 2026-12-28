@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-core-abstract@1.0.30...@novel-segment/table-core-abstract@2.0.0) (2026-12-28)
+
+
+
+### 📚　Documentation
+
+* **table:** 移除程式碼註解中的英文翻譯 ([8b31583](https://github.com/bluelovers/ws-segment/commit/8b31583ac9b99a80ea1459883bfd693afafaae69))
+
+
+### 🛠　Build System
+
+* update build ([523f35e](https://github.com/bluelovers/ws-segment/commit/523f35e95b58eaa161f7104dd269c20f6bce29f4))
+* update build ([1828917](https://github.com/bluelovers/ws-segment/commit/1828917ae6f92233037701ecc5f532c4cd5c7ec9))
+
+
 ## [1.0.30](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-core-abstract@1.0.29...@novel-segment/table-core-abstract@1.0.30) (2026-12-09)
 
 

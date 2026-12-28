@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.0.0](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.217...segment-dict@3.0.0) (2026-12-28)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化程式碼註解與文件描述 ([f145dde](https://github.com/bluelovers/ws-segment/commit/f145dde8750be69dc78a3b6374004c054055f63a))
+
+
+### 🛠　Build System
+
+* update build ([65f2675](https://github.com/bluelovers/ws-segment/commit/65f26750921e20af266f69cceb8bdd71bbf28663))
+* update build ([959f1be](https://github.com/bluelovers/ws-segment/commit/959f1be223d1bf18ccf57584dc8cc1a3416b82e0))
+* **deps:** 遷移至 fast-glob 並更新測試與發佈腳本 ([b671c45](https://github.com/bluelovers/ws-segment/commit/b671c45d963cbb476d9db0d9d552a8535e317701))
+
+
+### ♻️　Chores
+
+* sync version ([f66c82f](https://github.com/bluelovers/ws-segment/commit/f66c82f385dd661aa121c5c9d14becf4ebf1c604))
+
+
+### 🔖　Miscellaneous
+
+* . ([2e2e9ee](https://github.com/bluelovers/ws-segment/commit/2e2e9eee2405f929b5838ebda3b2dcd02b9497ca))
+
+
 ## [2.3.217](https://github.com/bluelovers/ws-segment/compare/segment-dict@2.3.216...segment-dict@2.3.217) (2026-12-09)
 
 

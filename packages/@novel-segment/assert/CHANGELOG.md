@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/assert@1.0.16...@novel-segment/assert@2.0.0) (2026-12-28)
+
+
+
+### 📦　Code Refactoring
+
+* **core:** 優化程式碼註解與文件描述 ([f145dde](https://github.com/bluelovers/ws-segment/commit/f145dde8750be69dc78a3b6374004c054055f63a))
+
+
+### 🛠　Build System
+
+* update build ([523f35e](https://github.com/bluelovers/ws-segment/commit/523f35e95b58eaa161f7104dd269c20f6bce29f4))
+* **deps:** 更新依賴項目並優化模組導入方式 ([2d62f6c](https://github.com/bluelovers/ws-segment/commit/2d62f6c38d4631a741fff348353acc5cdbdf8813))
+
+
 ## [1.0.16](https://github.com/bluelovers/ws-segment/compare/@novel-segment/assert@1.0.15...@novel-segment/assert@1.0.16) (2026-12-09)
 
 

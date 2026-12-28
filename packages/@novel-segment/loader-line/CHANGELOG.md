@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loader-line@1.0.39...@novel-segment/loader-line@2.0.0) (2026-12-28)
+
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼註解中的英文翻譯 ([3d59306](https://github.com/bluelovers/ws-segment/commit/3d59306a53dcf039fb8a6a6ac9c3083314e63851))
+
+
+### 🛠　Build System
+
+* update build ([959f1be](https://github.com/bluelovers/ws-segment/commit/959f1be223d1bf18ccf57584dc8cc1a3416b82e0))
+* update build ([1828917](https://github.com/bluelovers/ws-segment/commit/1828917ae6f92233037701ecc5f532c4cd5c7ec9))
+
+
 ## [1.0.39](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loader-line@1.0.38...@novel-segment/loader-line@1.0.39) (2026-12-09)
 
 **Note:** Version bump only for package @novel-segment/loader-line

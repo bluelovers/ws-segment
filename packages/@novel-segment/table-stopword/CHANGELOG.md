@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-stopword@1.0.26...@novel-segment/table-stopword@2.0.0) (2026-12-28)
+
+
+
+### 📚　Documentation
+
+* **table:** 移除程式碼註解中的英文翻譯 ([8b31583](https://github.com/bluelovers/ws-segment/commit/8b31583ac9b99a80ea1459883bfd693afafaae69))
+
+
+### 🛠　Build System
+
+* update build ([523f35e](https://github.com/bluelovers/ws-segment/commit/523f35e95b58eaa161f7104dd269c20f6bce29f4))
+
+
 ## [1.0.26](https://github.com/bluelovers/ws-segment/compare/@novel-segment/table-stopword@1.0.25...@novel-segment/table-stopword@1.0.26) (2026-12-09)
 
 
