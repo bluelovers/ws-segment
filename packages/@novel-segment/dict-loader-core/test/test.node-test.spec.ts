@@ -5,6 +5,7 @@ import { basename, extname, resolve } from 'path';
 import { describe, it, type TestContext } from 'node:test';
 import { ReadableFromSource } from '@novel-segment/stream-loader-core/line';
 import { LoaderClass } from '../index';
+import { __TEST_FIXTURES } from './__root';
 
 type IGroup = {
 	lines: string[],
@@ -15,9 +16,9 @@ type IAnalyzeRuntime = {
 	current?: IGroup,
 };
 
-describe(basename(__filename, extname(__filename)), () =>
+describe('test.node-test.spec.ts', () =>
 {
-	const file = resolve(__dirname, './fixtures/slot-log.txt');
+	const file = resolve(__TEST_FIXTURES, 'slot-log.txt');
 
 	it('以選項建立支援續行的分析器', async (t: TestContext) =>
 	{

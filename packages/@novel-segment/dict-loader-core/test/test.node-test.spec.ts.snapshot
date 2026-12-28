@@ -1,4 +1,4 @@
-exports[`test.node-test.spec > 以選項建立支援續行的分析器 1`] = `
+exports[`test.node-test.spec.ts > 以選項建立支援續行的分析器 1`] = `
 [
   {
     "lines": [
