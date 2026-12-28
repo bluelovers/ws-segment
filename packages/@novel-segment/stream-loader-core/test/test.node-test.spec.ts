@@ -58,7 +58,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		t.assert.equal((stream as any).pipeRuntime, injected, 'pipeRuntime 為注入的實例');
 	});
 
-	it('同步載入的 mapper 同樣接收 (line, self, runtime)', (t: TestContext) =>
+	it('sync 載入的 mapper 同樣接收 (line, self, runtime)', (t: TestContext) =>
 	{
 		const seen: ISeen[] = [];
 

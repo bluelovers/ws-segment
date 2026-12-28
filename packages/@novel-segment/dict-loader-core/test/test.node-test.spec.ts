@@ -58,7 +58,7 @@ describe('test.node-test.spec.ts', () =>
 		t.assert.snapshot(groups);
 	});
 
-	it('同步生成器逐列產出與載入結果一致', async (t: TestContext) =>
+	it('sync 生成器逐列產出與載入結果一致', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
@@ -68,7 +68,7 @@ describe('test.node-test.spec.ts', () =>
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 
-	it('非同步生成器逐列產出與載入結果一致', async (t: TestContext) =>
+	it('async 生成器逐列產出與載入結果一致', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
@@ -82,7 +82,7 @@ describe('test.node-test.spec.ts', () =>
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 
-	it('同步串流可直接以 for...of 逐列取值', async (t: TestContext) =>
+	it('sync 串流可直接以 for...of 逐列取值', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
@@ -96,7 +96,7 @@ describe('test.node-test.spec.ts', () =>
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 
-	it('create<string[][], string[]> 的同步串流逐列交付字串陣列', async (t: TestContext) =>
+	it('create<string[][], string[]> 的 sync 串流逐列交付字串陣列', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[][], string[]>({
 
@@ -133,7 +133,7 @@ describe('test.node-test.spec.ts', () =>
 		return lines;
 	}
 
-	it('以字串內容非同步載入與檔案載入一致', async (t: TestContext) =>
+	it('以字串內容 async 載入與檔案載入一致', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
@@ -143,7 +143,7 @@ describe('test.node-test.spec.ts', () =>
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 
-	it('以行陣列同步載入與檔案載入一致', async (t: TestContext) =>
+	it('以行陣列 sync 載入與檔案載入一致', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
@@ -153,7 +153,7 @@ describe('test.node-test.spec.ts', () =>
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 
-	it('以迭代器的同步串流可直接以 for...of 逐列取值', async (t: TestContext) =>
+	it('以迭代器的 sync 串流可直接以 for...of 逐列取值', async (t: TestContext) =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 

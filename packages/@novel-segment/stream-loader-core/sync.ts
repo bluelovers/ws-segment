@@ -102,7 +102,19 @@ export function createStreamLineSync(file: ILineInputSync, fn?: (data: string) =
 
 export function createStreamLineSync(file: ILineInputSync, fn?, options?: IOptions)
 {
-	return pipeStreamLine(_createReadableBy(file, createReadStreamSync), fn, options);
+	const src = _createReadableBy(file, createReadStreamSync);
+
+	/**
+	 * 同步載入須以 run() 驅動來源至結尾；
+	 * 來源不具 run() 代表誤用非同步串流，於此明確拒絕，
+	 * 避免延遲至收尾時才以難以辨識的錯誤失敗
+	 */
+	if (typeof (src as ReadableSync).run !== 'function')
+	{
+		throw new TypeError('Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods');
+	}
+
+	return pipeStreamLine(src, fn, options);
 }
 
 /**
