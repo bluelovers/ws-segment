@@ -55,4 +55,28 @@ describe(basename(__filename, extname(__filename)), () =>
 		t.assert.snapshot(groups);
 	});
 
+	it('同步生成器逐列產出與載入結果一致', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[], string>();
+
+		const rows: string[] = [...loader.loadIterableSync(file)];
+
+		t.assert.ok(rows.length > 0, '逐列產出非空');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
+	it('非同步生成器逐列產出與載入結果一致', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[], string>();
+
+		const rows: string[] = [];
+		for await (const row of loader.loadIterableAsync(file))
+		{
+			rows.push(row);
+		}
+
+		t.assert.ok(rows.length > 0, '逐列產出非空');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
 });

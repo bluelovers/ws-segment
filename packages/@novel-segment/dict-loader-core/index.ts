@@ -235,6 +235,46 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	}
 
 	/**
+	 * 以同步生成器載入字典
+	 *
+	 * 以同步生成器 (Sync Generator) 逐列產出字典資料，便於以 for...of 逐列處理。
+	 * 內部以同步載入取得完整資料後再逐列產出。
+	 *
+	 * @param {string} file - 檔案路徑
+	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+	 * @returns {Generator<TRow, void, undefined>} 逐列產出資料行的生成器
+	 */
+	*loadIterableSync(file: string, options: IOptions<T, TRow, TRuntime> = {}): Generator<TRow, void, undefined>
+	{
+		let stream = this.loadSync(file, options) as unknown as Iterable<TRow>;
+
+		for (let row of stream)
+		{
+			yield row;
+		}
+	}
+
+	/**
+	 * 以非同步生成器載入字典
+	 *
+	 * 以非同步生成器 (Async Generator) 於讀取過程中逐列交付資料行，
+	 * 適合大型檔案的逐列處理，無需先載入完整資料。
+	 *
+	 * @param {string} file - 檔案路徑
+	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+	 * @returns {AsyncGenerator<TRow, void, undefined>} 逐列產出資料行的非同步生成器
+	 */
+	async *loadIterableAsync(file: string, options: IOptions<T, TRow, TRuntime> = {}): AsyncGenerator<TRow, void, undefined>
+	{
+		let stream = this.loadStream(file, options) as unknown as AsyncIterable<TRow>;
+
+		for await (let row of stream)
+		{
+			yield row;
+		}
+	}
+
+	/**
 	 * 以串流方式載入字典
 	 *
 	 * 建立可讀取串流以載入字典檔案。
