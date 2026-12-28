@@ -16,6 +16,6 @@
     "__fixtures__",
     "__snapshots__",
     "coverage",
-    "test"
+    // "test"
   ]
 }
