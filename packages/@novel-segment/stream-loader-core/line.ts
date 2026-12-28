@@ -197,6 +197,22 @@ export function pipeStreamLine(src: any, fn?, options?: IOptions): IStreamLine
 }
 
 /**
+ * 依輸入建立可讀來源
+ *
+ * 字串一律視為檔案路徑，交由指定的檔案讀取器建立可讀串流；
+ * 非字串輸入本身即為可讀串流，直接沿用。
+ * 使非同步與同步載入共用同一套輸入解讀規則，僅檔案讀取器有別。
+ *
+ * @param {ILineInput} file - 檔案路徑或可讀串流
+ * @param {Function} createFromFile - 檔案讀取器
+ * @returns 可讀來源
+ */
+export function _createReadableBy(file: ILineInput, createFromFile: (file: string) => stream.Readable): stream.Readable
+{
+	return typeof file === 'string' ? createFromFile(file) : file;
+}
+
+/**
  * 建立逐行串流讀取器
  *
  * 建立一個可讀串流，逐行輸出內容。
@@ -221,7 +237,7 @@ export function createStreamLine(file: ILineInput, fn?: (data: string) => any, o
 
 export function createStreamLine(file: ILineInput, fn?, options?: IOptions)
 {
-	return pipeStreamLine(typeof file === 'string' ? createReadStream(file) : file, fn, options);
+	return pipeStreamLine(_createReadableBy(file, createReadStream), fn, options);
 }
 
 /**

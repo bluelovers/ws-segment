@@ -9,7 +9,7 @@ import { Readable } from 'stream';
 import { openSync, readSync } from 'fs';
 import { resolve } from 'path';
 import EventEmitter from 'events';
-import { ILineInputSync, IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './line';
+import { _createReadableBy, ILineInputSync, IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './line';
 import { createLoadStreamBy, ILoadStreamOptions } from './stream';
 
 /**
@@ -102,7 +102,7 @@ export function createStreamLineSync(file: ILineInputSync, fn?: (data: string) =
 
 export function createStreamLineSync(file: ILineInputSync, fn?, options?: IOptions)
 {
-	return pipeStreamLine(typeof file === 'string' ? createReadStreamSync(file) : file, fn, options);
+	return pipeStreamLine(_createReadableBy(file, createReadStreamSync), fn, options);
 }
 
 /**
