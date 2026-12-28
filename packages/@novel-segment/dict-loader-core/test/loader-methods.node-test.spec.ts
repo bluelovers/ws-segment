@@ -2,13 +2,16 @@
 
 import { basename, extname, resolve } from 'path';
 import { describe, it, type TestContext } from 'node:test';
-import { type ILineInput } from '@novel-segment/stream-loader-core/line';
+import { type ILineInput, type ILineInputSync } from '@novel-segment/stream-loader-core/line';
 import { LoaderClass } from '../index';
 import { __TEST_FIXTURES } from './__root';
 import { createLoadSources } from './lib/helpers/load-sources';
 
 /** 載入來源建立函式：sync 與 async 載入方法的入參皆為此型別的子集 */
 type ISourceFactory = () => ILineInput;
+
+/** sync 載入來源建立函式：僅限可同步驅動的入參 */
+type ISyncSourceFactory = () => ILineInputSync;
 
 describe(basename(__filename, extname(__filename)), () =>
 {
@@ -114,7 +117,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			{
 				const rows: string[] = [];
 
-				for await (const row of loader.loadStream(source()) as any as AsyncIterable<string>)
+				for await (const row of loader.loadStream(source()))
 				{
 					rows.push(row);
 				}
@@ -139,7 +142,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			{
 				const rows: string[] = [];
 
-				for await (const row of loader.loadStream(source(), {}, () => undefined) as any as AsyncIterable<string>)
+				for await (const row of loader.loadStream(source(), {}, () => undefined))
 				{
 					rows.push(row);
 				}
@@ -153,7 +156,7 @@ describe(basename(__filename, extname(__filename)), () =>
 	describe('loadStreamSync', () =>
 	{
 		/** 以完成回呼等待串流載入結束，回傳交付的值 */
-		function loadStreamSyncBy(source: ISourceFactory)
+		function loadStreamSyncBy(source: ISyncSourceFactory)
 		{
 			return new Promise<string[]>((resolvePromise, reject) =>
 			{

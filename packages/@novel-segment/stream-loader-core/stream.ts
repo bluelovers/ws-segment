@@ -140,6 +140,10 @@ export function createLoadStreamBy<T, TSource = string>(source: TSource,
 
 	let stream: IStreamLineWithValue<any>;
 
+	/**
+	 * 工廠回傳的 IStreamLine 未宣告可迭代性（執行期為可讀的轉換串流），
+	 * 於此收窄為掛載 value 之後的帶值串流
+	 */
 	stream = fnCreateStreamLine(source, function (line)
 	{
 		/**
@@ -163,7 +167,7 @@ export function createLoadStreamBy<T, TSource = string>(source: TSource,
 				options.callback.call(this, null, stream.value, stream)
 			}
 		},
-	});
+	}) as IStreamLineWithValue<any>;
 
 	/** 掛載執行期物件，供完成回呼於載入完成後取用 */
 	// @ts-ignore
