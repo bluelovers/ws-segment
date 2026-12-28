@@ -138,14 +138,12 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 
 	/**
 	 * 內部字串修剪方法
-	 * Internal String Trim Method
 	 *
 	 * 移除字串前後的空白字元。
-	 * Removes leading and trailing whitespace from a string.
 	 *
 	 * @protected
-	 * @param {string} s - 要修剪的字串 / String to trim
-	 * @returns {string} 修剪後的字串 / Trimmed string
+	 * @param {string} s - 要修剪的字串
+	 * @returns {string} 修剪後的字串
 	 */
 	protected _trim(s: string)
 	{

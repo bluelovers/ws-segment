@@ -1,12 +1,8 @@
 /**
- * 詞性標記轉換器工廠
- * POS Tag Translator Factory
+ * 詞性標記轉換器工廠 (POS Tag Translator Factory)
  *
- * 提供建立詞性標記名稱轉換器的工廠函數。
+ * 提供建立詞性標記名稱轉換器的工廠函數，
  * 可根據不同的語言字典建立對應的轉換器。
- *
- * Provides factory function for creating POS tag name translators.
- * Can create corresponding translators based on different language dictionaries.
  *
  * @module @novel-segment/postag
  */
@@ -18,13 +14,9 @@ import { enumIsNaN } from './enum';
 
 /**
  * 建立詞性標記轉換器
- * Create POS Tag Translator
  *
  * 建立一個轉換函數，將詞性標記代碼轉換為對應的語言名稱。
  * 支援單一詞性或多重詞性組合（使用位元運算）。
- *
- * Creates a conversion function that converts POS tag codes to corresponding language names.
- * Supports single POS or multiple POS combinations (using bitwise operations).
  *
  * @param {typeof POSTAG} POSTagDict - 詞性標記列舉字典 / POS tag enumeration dictionary
  * @param {ITSPartialRecord<IPOSTAG_KEYS, string>} I18NDict - 國際化名稱字典 / i18n name dictionary
@@ -39,48 +31,47 @@ import { enumIsNaN } from './enum';
 export function getPOSTagTranslator(POSTagDict: typeof POSTAG, I18NDict: ITSPartialRecord<IPOSTAG_KEYS, string>)
 {
 	/**
-	 * 詞性標記轉換函數
-	 * POS Tag Translator Function
+	 * 詞性標記轉換函數 (POS Tag Translator)
 	 *
 	 * @param {POSTAG | IPOSTAG_KEYS | number} p - 詞性標記代碼或名稱 / POS tag code or name
 	 * @returns {string} 對應的語言名稱 / Corresponding language name
 	 */
 	return (p: POSTAG | IPOSTAG_KEYS | number): string =>
 	{
-		// 如果是字串鍵名（非數字），直接查表 / If string key name (non-numeric), lookup directly
+		/** 若為字串鍵名（非數字），直接查表 */
 		if (enumIsNaN(p))
 		{
 			return I18NDict[p] || I18NDict.UNK;
 		}
 
-		// 將字串數字轉換為數值 / Convert string number to numeric value
+		/** 將字串數字轉換為數值 */
 		if (typeof p === 'string')
 		{
 			p = Number(p);
 		}
 
-		// 使用位元運算檢查所有可能的詞性組合 / Use bitwise operations to check all possible POS combinations
+		/** 以位元運算檢查所有可能的詞性組合 */
 		let ret = POSTAG_KEYS.reduce(function (ret, i)
 		{
-			// 檢查該詞性位元是否被設定 / Check if the POS bit is set
+			/** 檢查該詞性位元是否被設定 */
 			if ((<number>p & <number>POSTAG[i]))
 				//if ((<number>p & <number>POSTAG[i]) > 0)
 			{
-				// 將對應的名稱加入結果陣列 / Add corresponding name to result array
+				/** 將對應的名稱加入結果陣列 */
 				ret.push(I18NDict[i] || i);
 			}
 
 			return ret;
 		}, [] as string[]);
 
-		// 若無匹配的詞性，返回未知標記 / If no matching POS, return unknown tag
+		/** 若無匹配的詞性，返回未知標記 */
 		if (ret.length < 1)
 		{
 			return I18NDict.UNK;
 		}
 		else
 		{
-			// 將所有匹配的詞性名稱以逗號連接 / Join all matched POS names with comma
+			/** 將所有匹配的詞性名稱以逗號連接 */
 			return ret.toString();
 		}
 	};

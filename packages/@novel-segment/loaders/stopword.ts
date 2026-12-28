@@ -1,9 +1,6 @@
 /**
- * 分隔詞字典載入器
- * Stopword (Separator) Dictionary Loader
- *
- * 此模組重新匯出 @novel-segment/loader-stopword 的所有功能，
- * 提供分隔詞字典的載入能力，用於切割字串、進行簡易斷詞。
+ * 分隔詞 (Stopword, Separator) 字典載入器，
+ * 用於切割字串、進行簡易斷詞。
  */
 
 export * from '@novel-segment/loader-stopword';
