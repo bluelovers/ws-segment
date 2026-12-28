@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import { PassThrough } from 'stream';
-import { ReadableFromSource, type ILineInput, type ILineInputSync } from '@novel-segment/stream-loader-core/line';
+import { ReadableFromAsyncSource, ReadableFromSource, type ILineInput, type ILineInputSync } from '@novel-segment/stream-loader-core/line';
 import { createReadStreamSync } from '@novel-segment/stream-loader-core/sync';
 
 /**
@@ -49,13 +49,14 @@ export function createLoadSources(file: string)
 	};
 
 	return {
-		/** 同步與非同步載入方法皆可用的來源 */
+		/** sync 與 async 載入方法皆可用的來源 */
 		sync: common,
 
 		/**
-		 * 非同步載入方法另接受的來源：
+		 * async 載入方法另接受的來源：
 		 * 一般可讀串流無檔案路徑與檔案描述符，用以覆蓋逐行轉換的來源尺寸判斷分支；
-		 * 同步讀取器建立的串流則驗證同步來源得交由非同步載入方法驅動
+		 * sync 讀取器建立的串流則驗證 sync 來源得交由 async 載入方法驅動；
+		 * async 行來源則驗證 AsyncGenerator 得直接作為入參或經包裝後傳入
 		 */
 		async: {
 			...common,
@@ -66,6 +67,14 @@ export function createLoadSources(file: string)
 				return pass;
 			},
 			syncStream: (): ILineInput => createReadStreamSync(file),
+			asyncGen: (): ILineInput => (async function* ()
+			{
+				yield* readLines();
+			})(),
+			asyncSource: (): ILineInput => new ReadableFromAsyncSource((async function* ()
+			{
+				yield* readLines();
+			})()),
 		},
 	};
 }

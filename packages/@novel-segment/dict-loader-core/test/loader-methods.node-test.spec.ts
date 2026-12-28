@@ -7,7 +7,7 @@ import { LoaderClass } from '../index';
 import { __TEST_FIXTURES } from './__root';
 import { createLoadSources } from './lib/helpers/load-sources';
 
-/** 載入來源建立函式：同步與非同步載入方法的入參皆為此型別的子集 */
+/** 載入來源建立函式：sync 與 async 載入方法的入參皆為此型別的子集 */
 type ISourceFactory = () => ILineInput;
 
 describe(basename(__filename, extname(__filename)), () =>
@@ -20,7 +20,7 @@ describe(basename(__filename, extname(__filename)), () =>
 	 */
 	const loader = LoaderClass.create<string[], string>();
 
-	/** 基準資料：以檔案路徑非同步載入取得，僅讀取一次，其餘組合須與之相同 */
+	/** 基準資料：以檔案路徑 async 載入取得，僅讀取一次，其餘組合須與之相同 */
 	let reference: Promise<string[]> | undefined;
 
 	function loadReference()
@@ -107,7 +107,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			});
 		}
 
-		/** 不提供回呼時，以非同步迭代逐列取值 */
+		/** 不提供回呼時，以 async 迭代逐列取值 */
 		function iterateStreamBy(source: ISourceFactory)
 		{
 			return (async function ()

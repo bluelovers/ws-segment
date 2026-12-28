@@ -1,23 +1,35 @@
-exports[`stream-crossing.node-test.spec > async 串流誤用於 sync 載入方法 > loadIterableSync 拒絕 fs 來源 1`] = `
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadIterableSync 拒絕 fs 來源 1`] = `
 "TypeError: Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods"
 `;
 
-exports[`stream-crossing.node-test.spec > async 串流誤用於 sync 載入方法 > loadIterableSync 拒絕 pass 來源 1`] = `
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadIterableSync 拒絕 gen 來源 1`] = `
+"TypeError: Sync loading source must be drivable to the end: ReadableFromAsyncSource.run() is not supported; an async line source cannot be used with sync loading methods"
+`;
+
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadIterableSync 拒絕 pass 來源 1`] = `
 "TypeError: Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods"
 `;
 
-exports[`stream-crossing.node-test.spec > async 串流誤用於 sync 載入方法 > loadStreamSync 拒絕 fs 來源 1`] = `
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadStreamSync 拒絕 fs 來源 1`] = `
 "TypeError: Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods"
 `;
 
-exports[`stream-crossing.node-test.spec > async 串流誤用於 sync 載入方法 > loadStreamSync 拒絕 pass 來源 1`] = `
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadStreamSync 拒絕 gen 來源 1`] = `
+"TypeError: Sync loading source must be drivable to the end: ReadableFromAsyncSource.run() is not supported; an async line source cannot be used with sync loading methods"
+`;
+
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadStreamSync 拒絕 pass 來源 1`] = `
 "TypeError: Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods"
 `;
 
-exports[`stream-crossing.node-test.spec > async 串流誤用於 sync 載入方法 > loadSync 拒絕 fs 來源 1`] = `
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadSync 拒絕 fs 來源 1`] = `
 "TypeError: Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods"
 `;
 
-exports[`stream-crossing.node-test.spec > async 串流誤用於 sync 載入方法 > loadSync 拒絕 pass 來源 1`] = `
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadSync 拒絕 gen 來源 1`] = `
+"TypeError: Sync loading source must be drivable to the end: ReadableFromAsyncSource.run() is not supported; an async line source cannot be used with sync loading methods"
+`;
+
+exports[`stream-crossing.node-test.spec > async 來源誤用於 sync 載入方法 > loadSync 拒絕 pass 來源 1`] = `
 "TypeError: Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods"
 `;

@@ -23,25 +23,31 @@ describe(basename(__filename, extname(__filename)), () =>
 		return reference ??= loader.load(file);
 	}
 
-	/** sync 來源：由同步讀取器建立，具備 run() 得同步驅動，亦交由 async 載入方法驅動 */
+	/** sync 來源：由 sync 讀取器建立，具備 run() 得 sync 驅動，亦交由 async 載入方法驅動 */
 	function createSyncStream()
 	{
 		return createReadStreamSync(file);
 	}
 
 	/**
-	 * async 來源：皆不具 run()，僅得用於 async 載入方法
+	 * async 來源：皆不具可同步驅動的 run()，僅得用於 async 載入方法
 	 *
 	 * 每次呼叫建立新實例，避免同一實例被重複消耗。
 	 */
-	function createAsyncStreams()
+	function createAsyncSources()
 	{
+		const content = readFileSync(file, 'utf8');
+
 		const pass = new PassThrough();
-		pass.end(readFileSync(file, 'utf8'));
+		pass.end(content);
 
 		return {
 			fs: createReadStream(file),
 			pass,
+			gen: (async function* ()
+			{
+				yield* content.split('\n');
+			})(),
 		};
 	}
 
@@ -111,13 +117,13 @@ describe(basename(__filename, extname(__filename)), () =>
 		});
 	});
 
-	describe('async 串流誤用於 sync 載入方法', () =>
+	describe('async 來源誤用於 sync 載入方法', () =>
 	{
-		for (const name of ['fs', 'pass'] as const)
+		for (const name of ['fs', 'pass', 'gen'] as const)
 		{
 			it(`loadSync 拒絕 ${name} 來源`, (t: TestContext) =>
 			{
-				const streams = createAsyncStreams();
+				const streams = createAsyncSources();
 
 				const err = captureError(() =>
 				{
@@ -131,7 +137,7 @@ describe(basename(__filename, extname(__filename)), () =>
 
 			it(`loadIterableSync 拒絕 ${name} 來源`, (t: TestContext) =>
 			{
-				const streams = createAsyncStreams();
+				const streams = createAsyncSources();
 
 				const err = captureError(() =>
 				{
@@ -145,7 +151,7 @@ describe(basename(__filename, extname(__filename)), () =>
 
 			it(`loadStreamSync 拒絕 ${name} 來源`, (t: TestContext) =>
 			{
-				const streams = createAsyncStreams();
+				const streams = createAsyncSources();
 
 				const err = captureError(() =>
 				{

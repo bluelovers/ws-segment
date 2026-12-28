@@ -200,16 +200,27 @@ export function pipeStreamLine(src: any, fn?, options?: IOptions): IStreamLine
  * 依輸入建立可讀來源
  *
  * 字串一律視為檔案路徑，交由指定的檔案讀取器建立可讀串流；
- * 非字串輸入本身即為可讀串流，直接沿用。
+ * 可讀串流直接沿用；其餘為非同步行來源，包裝為可讀串流。
  * 使非同步與同步載入共用同一套輸入解讀規則，僅檔案讀取器有別。
  *
- * @param {ILineInput} file - 檔案路徑或可讀串流
+ * @param {ILineInput} file - 檔案路徑、可讀串流或非同步行來源
  * @param {Function} createFromFile - 檔案讀取器
  * @returns 可讀來源
  */
 export function _createReadableBy(file: ILineInput, createFromFile: (file: string) => stream.Readable): stream.Readable
 {
-	return typeof file === 'string' ? createFromFile(file) : file;
+	if (typeof file === 'string')
+	{
+		return createFromFile(file);
+	}
+
+	/** 可讀串流沿用；非同步行來源（AsyncGenerator 等）須先包裝為可讀串流 */
+	if (file instanceof stream.Readable)
+	{
+		return file;
+	}
+
+	return new ReadableFromAsyncSource(file);
 }
 
 /**
@@ -250,22 +261,33 @@ export function createStreamLine(file: ILineInput, fn?, options?: IOptions)
 export type ILineSource = string | Iterable<string> | Iterator<string>;
 
 /**
+ * 非同步行來源類型 (Async Line Source)
+ *
+ * 以非同步可迭代物件或非同步迭代器（例如 AsyncGenerator）提供逐行資料，
+ * 每個項目各代表一列；僅得用於非同步載入方法。
+ */
+export type IAsyncLineSource = AsyncIterable<string> | AsyncIterator<string>;
+
+/**
  * 逐行輸入類型 (Line Input)
  *
- * 非同步載入方法的輸入：檔案路徑 (string) 或任一可讀串流 (Readable)。
- * 字串一律視為檔案路徑；要以字串內容或迭代器載入時，
+ * 非同步載入方法的輸入：檔案路徑 (string)、任一可讀串流 (Readable)
+ * 或非同步行來源 (IAsyncLineSource)。
+ * 字串一律視為檔案路徑；要以字串內容或同步迭代器載入時，
  * 先以 new ReadableFromSource(...) 包裝即可交由同一組載入方法處理，
- * 亦可直接傳入 fs.createReadStream、PassThrough 等既有可讀串流。
+ * 亦可直接傳入 fs.createReadStream、PassThrough 等既有可讀串流，
+ * 或直接傳入 AsyncGenerator。
  *
  * 與 ILineSource 的差異：ILineSource 是建立行來源串流的原料，ILineInput 是載入方法的入參。
  */
-export type ILineInput = string | stream.Readable;
+export type ILineInput = string | stream.Readable | IAsyncLineSource;
 
 /**
  * 同步逐行輸入類型 (Sync Line Input)
  *
  * 同步載入方法的輸入：檔案路徑 (string) 或可由 run() 同步驅動至結尾的行來源串流。
- * 一般可讀串流無法同步驅動，僅得用於非同步載入方法 (ILineInput)。
+ * 一般可讀串流與非同步行來源 (ReadableFromAsyncSource) 無法同步驅動，
+ * 僅得用於非同步載入方法 (ILineInput)。
  */
 export type ILineInputSync = string | ReadableFromSource;
 
@@ -320,19 +342,33 @@ function toIterator(source: ILineSource): Iterator<string>
 }
 
 /**
- * 以來源建立的可讀串流 (Readable From Source)
+ * 建立非同步行來源迭代器
  *
- * 自來源逐項拉取資料並推入串流：非同步路徑由 pipe 驅動並保留背壓，
- * 同步路徑則由 run() 一次性驅動至結尾，兩路徑共用同一個來源讀取實作。
- * 採與 ReadableSync 一致的暫停啟動模式。
+ * 將非同步可迭代物件與非同步迭代器統一為非同步迭代器介面，
+ * 與同步版 toIterator 各自負責一種驅動方式。
+ *
+ * @param {IAsyncLineSource} source - 非同步行來源
+ * @returns {AsyncIterator<string>} 非同步行來源迭代器
  */
-export class ReadableFromSource extends stream.Readable
+function toAsyncIterator(source: IAsyncLineSource): AsyncIterator<string>
 {
-	/**
-	 * 行來源迭代器
-	 */
-	protected readonly lineSource: Iterator<string>;
+	/** 迭代器本身即具 next()，可迭代物件則需先取得其迭代器 */
+	if (typeof (source as AsyncIterator<string>).next === 'function')
+	{
+		return source as AsyncIterator<string>;
+	}
 
+	return (source as AsyncIterable<string>)[Symbol.asyncIterator]();
+}
+
+/**
+ * 行來源可讀串流基類 (Readable From Line Source)
+ *
+ * 行來源串流的共同骨架：暫停啟動、就緒事件、逐列推入與結尾處理；
+ * 來源的取盡方式（同步／非同步）由子類別實作。
+ */
+export abstract class ReadableFromLineSource extends stream.Readable
+{
 	/**
 	 * 來源是否已取盡
 	 */
@@ -346,6 +382,77 @@ export class ReadableFromSource extends stream.Readable
 	 */
 	protected lineReady: boolean = false;
 
+	constructor()
+	{
+		super();
+
+		/** 以暫停狀態啟動，交由 pipe 或 run() 驅動 */
+		this.pause();
+	}
+
+	/**
+	 * 推入一列
+	 *
+	 * 以換行結尾：同步驅動時串流結尾的 flush 屬於 nextTick，
+	 * 若不自行補上換行，最後一列將在載入完成後才被產出
+	 *
+	 * @param {string} value - 列內容
+	 */
+	protected _pushLine(value: string): void
+	{
+		this.push(value.endsWith('\n') ? value : value + '\n');
+	}
+
+	/**
+	 * 結束串流
+	 *
+	 * 來源取盡時以 null 結束，逐行轉換隨之收尾並觸發完成回呼。
+	 */
+	protected _finishLine(): void
+	{
+		this.lineEnd = true;
+		this.push(null);
+	}
+
+	/**
+	 * 發出 ready 事件
+	 *
+	 * 載入串流藉此初始化值陣列 (value)。
+	 */
+	protected _emitReady(): void
+	{
+		if (this.lineReady)
+		{
+			return;
+		}
+
+		this.lineReady = true;
+		this.emit('ready', this);
+	}
+
+	/**
+	 * 執行串流
+	 *
+	 * 啟動並同步讀取來源至結尾，為同步載入路徑的驅動入口。
+	 *
+	 * @returns {this} 此實例
+	 */
+	abstract run(): this;
+}
+
+/**
+ * 以來源建立的可讀串流 (Readable From Source)
+ *
+ * 自同步來源逐項拉取資料並推入串流：非同步路徑由 pipe 驅動並保留背壓，
+ * 同步路徑則由 run() 一次性驅動至結尾，兩路徑共用同一個來源讀取實作。
+ */
+export class ReadableFromSource extends ReadableFromLineSource
+{
+	/**
+	 * 行來源迭代器
+	 */
+	protected readonly lineSource: Iterator<string>;
+
 	/**
 	 * 建構子
 	 *
@@ -356,9 +463,6 @@ export class ReadableFromSource extends stream.Readable
 		super();
 
 		this.lineSource = toIterator(source);
-
-		/** 以暫停狀態啟動，交由 pipe 或 run() 驅動 */
-		this.pause();
 	}
 
 	/**
@@ -381,32 +485,11 @@ export class ReadableFromSource extends stream.Readable
 
 		if (r.done)
 		{
-			this.lineEnd = true;
-			this.push(null);
+			this._finishLine();
 			return;
 		}
 
-		/**
-		 * 以換行結尾：同步驅動時串流結尾的 flush 屬於 nextTick，
-		 * 若不自行補上換行，最後一列將在載入完成後才被產出
-		 */
-		this.push(r.value.endsWith('\n') ? r.value : r.value + '\n');
-	}
-
-	/**
-	 * 發出 ready 事件
-	 *
-	 * 載入串流藉此初始化值陣列 (value)。
-	 */
-	protected _emitReady()
-	{
-		if (this.lineReady)
-		{
-			return;
-		}
-
-		this.lineReady = true;
-		this.emit('ready', this);
+		this._pushLine(r.value);
 	}
 
 	/**
@@ -429,6 +512,93 @@ export class ReadableFromSource extends stream.Readable
 		}
 
 		return this;
+	}
+}
+
+/**
+ * 以非同步來源建立的可讀串流 (Readable From Async Line Source)
+ *
+ * 自非同步來源（AsyncGenerator 等）逐項拉取資料並推入串流：
+ * _read() 發起非同步取數，完成時推入下一列，取數期間以 linePending 避免重入。
+ * 非同步來源無法於單一呼叫內排乾，故不得用於同步載入方法。
+ */
+export class ReadableFromAsyncSource extends ReadableFromLineSource
+{
+	/**
+	 * 非同步行來源迭代器
+	 */
+	protected readonly lineSource: AsyncIterator<string>;
+
+	/**
+	 * 是否有尚未完成的取數
+	 */
+	protected linePending: boolean = false;
+
+	/**
+	 * 建構子
+	 *
+	 * @param {IAsyncLineSource} source - 非同步行來源
+	 */
+	constructor(source: IAsyncLineSource)
+	{
+		super();
+
+		this.lineSource = toAsyncIterator(source);
+	}
+
+	/**
+	 * 內部讀取方法
+	 *
+	 * 發起非同步取數，於完成時推入下一列或結束串流；
+	 * 取數進行中不重入，完成後由推入觸發下一次讀取。
+	 *
+	 * @override
+	 */
+	override _read(): void
+	{
+		this._emitReady();
+
+		if (this.lineEnd || this.linePending)
+		{
+			return;
+		}
+
+		this.linePending = true;
+
+		/** 以 Promise.resolve 包覆，使誤傳同步迭代器時亦不致直接拋出型別錯誤 */
+		Promise.resolve(this.lineSource.next()).then((r) =>
+		{
+			this.linePending = false;
+
+			if (this.lineEnd)
+			{
+				return;
+			}
+
+			if (r.done)
+			{
+				this._finishLine();
+				return;
+			}
+
+			this._pushLine(r.value);
+		}, (err) =>
+		{
+			this.linePending = false;
+			this.destroy(err);
+		});
+	}
+
+	/**
+	 * 執行串流
+	 *
+	 * 非同步來源無法於單一呼叫內排乾，同步載入路徑不適用，於此明確拒絕。
+	 *
+	 * @returns never
+	 */
+	run(): never
+	{
+		throw new TypeError('Sync loading source must be drivable to the end: ReadableFromAsyncSource.run() is not supported; an async line source cannot be used with sync loading methods');
 	}
 }
 
