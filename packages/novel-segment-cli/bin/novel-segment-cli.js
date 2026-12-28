@@ -3,11 +3,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const tslib_1 = require("tslib");
 /**
- * novel-segment-cli - 命令列工具主程式
- * Novel Segment CLI - Command-line Tool Main Program
- *
- * 此檔案為命令列工具的入口點，負責解析參數並執行分詞處理。
- * This file is the entry point for the command-line tool, responsible for parsing arguments and executing segmentation.
+ * 命令列工具 (CLI) 入口點，負責解析參數並執行分詞 (Segmentation) 處理。
  */
 const yargs_1 = tslib_1.__importDefault(require("yargs"));
 const index_1 = require("../index");
@@ -20,7 +16,6 @@ const fast_glob_1 = require("fast-glob");
 const array_hyper_unique_1 = require("array-hyper-unique");
 /**
  * 命令列參數介面
- * Command-line arguments interface
  */
 let cli_argv;
 // @ts-ignore
@@ -82,16 +77,14 @@ cli_argv = yargs_1.default
 //console.log(cli_argv);
 /**
  * 錯誤儲存變數
- * Error storage variable
  */
 let err;
 /**
  * 主程式流程
- * Main program flow
  */
 bluebird_1.default.resolve()
     .tap(function () {
-    // 檢查更新（非 npx 模式下執行）/ Check for updates (when not running via npx)
+    /** 檢查更新（非 npx 模式下執行） */
     if (!cli_argv.text && (0, ncu_1.notNpxMaybe)(upath2_1.default.join(__dirname, '..'))) {
         let k = [
             (0, ncu_1.checkUpdateSelf)(),
@@ -109,23 +102,23 @@ bluebird_1.default.resolve()
 })
     .catchReturn(null)
     .then(async function () {
-    // 建立選項物件 / Build options object
+    /** 建立選項物件 */
     let options = {
         useGlobalCache: cli_argv.useGlobalCache,
         convertToZhTw: cli_argv.convertToZhTw,
         crlf: cli_argv.crlf,
     };
-    // 若無指定檔案或文字，則使用預設 glob / If no file or text specified, use default glob
+    /** 若無指定檔案或文字，則使用預設 glob */
     if (!cli_argv.text && !cli_argv.file) {
         cli_argv.glob = cli_argv.glob || ['*.txt'];
     }
-    // 處理文字輸入 / Handle text input
+    /** 處理文字輸入 */
     if (cli_argv.text) {
         util_1.console.log(await (0, index_1.processText)(cli_argv.text, options));
     }
-    // 處理檔案或 glob 輸入 / Handle file or glob input
+    /** 處理檔案或 glob 輸入 */
     else if (cli_argv.file || cli_argv.glob) {
-        // 驗證輸出目錄 / Validate output directory
+        /** 驗證輸出目錄 */
         if (cli_argv.outDir) {
             let k = upath2_1.default.resolve(cli_argv.outDir);
             let exists = fs_iconv_1.default.existsSync(cli_argv.outDir);
@@ -141,7 +134,7 @@ bluebird_1.default.resolve()
                 throw new index_1.SegmentCliError(msg);
             }
         }
-        // 收集所有待處理檔案 / Collect all files to process
+        /** 收集所有待處理檔案 */
         let files = cli_argv.file || [];
         if (cli_argv.glob && cli_argv.glob.length) {
             await (0, fast_glob_1.async)(cli_argv.glob, {
@@ -154,20 +147,19 @@ bluebird_1.default.resolve()
                 }
             });
         }
-        // 處理前先進行垃圾回收 / Perform garbage collection before processing
+        /** 處理前先進行垃圾回收 */
         (0, util_1.freeGC)();
-        // 依序或並行處理所有檔案 / Process all files sequentially or in parallel
+        /** 依序或並行處理所有檔案 */
         await (cli_argv.mapSeries ?
             bluebird_1.default.mapSeries(files, loopEach)
             : bluebird_1.default.map(files, loopEach))
             .catch(setError)
             .tap(function () {
-            // 處理完成後進行垃圾回收 / Perform garbage collection after processing
+            /** 處理完成後進行垃圾回收 */
             (0, util_1.freeGC)();
         });
         /**
          * 處理單一檔案
-         * Process single file
          */
         async function loopEach(file, index, len) {
             return (0, index_1.processFile)(file, options)
@@ -178,7 +170,7 @@ bluebird_1.default.resolve()
                 }
                 util_1.console.info(`[${index + 1}/${len}]`, file);
                 let p;
-                // 輸出到指定目錄或覆蓋原檔 / Output to specified directory or overwrite original file
+                /** 輸出到指定目錄或覆蓋原檔 */
                 if (cli_argv.outDir) {
                     p = fs_iconv_1.default.outputFile(upath2_1.default.join(cli_argv.outDir, upath2_1.default.basename(file)), text);
                 }
@@ -191,7 +183,7 @@ bluebird_1.default.resolve()
         }
     }
     else if (!err) {
-        // 顯示說明資訊 / Show help information
+        /** 顯示說明資訊 */
         yargs_1.default.showHelp();
     }
 })
@@ -206,7 +198,7 @@ bluebird_1.default.resolve()
     }
 })
     .then(function () {
-    // 若有錯誤則退出程式 / Exit program if there are errors
+    /** 若有錯誤則退出程式 */
     if (err) {
         //			yargs.showHelp();
         process.exit(1);
@@ -215,9 +207,8 @@ bluebird_1.default.resolve()
 });
 /**
  * 設定錯誤處理
- * Set error handler
  *
- * @param e - 錯誤物件 / Error object
+ * @param e - 錯誤物件
  */
 function setError(e) {
     let lastError = err;
@@ -231,11 +222,7 @@ function setError(e) {
     }
 }
 /**
- * 錯誤停止類別
- * Error Stop Class
- *
- * 用於標記需要停止執行的錯誤。
- * Used to mark errors that should stop execution.
+ * 錯誤停止類別，用於標記需要停止執行的錯誤。
  */
 class ErrorStop extends Error {
     constructor(e, lastError) {

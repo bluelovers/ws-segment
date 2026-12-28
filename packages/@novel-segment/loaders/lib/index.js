@@ -3,7 +3,6 @@
  * 載入器模組工廠
  *
  * 提供動態載入各種字典載入器的工廠函式。
- * 支援的載入器類型：line、stopword、jieba、opencc、segment。
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.requireDefault = requireDefault;

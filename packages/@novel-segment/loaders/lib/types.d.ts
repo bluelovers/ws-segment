@@ -1,13 +1,9 @@
 /**
- * 載入器模組類型定義
- *
- * 定義載入器模組所需的類型與工具函式。
+ * 提供載入器模組工廠所需的模組型別與子類型判斷。
  */
 import LoaderClass from '@novel-segment/dict-loader-core';
 /**
- * 載入器模組介面
- *
- * 定義載入器模組的類型，繼承自 LoaderClass。
+ * 載入器模組 (Loader Module) 的型別，以 LoaderClass 為基礎。
  *
  * @template T - 字典資料類型
  */

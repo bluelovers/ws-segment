@@ -1,5 +1,5 @@
 /**
- * 中文说明
+ * 各詞性標記的簡體中文名稱對照；供國際化轉換器查表。
  */
 export declare enum CHSNAME {
     BAD = "\u932F\u5B57",

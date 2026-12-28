@@ -1,5 +1,5 @@
 /**
- * 英文
+ * 各詞性標記的英文縮寫名稱對照；供國際化轉換器查表。
  */
 export declare enum ENNAME {
     D_A = "a",

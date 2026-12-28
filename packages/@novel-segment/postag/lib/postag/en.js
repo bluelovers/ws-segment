@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ENNAME = void 0;
 /**
- * 英文
+ * 各詞性標記的英文縮寫名稱對照；供國際化轉換器查表。
  */
 var ENNAME;
 (function (ENNAME) {

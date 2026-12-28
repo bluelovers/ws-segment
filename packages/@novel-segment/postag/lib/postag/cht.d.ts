@@ -1,5 +1,5 @@
 /**
- * 繁體中文说明
+ * 各詞性標記的繁體中文名稱對照；供國際化轉換器查表。
  */
 export declare enum ZHNAME {
     BAD = "\u932F\u5B57",

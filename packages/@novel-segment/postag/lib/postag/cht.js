@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ZHNAME = void 0;
 /**
- * 繁體中文说明
+ * 各詞性標記的繁體中文名稱對照；供國際化轉換器查表。
  */
 var ZHNAME;
 (function (ZHNAME) {

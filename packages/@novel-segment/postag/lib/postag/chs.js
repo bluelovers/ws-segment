@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CHSNAME = void 0;
 /**
- * 中文说明
+ * 各詞性標記的簡體中文名稱對照；供國際化轉換器查表。
  */
 var CHSNAME;
 (function (CHSNAME) {

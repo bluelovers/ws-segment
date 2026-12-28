@@ -2,13 +2,10 @@
  * 載入器模組工廠
  *
  * 提供動態載入各種字典載入器的工廠函式。
- * 支援的載入器類型：line、stopword、jieba、opencc、segment。
  */
 import { IRequireModule } from './types';
 /**
- * 取得載入器的預設匯出
- *
- * 根據 ID 取得對應載入器的預設匯出函式。
+ * 依 ID 取得對應載入器的預設匯出函式
  *
  * @param {'line'} id - 行式載入器 ID
  * @returns {typeof import('../line').default} 行式載入器
@@ -42,9 +39,7 @@ export declare function requireDefault(id: 'segment'): typeof import('../segment
 export declare function requireDefault(id: 'segment', subtype: 'synonym'): typeof import('../segment/synonym').default;
 export declare function requireDefault<T = any>(id: any, subtype?: string): (file: string) => Promise<T>;
 /**
- * 取得載入器模組
- *
- * 根據 ID 取得對應的載入器模組（包含所有匯出）。
+ * 依 ID 取得對應的載入器模組（包含所有匯出）。
  *
  * @param {string} id - 載入器 ID
  * @param {string} [subtype] - 子類型

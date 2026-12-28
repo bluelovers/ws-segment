@@ -1,8 +1,6 @@
 "use strict";
 /**
- * 載入器模組類型定義
- *
- * 定義載入器模組所需的類型與工具函式。
+ * 提供載入器模組工廠所需的模組型別與子類型判斷。
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isDefined = isDefined;

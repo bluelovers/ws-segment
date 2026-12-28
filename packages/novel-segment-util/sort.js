@@ -7,6 +7,9 @@ const string_natural_compare_1 = require("@bluelovers/string-natural-compare");
 const array_hyper_unique_1 = require("array-hyper-unique");
 const uni_string_1 = tslib_1.__importDefault(require("uni-string"));
 const cjk_conv_1 = require("regexp-helper/lib/cjk-conv");
+/**
+ * 排序比較結果列舉：UP（提前）、DOWN（延後）、KEEP（維持）
+ */
 var EnumSortCompareOrder;
 (function (EnumSortCompareOrder) {
     EnumSortCompareOrder[EnumSortCompareOrder["KEEP"] = 0] = "KEEP";
