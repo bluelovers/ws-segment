@@ -6,15 +6,15 @@
 
 import Bluebird from 'bluebird';
 import { LF } from 'crlf-normalize';
-import { wrapStreamToPromise, type ILineSource, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { createLoadStreamFrom, type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
-import createLoadStreamSync, { createLoadStreamFromSync, type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
+import { wrapStreamToPromise, type ILineInput, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import createLoadStream, { type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
+import createLoadStreamSync, { type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
 import { autobind } from 'core-decorators';
 
 export type {
 	IRuntime,
 	ICallback,
-	ILineSource,
+	ILineInput,
 	IStreamLineWithValue,
 	IStreamLineWithValueSync,
 }
@@ -204,11 +204,11 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 *
 	 * 載入字典檔案並返回 Promise。
 	 *
-	 * @param {string} file - 檔案路徑
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @returns {Bluebird<T>} 解析為載入資料的 Promise
 	 */
-	load(file: string, options: IOptions<T, TRow, TRuntime> = {}): Bluebird<T>
+	load(file: ILineInput, options: IOptions<T, TRow, TRuntime> = {}): Bluebird<T>
 	{
 		return wrapStreamToPromise(this.loadStream(file, options))
 			.then(function (stream: IStreamLineWithValue<T>)
@@ -223,50 +223,13 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 *
 	 * 同步載入字典檔案。
 	 *
-	 * @param {string} file - 檔案路徑
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @returns {T} 載入的資料
 	 */
-	loadSync(file: string, options: IOptions<T, TRow, TRuntime> = {})
+	loadSync(file: ILineInput, options: IOptions<T, TRow, TRuntime> = {})
 	{
 		let r = this.loadStreamSync(file, options);
-		let value = r.value;
-		/** 嘗試手動清除記憶體使用 */
-		r = undefined;
-		return value;
-	}
-
-	/**
-	 * 以非同步方式載入字典（非檔案來源）
-	 *
-	 * 以字串內容或迭代器為來源載入，不讀取檔案。
-	 *
-	 * @param {ILineSource} source - 字串內容或迭代器來源
-	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
-	 * @returns {Bluebird<T>} 解析為載入資料的 Promise
-	 */
-	loadFrom(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}): Bluebird<T>
-	{
-		return wrapStreamToPromise(this.loadStreamFrom(source, options))
-			.then(function (stream: IStreamLineWithValue<T>)
-			{
-				return stream.value;
-			})
-			;
-	}
-
-	/**
-	 * 以同步方式載入字典（非檔案來源）
-	 *
-	 * 以字串內容或迭代器為來源同步載入，不讀取檔案。
-	 *
-	 * @param {ILineSource} source - 字串內容或迭代器來源
-	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
-	 * @returns {T} 載入的資料
-	 */
-	loadFromSync(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}): T
-	{
-		let r = this.loadStreamFromSync(source, options);
 		let value = r.value;
 		/** 嘗試手動清除記憶體使用 */
 		r = undefined;
@@ -279,11 +242,11 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 * 以同步生成器 (Sync Generator) 逐列產出字典資料，便於以 for...of 逐列處理。
 	 * 內部以同步載入取得完整資料後再逐列產出。
 	 *
-	 * @param {string} file - 檔案路徑
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @returns {Generator<TRow, void, undefined>} 逐列產出資料行的生成器
 	 */
-	*loadIterableSync(file: string, options: IOptions<T, TRow, TRuntime> = {}): Generator<TRow, void, undefined>
+	*loadIterableSync(file: ILineInput, options: IOptions<T, TRow, TRuntime> = {}): Generator<TRow, void, undefined>
 	{
 		let stream = this.loadSync(file, options) as unknown as Iterable<TRow>;
 
@@ -299,11 +262,11 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 * 以非同步生成器 (Async Generator) 於讀取過程中逐列交付資料行，
 	 * 適合大型檔案的逐列處理，無需先載入完整資料。
 	 *
-	 * @param {string} file - 檔案路徑
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @returns {AsyncGenerator<TRow, void, undefined>} 逐列產出資料行的非同步生成器
 	 */
-	async *loadIterableAsync(file: string, options: IOptions<T, TRow, TRuntime> = {}): AsyncGenerator<TRow, void, undefined>
+	async *loadIterableAsync(file: ILineInput, options: IOptions<T, TRow, TRuntime> = {}): AsyncGenerator<TRow, void, undefined>
 	{
 		let stream = this.loadStream(file, options) as unknown as AsyncIterable<TRow>;
 
@@ -318,12 +281,12 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 *
 	 * 建立可讀取串流以載入字典檔案。
 	 *
-	 * @param {string} file - 檔案路徑
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
 	 */
-	loadStream(file: string, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>)
+	loadStream(file: ILineInput, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>)
 	{
 		return this._createStream(createLoadStream, file, options, callback)
 	}
@@ -334,45 +297,14 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 * 建立可讀取串流以同步載入字典檔案。
 	 * 返回的串流已載入完畢，可直接以 for...of 逐列取得資料行。
 	 *
-	 * @param {string} file - 檔案路徑
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValueSync<T>} 帶有值且可同步迭代的串流
 	 */
-	loadStreamSync(file: string, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValueSync<T>
+	loadStreamSync(file: ILineInput, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValueSync<T>
 	{
 		return this._createStream(createLoadStreamSync, file, options, callback) as IStreamLineWithValueSync<T>;
-	}
-
-	/**
-	 * 以串流方式載入字典（非檔案來源）
-	 *
-	 * 以字串內容或迭代器為來源建立可讀取串流，不讀取檔案。
-	 *
-	 * @param {ILineSource} source - 字串內容或迭代器來源
-	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
-	 * @param {ICallback<T>} callback - 完成回呼
-	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
-	 */
-	loadStreamFrom(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValue<T>
-	{
-		return this._createStream(createLoadStreamFrom, source, options, callback);
-	}
-
-	/**
-	 * 以同步串流方式載入字典（非檔案來源）
-	 *
-	 * 以字串內容或迭代器為來源建立可讀取串流，不讀取檔案。
-	 * 建立即完成來源讀取，可直接以 for...of 逐列取得資料行。
-	 *
-	 * @param {ILineSource} source - 字串內容或迭代器來源
-	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
-	 * @param {ICallback<T>} callback - 完成回呼
-	 * @returns {IStreamLineWithValueSync<T>} 帶有值且可同步迭代的串流
-	 */
-	loadStreamFromSync(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValueSync<T>
-	{
-		return this._createStream(createLoadStreamFromSync, source, options, callback) as IStreamLineWithValueSync<T>;
 	}
 
 	/**
@@ -382,14 +314,14 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	 *
 	 * @protected
 	 * @template T
-	 * @param {typeof createLoadStream} fnStream - 串流工廠函式；參數較寬的非檔案來源工廠亦可傳入
-	 * @param {ILineSource} source - 行來源，交由所選串流工廠解讀
+	 * @param {typeof createLoadStream} fnStream - 串流工廠函式
+	 * @param {ILineInput} file - 檔案路徑或行來源串流
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
 	 */
 	protected _createStream<T>(fnStream: typeof createLoadStream,
-		source: ILineSource,
+		file: ILineInput,
 		options: IOptions<T, TRow, TRuntime> = {},
 		callback?: ICallback<T>
 	)
@@ -412,11 +344,7 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 
 		let mapperFn = opts.mapper;
 
-		/**
-		 * 以參數較寬的非檔案來源工廠型別呼叫：
-		 * 兩者流程相同，僅逐行串流的來源解讀方式有別
-		 */
-		let stream = (fnStream as typeof createLoadStreamFrom)<T>(source, {
+		let stream = fnStream<T>(file, {
 
 			callback,
 

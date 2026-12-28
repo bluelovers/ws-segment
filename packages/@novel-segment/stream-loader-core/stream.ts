@@ -5,7 +5,7 @@
  * 此模組是字典載入器的核心元件，用於高效處理大型字典檔案。
  */
 
-import { createStreamLine, createStreamLineFrom, ILineSource, IOptions, IStreamLine, IStreamLineWithValue } from './line';
+import { createStreamLine, ILineInput, IOptions, IStreamLine, IStreamLineWithValue } from './line';
 
 /**
  * 回呼函式介面
@@ -175,33 +175,17 @@ export function createLoadStreamBy<T, TSource = string>(source: TSource,
 /**
  * 建立載入串流
  *
- * 建立一個可讀串流，載入檔案並收集解析後的資料。
- * 此函式是字典載入器的主要進入點，用於非同步載入字典檔案。
+ * 建立一個可讀串流，載入資料並收集解析後的資料。
+ * 此函式是字典載入器的主要進入點，用於非同步載入字典。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @param {ILineInput} file - 檔案路徑或行來源串流
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-export function createLoadStream<T>(file: string, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
+export function createLoadStream<T>(file: ILineInput, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
 {
 	return createLoadStreamBy(file, options, createStreamLine);
-}
-
-/**
- * 建立載入串流（非檔案來源）
- *
- * 以字串內容或迭代器為來源建立載入串流，不讀取檔案；
- * 與 createLoadStream 共用相同的選項、執行期與完成回呼流程。
- *
- * @template T - 資料類型
- * @param {ILineSource} source - 字串內容或迭代器來源
- * @param {ILoadStreamOptions<T>} options - 載入串流選項
- * @returns {IStreamLineWithValue<T>} 帶值的串流
- */
-export function createLoadStreamFrom<T>(source: ILineSource, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
-{
-	return createLoadStreamBy(source, options, createStreamLineFrom);
 }
 
 export default createLoadStream;

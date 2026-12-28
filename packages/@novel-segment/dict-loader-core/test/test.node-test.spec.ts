@@ -3,6 +3,7 @@
 import { readFileSync } from 'fs';
 import { basename, extname, resolve } from 'path';
 import { describe, it, type TestContext } from 'node:test';
+import { ReadableFromSource } from '@novel-segment/stream-loader-core/line';
 import { LoaderClass } from '../index';
 
 type IGroup = {
@@ -135,7 +136,7 @@ describe(basename(__filename, extname(__filename)), () =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
-		const rows = await loader.loadFrom(readFileSync(file, 'utf8'));
+		const rows = await loader.load(new ReadableFromSource(readFileSync(file, 'utf8')));
 
 		t.assert.ok(rows.length > 0, '載入非空');
 		t.assert.deepEqual(rows, await loader.load(file));
@@ -145,7 +146,7 @@ describe(basename(__filename, extname(__filename)), () =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
-		const rows = loader.loadFromSync(readLines());
+		const rows = loader.loadSync(new ReadableFromSource(readLines()));
 
 		t.assert.ok(rows.length > 0, '載入非空');
 		t.assert.deepEqual(rows, await loader.load(file));
@@ -155,13 +156,13 @@ describe(basename(__filename, extname(__filename)), () =>
 	{
 		const loader = LoaderClass.create<string[], string>();
 
-		const source = (function* ()
+		const source = new ReadableFromSource((function* ()
 		{
 			yield* readLines();
-		})();
+		})());
 
 		const rows: string[] = [];
-		for (let row of loader.loadStreamFromSync(source))
+		for (let row of loader.loadStreamSync(source))
 		{
 			rows.push(row);
 		}

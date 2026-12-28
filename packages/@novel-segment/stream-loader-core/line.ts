@@ -190,28 +190,29 @@ export function pipeStreamLine(src: any, fn?, options?: IOptions): IStreamLine
 /**
  * 建立逐行串流讀取器
  *
- * 建立一個可讀串流，從檔案逐行輸出內容。
- * 這是讀取文字檔案的便利函式，內部使用 createReadStream 與 byLine。
+ * 建立一個可讀串流，逐行輸出內容。
+ * 檔案路徑以 createReadStream 讀取，行來源串流則直接沿用，
+ * 使載入 API無需為非檔案來源另闢 from 版本。
  *
- * @param {string} file - 檔案路徑
+ * @param {ILineInput} file - 檔案路徑或行來源串流
  * @param {IOptions} options - 串流選項
  * @returns {IStreamLine} 逐行串流
  */
-export function createStreamLine(file: string, options: IOptions): IStreamLine
+export function createStreamLine(file: ILineInput, options: IOptions): IStreamLine
 
 /**
  * 建立逐行串流讀取器
  *
- * @param {string} file - 檔案路徑
+ * @param {ILineInput} file - 檔案路徑或行來源串流
  * @param {Function} [fn] - 選擇性的每行轉換函式
  * @param {IOptions} [options] - 串流選項
  * @returns {IStreamLine} 逐行串流
  */
-export function createStreamLine(file: string, fn?: (data: string) => any, options?: IOptions): IStreamLine
+export function createStreamLine(file: ILineInput, fn?: (data: string) => any, options?: IOptions): IStreamLine
 
-export function createStreamLine(file: string, fn?, options?: IOptions)
+export function createStreamLine(file: ILineInput, fn?, options?: IOptions)
 {
-	return pipeStreamLine(createReadStream(file), fn, options);
+	return pipeStreamLine(file instanceof ReadableFromSource ? file : createReadStream(file), fn, options);
 }
 
 /**
@@ -222,6 +223,17 @@ export function createStreamLine(file: string, fn?, options?: IOptions)
  * 可迭代物件與迭代器的每個項目則各代表一列。
  */
 export type ILineSource = string | Iterable<string> | Iterator<string>;
+
+/**
+ * 逐行輸入類型 (Line Input)
+ *
+ * 載入 API 的輸入：檔案路徑 (string) 或行來源串流 (ReadableFromSource)。
+ * 字串一律視為檔案路徑；要以字串內容或迭代器載入時，
+ * 先以 new ReadableFromSource(...) 包裝即可交由同一組載入方法處理。
+ *
+ * 與 ILineSource 的差異：ILineSource 是建立行來源串流的原料，ILineInput 是載入方法的入參。
+ */
+export type ILineInput = string | ReadableFromSource;
 
 /**
  * 建立行來源迭代器
@@ -384,30 +396,6 @@ export class ReadableFromSource extends stream.Readable
 
 		return this;
 	}
-}
-
-/**
- * 建立非檔案來源的逐行串流讀取器
- *
- * @param {ILineSource} source - 字串內容或迭代器來源
- * @param {IOptions} options - 串流選項
- * @returns {IStreamLine} 逐行串流
- */
-export function createStreamLineFrom(source: ILineSource, options: IOptions): IStreamLine
-
-/**
- * 建立非檔案來源的逐行串流讀取器
- *
- * @param {ILineSource} source - 字串內容或迭代器來源
- * @param {Function} [fn] - 選擇性的每行轉換函式
- * @param {IOptions} [options] - 串流選項
- * @returns {IStreamLine} 逐行串流
- */
-export function createStreamLineFrom(source: ILineSource, fn?: (data: string) => any, options?: IOptions): IStreamLine
-
-export function createStreamLineFrom(source: ILineSource, fn?, options?: IOptions)
-{
-	return pipeStreamLine(new ReadableFromSource(source), fn, options);
 }
 
 /**
