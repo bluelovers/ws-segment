@@ -23,7 +23,7 @@ import { auto } from '@lazy-cjk/zh-table-list';
 import { caseInsensitive } from '@bluelovers/string-natural-compare';
 
 import { UString } from "uni-string";
-import FastGlob from "@bluelovers/fast-glob";
+import { async as globAsync } from "fast-glob";
 import { join, relative } from "path";
 import { console } from "debug-color2";
 
@@ -97,7 +97,7 @@ const USE_CJK = false;
 // 主要處理管線
 // Main processing pipeline
 Promise
-	.resolve(FastGlob([
+	.resolve(globAsync([
 
 		// 目錄中的所有文字檔案
 		// All text files in the directory

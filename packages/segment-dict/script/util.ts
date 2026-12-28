@@ -1,4 +1,4 @@
-import FastGlob from '@bluelovers/fast-glob';
+import { async as globAsync } from "fast-glob";
 import naturalCompare from '@bluelovers/string-natural-compare';
 
 import { getCjkName, zhDictCompare } from '@novel-segment/util';
@@ -19,7 +19,7 @@ export const DEFAULT_IGNORE = [
 export function globDict(cwd: string, pattern?: string[], ignore = DEFAULT_IGNORE)
 {
 	return BluebirdPromise
-		.resolve<string[]>(FastGlob(pattern, {
+		.resolve<string[]>(globAsync(pattern, {
 			cwd,
 			absolute: true,
 			ignore,

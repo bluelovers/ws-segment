@@ -3,13 +3,12 @@
  */
 
 import { LF } from 'crlf-normalize';
-import jiebaLoader from '@novel-segment/loaders/jieba';
+import { load } from '@novel-segment/loaders/jieba';
 import { parseLine } from '@novel-segment/loaders/jieba/index';
 import ReadlineStream from './fs/stream';
 import * as fs from 'fs';
 
-jiebaLoader
-	.load('../dict/nodejieba/jieba.dict.utf8')
+load('../dict/nodejieba/jieba.dict.utf8')
 	.then(function (dict)
 	{
 		return dict

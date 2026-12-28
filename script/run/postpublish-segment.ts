@@ -2,24 +2,24 @@
  * Created by user on 2020/5/11.
  */
 
-import FastGlob from '@bluelovers/fast-glob/bluebird';
+import { async as globAsync } from 'fast-glob';
 import { join } from "path";
 import __root_ws from '../../__root_ws';
 import { readFile, outputFileSync } from 'fs-extra';
 import crossSpawn from 'cross-spawn-extra'
 import { del, name } from '../util/add-to-postpublish-task';
-import Bluebird = require('bluebird')
+import Bluebird from 'bluebird'
 import console from 'debug-color2/logger'
 import { gitSubtreePush } from '../util/git-subtree-push';
 import createCacheName from '../util/create-cache-name';
 
-FastGlob
-	.async([
+Bluebird
+	.resolve(globAsync([
 		'**/*',
 	], {
 		cwd: join(__root_ws, 'temp', 'postpublish'),
 		absolute: true,
-	})
+	}))
 	.map(file => readFile(file, 'utf8'))
 	.then(async (ls) =>
 	{

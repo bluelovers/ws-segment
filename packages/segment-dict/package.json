@@ -69,7 +69,8 @@
   },
   "scripts": {
     "coverage": "pnpm run test -- --coverage",
-    "test": "echo pnpm run test:jest && pnpm run test:segment",
+    "pretest": "node --run test:tsc:all --",
+    "test": "node --run test:node && pnpm run test:segment",
     "test:jest": "jest",
     "test:jest:coverage": "node --run test:jest -- --coverage",
     "test:jest:snapshot": "pnpm run test:jest -- -u",
@@ -119,7 +120,8 @@
   "devDependencies": {
     "@novel-segment/postag": "^1.0.34",
     "@novel-segment/sort-dict-table": "^1.0.36",
-    "@novel-segment/sort-synonym": "^1.0.32"
+    "@novel-segment/sort-synonym": "^1.0.32",
+    "fast-glob": "^3.3.3"
   },
   "gitHead": "b53ee34cb7a1abaf060f872ed0030effdc50e1ec"
 }
