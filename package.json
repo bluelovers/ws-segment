@@ -148,6 +148,7 @@
   "dependencies": {
     "@git-lazy/debug": "^2.0.3",
     "@git-lazy/subtree": "^2.0.3",
+    "@lazy-assert/node-snapshot-serializers": "^1.0.13",
     "@lazy-cjk/zh-table-list": "^2.0.3",
     "@lazy-num/sum": "^3.0.0",
     "@lazy-random/fake-lib-r-math-rng": "^2.0.1",

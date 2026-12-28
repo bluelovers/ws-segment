@@ -42,7 +42,7 @@ export type IDict = IDictRow[];
  * Loader instance configured for segment dictionary format.
  * Parses lines in format: word|pos|frequency
  */
-declare const libLoader: LoaderClass<IDict, IDictRow<string>>;
+declare const libLoader: LoaderClass<IDict, IDictRow<string>, import("@novel-segment/dict-loader-core").IRuntime>;
 /**
  * 非同步載入斷詞字典
  * Load segment dictionary asynchronously
@@ -82,6 +82,6 @@ export declare const serialize: typeof libLoader.serialize;
  * 載入器實例
  * Loader instance
  */
-export declare const Loader: LoaderClass<IDict, IDictRow<string>>;
+export declare const Loader: LoaderClass<IDict, IDictRow<string>, import("@novel-segment/dict-loader-core").IRuntime>;
 declare const _default: typeof libLoader.load;
 export default _default;

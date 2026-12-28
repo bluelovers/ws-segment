@@ -16,7 +16,7 @@ const util_1 = require("../lib/util");
 const bluebird_1 = tslib_1.__importDefault(require("bluebird"));
 const upath2_1 = tslib_1.__importDefault(require("upath2"));
 const fs_iconv_1 = tslib_1.__importDefault(require("fs-iconv"));
-const fast_glob_1 = tslib_1.__importDefault(require("@bluelovers/fast-glob"));
+const fast_glob_1 = require("fast-glob");
 const array_hyper_unique_1 = require("array-hyper-unique");
 /**
  * 命令列參數介面
@@ -144,7 +144,7 @@ bluebird_1.default.resolve()
         // 收集所有待處理檔案 / Collect all files to process
         let files = cli_argv.file || [];
         if (cli_argv.glob && cli_argv.glob.length) {
-            await fast_glob_1.default.async(cli_argv.glob, {
+            await (0, fast_glob_1.async)(cli_argv.glob, {
                 cwd: process.cwd(),
             })
                 .then(ls => {

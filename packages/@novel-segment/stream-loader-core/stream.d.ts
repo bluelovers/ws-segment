@@ -1,63 +1,107 @@
 /**
- * 非同步串流載入器模組
- * Asynchronous Stream Loader Module
+ * 非同步串流載入器模組 (Asynchronous Stream Loader)
  *
  * 提供字典檔案的非同步串流載入功能。
  * 此模組是字典載入器的核心元件，用於高效處理大型字典檔案。
- *
- * Provides asynchronous stream loading functionality for dictionary files.
- * This module is a core component of dictionary loaders for efficient handling of large dictionary files.
- *
- * @module @novel-segment/stream-loader-core/stream
  */
-import { IStreamLineWithValue } from './line';
+import { IOptions, IStreamLine, IStreamLineWithValue } from './line';
 /**
  * 回呼函式介面
- * Callback Interface
  *
  * 定義串流載入完成時的回呼函式類型。
  * 當串流載入完成或發生錯誤時，會呼叫此回呼函式。
- *
- * Defines the callback function type for stream loading completion.
- * This callback is invoked when stream loading completes or an error occurs.
  */
 export interface ICallback<T> {
     /**
      * 回呼函式
-     * Callback function
      *
      * 當串流載入完成或發生錯誤時被呼叫。
-     * Called when stream loading completes or errors.
      *
-     * @param {Error} err - 錯誤物件，若無錯誤則為 null / Error object if any, null if no error
-     * @param {T} [data] - 已載入的資料 / Loaded data
-     * @param {IStreamLineWithValue<T>} [stream] - 串流實例 / Stream instance
+     * @param {Error} err - 錯誤物件，若無錯誤則為 null
+     * @param {T} [data] - 已載入的資料
+     * @param {IStreamLineWithValue<T>} [stream] - 串流實例
      */
     (err: Error, data?: T, stream?: IStreamLineWithValue<T>): void;
 }
 /**
+ * 分析執行期物件 (Runtime)
+ *
+ * 每次載入建立一份，於該次載入的各 hook 間共享；
+ * 分析器可用它累積跨行狀態，例如以續行 (Continuation) 判斷目前行所屬的群組。
+ */
+export type IRuntime = Record<string, any>;
+/**
+ * 載入串流選項介面
+ *
+ * 建立載入串流的共用選項契約，非同步與同步載入串流皆依此設定逐行處理與完成回呼。
+ *
+ * @template T - 資料類型
+ */
+export type ILoadStreamOptions<T> = {
+    /**
+     * 每行轉換函式
+     *
+     * 將原始行字串轉換為目標格式；未提供時原樣保留每行資料。
+     * 第二參數為串流實例，第三參數為本次載入的執行期物件。
+     *
+     * @param {string} line - 原始行內容
+     * @param {IStreamLineWithValue<T>} self - 所屬串流
+     * @param {IRuntime} runtime - 本次載入的執行期物件
+     */
+    mapper?(line: string, self?: IStreamLineWithValue<T>, runtime?: IRuntime): any;
+    /**
+     * 執行期物件
+     *
+     * 由呼叫端注入的共享狀態容器；未提供時於建立串流時自行建立，
+     * 並掛載於串流的 pipeRuntime 屬性供載入完成後取用。
+     */
+    runtime?: IRuntime;
+    /**
+     * 資料事件處理器
+     *
+     * 處理已轉換的行資料；未提供時將資料推入值陣列 (value)。
+     *
+     * @param {*} data - 已轉換的行資料
+     */
+    ondata?(data: any): any;
+    /**
+     * 完成回呼函式
+     *
+     * 串流關閉時以已載入的資料呼叫。
+     */
+    callback?: ICallback<T>;
+    /**
+     * 就緒事件處理器
+     *
+     * 串流準備好開始處理資料時觸發；未提供時初始化值陣列 (value)。
+     *
+     * @param {...any[]} argv - 事件參數
+     */
+    onready?(...argv: any[]): any;
+};
+/**
+ * 以指定的逐行串流工廠建立載入串流
+ *
+ * 套用未提供時的預設處理器，並掛上完成回呼的關閉處理器；
+ * 非同步與同步載入串流共用此建立流程，差異僅在逐行串流的來源。
+ *
+ * @template T - 資料類型
+ * @param {string} file - 檔案路徑
+ * @param {ILoadStreamOptions<T>} options - 載入串流選項
+ * @param {Function} fnCreateStreamLine - 逐行串流工廠函式
+ * @returns {IStreamLineWithValue<T>} 帶值的串流
+ */
+export declare function createLoadStreamBy<T>(file: string, options: ILoadStreamOptions<T>, fnCreateStreamLine: (file: string, fn?: (data: string) => any, options?: IOptions) => IStreamLine): IStreamLineWithValue<T>;
+/**
  * 建立載入串流
- * Create a load stream
  *
  * 建立一個可讀串流，載入檔案並收集解析後的資料。
  * 此函式是字典載入器的主要進入點，用於非同步載入字典檔案。
  *
- * Creates a readable stream that loads a file and collects parsed data.
- * This function is the main entry point for dictionary loaders to asynchronously load dictionary files.
- *
- * @template T - 資料類型 / Data type
- * @param {string} file - 檔案路徑 / File path
- * @param {Object} options - 串流選項 / Stream options
- * @param {Function} [options.mapper] - 每行轉換函式 / Line mapper function
- * @param {Function} [options.ondata] - 資料事件處理器 / Data event handler
- * @param {ICallback<T>} [options.callback] - 完成回呼函式 / Completion callback
- * @param {Function} [options.onready] - 就緒事件處理器 / Ready event handler
- * @returns {IStreamLineWithValue<T>} 帶值的串流 / Stream with value
+ * @template T - 資料類型
+ * @param {string} file - 檔案路徑
+ * @param {ILoadStreamOptions<T>} options - 載入串流選項
+ * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-export declare function createLoadStream<T>(file: string, options?: {
-    mapper?(line: string): any;
-    ondata?(data: any): any;
-    callback?: ICallback<T>;
-    onready?(...argv: any[]): any;
-}): IStreamLineWithValue<T>;
+export declare function createLoadStream<T>(file: string, options?: ILoadStreamOptions<T>): IStreamLineWithValue<T>;
 export default createLoadStream;

@@ -1,19 +1,13 @@
 "use strict";
 /**
- * 串流逐行讀取模組
- * Stream Line Reader Module
+ * 串流逐行讀取模組 (Stream Line Reader)
  *
  * 提供使用串流逐行讀取檔案的工具函式，支援非同步與同步操作。
  * 此模組是字典載入器的核心元件，用於高效處理大型字典檔案。
- *
- * Provides utilities for reading files line by line using streams.
- * Supports both asynchronous and synchronous operations.
- * This module is a core component of dictionary loaders for efficient handling of large dictionary files.
- *
- * @module @novel-segment/stream-loader-core/line
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.byLine = byLine;
+exports.pipeStreamLine = pipeStreamLine;
 exports.createStreamLine = createStreamLine;
 exports.readFileLine = readFileLine;
 exports.wrapStreamToPromise = wrapStreamToPromise;
@@ -25,26 +19,22 @@ const bluebird_1 = tslib_1.__importDefault(require("bluebird"));
 const stream_pipe_1 = require("stream-pipe");
 /**
  * 建立逐行轉換串流
- * Create a line-by-line transform stream
  *
  * 建立一個轉換串流，將輸入資料按行分割。
  * 這是處理文字檔案的基礎函式，可與任何可讀串流搭配使用。
  *
- * Creates a transform stream that splits input by lines.
- * This is a fundamental function for processing text files, usable with any readable stream.
- *
- * @param {Function} [fn] - 選擇性的每行轉換函式 / Optional mapper function for each line
- * @param {IOptions} [options] - 串流選項 / Stream options
- * @returns {IStreamLine} 逐行串流 / Line stream
+ * @param {Function} [fn] - 選擇性的每行轉換函式
+ * @param {IOptions} [options] - 串流選項
+ * @returns {IStreamLine} 逐行串流
  *
  * @example
- * // 基本使用 / Basic usage
+ * // 基本使用
  * createReadStream('file.txt')
  *   .pipe(byLine())
  *   .on('data', line => console.log(line));
  *
  * @example
- * // 使用轉換函式 / With mapper function
+ * // 使用轉換函式
  * createReadStream('file.txt')
  *   .pipe(byLine(line => line.trim()))
  *   .on('data', line => console.log(line));
@@ -59,49 +49,43 @@ function byLine(fn, options = {}) {
     wts.on('pipe', function (src) {
         // @ts-ignore
         const self = this;
-        // 儲存來源串流的參考，用於後續追蹤與控制
-        // Store reference to source stream for later tracking and control
+        /** 儲存來源串流的參考，用於後續追蹤與控制 */
         // @ts-ignore
-        this.pipeFrom = src;
+        this['pipeFrom'] = src;
         let pipeStat = null;
-        // 判斷檔案大小以支援進度追蹤功能
-        // 依序嘗試不同方式取得檔案大小：bytesTotal 屬性、檔案描述符、檔案路徑
-        // Determine file size for progress tracking
-        // Try different methods to get file size: bytesTotal property, file descriptor, file path
-        if (typeof src.bytesTotal == 'number') {
-            self.bytesSize = src.bytesTotal;
+        /**
+         * 判斷檔案大小以支援進度追蹤功能
+         * 依序嘗試不同方式取得檔案大小：bytesTotal 屬性、檔案描述符、檔案路徑
+         */
+        if (typeof src['bytesTotal'] == 'number') {
+            self['bytesSize'] = src['bytesTotal'];
         }
-        else if (src.fd) {
-            pipeStat = (0, fs_1.fstatSync)(src.fd);
-            self.bytesSize = pipeStat.size;
+        else if (src['fd']) {
+            pipeStat = (0, fs_1.fstatSync)(src['fd']);
+            self['bytesSize'] = pipeStat.size;
         }
-        else if (src.path) {
-            let p = src.path;
-            if (src.cwd && !(0, path_1.isAbsolute)(src.path)) {
-                p = (0, path_1.resolve)(src.cwd, src.path);
+        else if (src['path']) {
+            let p = src['path'];
+            if (src['cwd'] && !(0, path_1.isAbsolute)(src['path'])) {
+                p = (0, path_1.resolve)(src['cwd'], src['path']);
             }
             pipeStat = (0, fs_1.statSync)(p);
-            self.bytesSize = pipeStat.size;
+            self['bytesSize'] = pipeStat.size;
         }
         else {
-            // 無法取得檔案大小，設為 null
-            // Unable to determine file size, set to null
-            self.bytesSize = null;
+            /** 無法取得檔案大小，設為 null */
+            self['bytesSize'] = null;
         }
         // @ts-ignore
-        this.pipeStat = pipeStat;
-        // 轉發來源串流的事件，確保外部可以監聽這些事件
-        // Forward events from source stream to ensure external listeners can receive them
-        src
-            .on('close', function (...argv) {
-            self.emit('close', ...argv);
-        })
-            .on('ready', function (...argv) {
-            self.emit('ready', ...argv);
+        this['pipeStat'] = pipeStat;
+        /** 轉發來源串流的事件，確保外部可以監聽這些事件 */
+        src['on']('close', function (...argv) {
+            self['emit']('close', ...argv);
+        })['on']('ready', function (...argv) {
+            self['emit']('ready', ...argv);
         });
     });
-    // 根據選項註冊事件處理器，支援 on* 格式的選項
-    // Register event handlers from options, supporting on* format options
+    /** 根據選項註冊事件處理器，支援 on* 格式的選項 */
     Object.keys(options)
         .forEach(function (key) {
         if (key.indexOf('on') == 0 && options[key]) {
@@ -110,26 +94,34 @@ function byLine(fn, options = {}) {
     });
     return wts;
 }
+/**
+ * 將來源串流接上逐行轉換
+ *
+ * 以來源串流驅動 byLine 逐行分割，為非同步與同步檔案讀取共用的接線方式。
+ *
+ * @param {any} src - 可讀來源串流
+ * @param {Function} [fn] - 選擇性的每行轉換函式
+ * @param {IOptions} [options] - 串流選項
+ * @returns {IStreamLine} 逐行串流
+ */
+function pipeStreamLine(src, fn, options) {
+    return src.pipe(byLine(fn, options));
+}
 function createStreamLine(file, fn, options) {
-    return (0, stream_pipe_1.createReadStream)(file)
-        .pipe(byLine(fn, options));
+    return pipeStreamLine((0, stream_pipe_1.createReadStream)(file), fn, options);
 }
 function readFileLine(file, fn, options) {
     return wrapStreamToPromise(createStreamLine(file, fn, options));
 }
 /**
  * 將串流包裝為 Promise
- * Wrap a stream to a promise
  *
  * 將串流包裝在 Promise 中，當串流關閉或完成時解析。
  * 這允許使用 async/await 語法等待串流處理完成。
  *
- * Wraps a stream in a promise that resolves when the stream closes or finishes.
- * This allows using async/await syntax to wait for stream processing completion.
- *
- * @template T - 串流類型 / Stream type
- * @param {T} stream - 要包裝的串流 / Stream to wrap
- * @returns {IPromiseStream<T>} Promise 包裝的串流 / Promise-wrapped stream
+ * @template T - 串流類型
+ * @param {T} stream - 要包裝的串流
+ * @returns {IPromiseStream<T>} Promise 包裝的串流
  *
  * @example
  * const promiseStream = wrapStreamToPromise(createReadStream('file.txt'));
@@ -163,7 +155,7 @@ function wrapStreamToPromise(stream) {
     return promise;
 }
 /*
- * 使用範例 / Usage Example:
+ * 使用範例:
 
 let p = readFileLine('../.gitignore', {
 

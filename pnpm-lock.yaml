@@ -14,6 +14,9 @@ importers:
       '@git-lazy/subtree':
         specifier: ^2.0.3
         version: 2.0.3(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(ts-toolbelt@9.6.0)
+      '@lazy-assert/node-snapshot-serializers':
+        specifier: ^1.0.13
+        version: 1.0.13(ts-toolbelt@9.6.0)
       '@lazy-cjk/zh-table-list':
         specifier: ^2.0.3
         version: 2.0.3(ts-toolbelt@9.6.0)
@@ -202,7 +205,7 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       novel-segment:
-        specifier: ^2.7.127
+        specifier: '*'
         version: link:../../novel-segment
       tslib:
         specifier: '>=2'
@@ -279,6 +282,13 @@ importers:
       tslib:
         specifier: '>=2'
         version: 2.8.1
+    devDependencies:
+      '@types/core-decorators':
+        specifier: ^0.20.0
+        version: 0.20.0
+      fast-glob:
+        specifier: ^3.3.3
+        version: 3.3.3
 
   packages/@novel-segment/postag:
     dependencies:
@@ -540,6 +550,9 @@ importers:
       deepmerge-plus:
         specifier: ^4.0.1
         version: 4.0.1(ts-toolbelt@9.6.0)
+      fast-glob:
+        specifier: ^3.3.3
+        version: 3.3.3
       regexp-cjk:
         specifier: ^4.0.3
         version: 4.0.3(ts-toolbelt@9.6.0)
@@ -562,15 +575,27 @@ importers:
         specifier: ^2.0.10
         version: 2.0.10
     devDependencies:
+      '@lazy-cjk/jp-table-convert':
+        specifier: ^2.0.3
+        version: 2.0.3(ts-toolbelt@9.6.0)
+      '@lazy-cjk/zh-table-greedy':
+        specifier: ^2.0.3
+        version: 2.0.3(ts-toolbelt@9.6.0)
       '@novel-segment/assert':
         specifier: ^1.0.16
         version: link:../@novel-segment/assert
+      '@novel-segment/loader-line':
+        specifier: ^1.0.39
+        version: link:../@novel-segment/loader-line
       '@novel-segment/loaders':
         specifier: ^1.0.59
         version: link:../@novel-segment/loaders
       '@novel-segment/util':
         specifier: ^1.0.83
         version: link:../novel-segment-util
+      '@novel-segment/util-compare':
+        specifier: ^1.0.32
+        version: link:../@novel-segment/util-compare
       mocha:
         specifier: <11 >=10.8.2
         version: 10.8.2
@@ -613,6 +638,9 @@ importers:
       debug-color2:
         specifier: ^1.3.2
         version: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
+      fast-glob:
+        specifier: ^3.3.3
+        version: 3.3.3
       fs-extra:
         specifier: ^11.4.1
         version: 11.4.1
@@ -1117,6 +1145,9 @@ packages:
   '@lazy-assert/check-basic@1.0.15':
     resolution: {integrity: sha512-i6G3Ql3N67cJsZ5vpY8WLHjevEo45FDy9S6RGHGvtx3xd+wt6Fe5ddTuOsUd9e2L6FlUtHnppJOtqJv89NTIpQ==}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.13':
+    resolution: {integrity: sha512-cbUNucg/pRrscROKfKrPnwtXq65fdE793RNG9PncMeK+8IpgIWK5FNM4eQysT/BaffRDlkiOeLQHX3kHDcrmxg==}
+
   '@lazy-cjk/fullhalf-char-code@1.0.7':
     resolution: {integrity: sha512-Kl2HSik7q5TCqWQi+bBvW/XpI2CScOqm55Ok22j4QBACBlbTU/eHPBgZ1Zp0XuQAc+SyGNsC2TXfKK45bn4MaA==}
 
@@ -1583,6 +1614,10 @@ packages:
   '@types/connect@3.4.38':
     resolution: {integrity: sha512-K6uROf1LD88uDQqJCktA4yzL1YYAK6NgfsI0v/mTgyPKWsX1CnJ0XPSDhViejru1GcRkLWb8RlzFYJRqGUbaug==}
 
+  '@types/core-decorators@0.20.0':
+    resolution: {integrity: sha512-hiSzDrfKy6dMYZWplTELCEIb2ZeaDm2acO2dVYjpK/+nh5Y+6t/Z5crIyZi5YaZ01f3Hoy7WCdsU9B22dwbMow==}
+    deprecated: This is a stub types definition for core-decorators.js (https://github.com/jayphelps/core-decorators.js). core-decorators.js provides its own type definitions, so you don't need @types/core-decorators installed!
+
   '@types/cors@2.8.19':
     resolution: {integrity: sha512-mFNylyeyqN93lfe/9CSxOGREz8cpzAhH+E93xJ4xWQf62V8sQ/24reV2nyzUWM6H6Xji+GGHpkbLe7pVoUEskg==}
 
@@ -2030,6 +2065,9 @@ packages:
 
   argparse@2.0.1:
     resolution: {integrity: sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==}
+
+  array-chunk-split@2.0.19:
+    resolution: {integrity: sha512-7I/xE4kHkg64Ddg1yoQayt2C1beqP/Z0th8fRwHieCAsLyfpdExQYpMrSLSHt9LIw0/fMOyLVkqGGMsql+CSfg==}
 
   array-hyper-unique@2.1.10:
     resolution: {integrity: sha512-FDegHNf6erq/dy+SbWjd47FJxt96Zyh3AlVt77VbZyjVnVpgb9aVdLBV3VxrDQeEtgTRG8Q72qCM9ngl1X4XDQ==}
@@ -4519,6 +4557,11 @@ packages:
     peerDependencies:
       ts-toolbelt: ^9.6.0
 
+  ts-type@3.0.29:
+    resolution: {integrity: sha512-ric06KyftIhc2RjXpeFndr6/trfck4oLEwUVv+fsIoXNMYTTIomqQD6Qc6Hlpcr8pBFuE1c1IvP6L9tW6Og9uQ==}
+    peerDependencies:
+      ts-toolbelt: ^9.6.0
+
   tsconfig-paths@3.15.0:
     resolution: {integrity: sha512-2Ac2RgzDe/cn48GvOe3M+o82pEFewD3UPbyoUHHdKasHwJKjds4fLXWf/Ux5kATBKN20oaFGu+jbElp1pos0mg==}
 
@@ -5406,6 +5449,14 @@ snapshots:
 
   '@lazy-assert/check-basic@1.0.15': {}
 
+  '@lazy-assert/node-snapshot-serializers@1.0.13(ts-toolbelt@9.6.0)':
+    dependencies:
+      '@types/node': 26.6.11
+      array-chunk-split: 2.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
+
   '@lazy-cjk/fullhalf-char-code@1.0.7': {}
 
   '@lazy-cjk/fullhalf-data@1.0.7': {}
@@ -6204,6 +6255,10 @@ snapshots:
     dependencies:
       '@types/node': 26.6.11
 
+  '@types/core-decorators@0.20.0':
+    dependencies:
+      core-decorators: 0.20.0
+
   '@types/cors@2.8.19':
     dependencies:
       '@types/node': 26.6.11
@@ -6802,6 +6857,12 @@ snapshots:
       sprintf-js: 1.0.3
 
   argparse@2.0.1: {}
+
+  array-chunk-split@2.0.19(ts-toolbelt@9.6.0):
+    dependencies:
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
+    transitivePeerDependencies:
+      - ts-toolbelt
 
   array-hyper-unique@2.1.10(ts-toolbelt@9.6.0):
     dependencies:
@@ -9662,6 +9723,13 @@ snapshots:
       typedarray-dts: 1.0.0
 
   ts-type@3.0.24(ts-toolbelt@9.6.0):
+    dependencies:
+      '@types/node': 26.6.11
+      ts-toolbelt: 9.6.0
+      tslib: 2.9.1
+      typedarray-dts: 1.0.0
+
+  ts-type@3.0.29(ts-toolbelt@9.6.0):
     dependencies:
       '@types/node': 26.6.11
       ts-toolbelt: 9.6.0

@@ -39,7 +39,7 @@ export type IDict = IDictRow[];
  * 使用 LoaderClass 配置的同義詞字典格式載入器。
  * Loader instance configured for synonym dictionary format.
  */
-declare const libLoader: LoaderClass<IDict, IDictRow>;
+declare const libLoader: LoaderClass<IDict, IDictRow, import("@novel-segment/dict-loader-core").IRuntime>;
 /**
  * 非同步載入同義詞字典
  * Load synonym dictionary asynchronously
@@ -79,6 +79,6 @@ export declare const serialize: typeof libLoader.serialize;
  * 載入器實例
  * Loader instance
  */
-export declare const Loader: LoaderClass<IDict, IDictRow>;
-declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, IDictRow>) => Promise<IDict>;
+export declare const Loader: LoaderClass<IDict, IDictRow, import("@novel-segment/dict-loader-core").IRuntime>;
+declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, IDictRow, import("@novel-segment/dict-loader-core").IRuntime>) => Promise<IDict>;
 export default _default;

@@ -13,7 +13,7 @@
  *
  * @module @novel-segment/loaders/opencc
  */
-import Promise = require('bluebird');
+import Bluebird from 'bluebird';
 import { LoaderClass } from '@novel-segment/dict-loader-core';
 /**
  * 字典行類型
@@ -38,7 +38,7 @@ export type IDict = IDictRow[];
  * 使用 LoaderClass 配置的 OpenCC 格式載入器。
  * Loader instance configured for OpenCC format.
  */
-declare const libLoader: LoaderClass<IDict, IDictRow>;
+declare const libLoader: LoaderClass<IDict, IDictRow, import("@novel-segment/dict-loader-core").IRuntime>;
 /**
  * 非同步載入 OpenCC 字典
  * Load OpenCC dictionary asynchronously
@@ -78,6 +78,6 @@ export declare const serialize: typeof libLoader.serialize;
  * 載入器實例
  * Loader instance
  */
-export declare const Loader: LoaderClass<IDict, IDictRow>;
-declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, IDictRow>) => Promise<IDict>;
+export declare const Loader: LoaderClass<IDict, IDictRow, import("@novel-segment/dict-loader-core").IRuntime>;
+declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, IDictRow, import("@novel-segment/dict-loader-core").IRuntime>) => Bluebird<IDict>;
 export default _default;

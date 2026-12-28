@@ -36,7 +36,7 @@ export type IDict = IDictRow[];
  * 已配置分隔詞載入功能的載入器實例，包含修剪功能。
  * Loader instance configured for stopword (separator) loading with trimming.
  */
-declare const libLoader: LoaderClass<IDict, string>;
+declare const libLoader: LoaderClass<IDict, string, import("@novel-segment/dict-loader-core").IRuntime>;
 /**
  * 非同步載入分隔詞字典
  * Load Stopword (Separator) Dictionary Asynchronously
@@ -71,6 +71,6 @@ export declare const stringifyLine: typeof libLoader.stringifyLine;
  * 載入器實例
  * Loader Instance
  */
-export declare const Loader: LoaderClass<IDict, string>;
-declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, string>) => import("bluebird")<IDict>;
+export declare const Loader: LoaderClass<IDict, string, import("@novel-segment/dict-loader-core").IRuntime>;
+declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, string, import("@novel-segment/dict-loader-core").IRuntime>) => import("bluebird")<IDict>;
 export default _default;
