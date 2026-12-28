@@ -6,14 +6,15 @@
 
 import Bluebird from 'bluebird';
 import { LF } from 'crlf-normalize';
-import { wrapStreamToPromise, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
-import createLoadStreamSync, { type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
+import { wrapStreamToPromise, type ILineSource, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import createLoadStream, { createLoadStreamFrom, type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
+import createLoadStreamSync, { createLoadStreamFromSync, type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
 import { autobind } from 'core-decorators';
 
 export type {
 	IRuntime,
 	ICallback,
+	ILineSource,
 	IStreamLineWithValue,
 	IStreamLineWithValueSync,
 }
@@ -236,6 +237,43 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	}
 
 	/**
+	 * 以非同步方式載入字典（非檔案來源）
+	 *
+	 * 以字串內容或迭代器為來源載入，不讀取檔案。
+	 *
+	 * @param {ILineSource} source - 字串內容或迭代器來源
+	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+	 * @returns {Bluebird<T>} 解析為載入資料的 Promise
+	 */
+	loadFrom(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}): Bluebird<T>
+	{
+		return wrapStreamToPromise(this.loadStreamFrom(source, options))
+			.then(function (stream: IStreamLineWithValue<T>)
+			{
+				return stream.value;
+			})
+			;
+	}
+
+	/**
+	 * 以同步方式載入字典（非檔案來源）
+	 *
+	 * 以字串內容或迭代器為來源同步載入，不讀取檔案。
+	 *
+	 * @param {ILineSource} source - 字串內容或迭代器來源
+	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+	 * @returns {T} 載入的資料
+	 */
+	loadFromSync(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}): T
+	{
+		let r = this.loadStreamFromSync(source, options);
+		let value = r.value;
+		/** 嘗試手動清除記憶體使用 */
+		r = undefined;
+		return value;
+	}
+
+	/**
 	 * 以同步生成器載入字典
 	 *
 	 * 以同步生成器 (Sync Generator) 逐列產出字典資料，便於以 for...of 逐列處理。
@@ -307,20 +345,51 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 	}
 
 	/**
+	 * 以串流方式載入字典（非檔案來源）
+	 *
+	 * 以字串內容或迭代器為來源建立可讀取串流，不讀取檔案。
+	 *
+	 * @param {ILineSource} source - 字串內容或迭代器來源
+	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+	 * @param {ICallback<T>} callback - 完成回呼
+	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
+	 */
+	loadStreamFrom(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValue<T>
+	{
+		return this._createStream(createLoadStreamFrom, source, options, callback);
+	}
+
+	/**
+	 * 以同步串流方式載入字典（非檔案來源）
+	 *
+	 * 以字串內容或迭代器為來源建立可讀取串流，不讀取檔案。
+	 * 建立即完成來源讀取，可直接以 for...of 逐列取得資料行。
+	 *
+	 * @param {ILineSource} source - 字串內容或迭代器來源
+	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+	 * @param {ICallback<T>} callback - 完成回呼
+	 * @returns {IStreamLineWithValueSync<T>} 帶有值且可同步迭代的串流
+	 */
+	loadStreamFromSync(source: ILineSource, options: IOptions<T, TRow, TRuntime> = {}, callback?: ICallback<T>): IStreamLineWithValueSync<T>
+	{
+		return this._createStream(createLoadStreamFromSync, source, options, callback) as IStreamLineWithValueSync<T>;
+	}
+
+	/**
 	 * 內部方法：建立串流
 	 *
 	 * 使用提供的串流工廠函式建立串流。
 	 *
 	 * @protected
 	 * @template T
-	 * @param {typeof createLoadStream} fnStream - 串流工廠函式
-	 * @param {string} file - 檔案路徑
+	 * @param {typeof createLoadStream} fnStream - 串流工廠函式；參數較寬的非檔案來源工廠亦可傳入
+	 * @param {ILineSource} source - 行來源，交由所選串流工廠解讀
 	 * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
 	 * @param {ICallback<T>} callback - 完成回呼
 	 * @returns {IStreamLineWithValue<T>} 帶有值的串流
 	 */
 	protected _createStream<T>(fnStream: typeof createLoadStream,
-		file: string,
+		source: ILineSource,
 		options: IOptions<T, TRow, TRuntime> = {},
 		callback?: ICallback<T>
 	)
@@ -343,7 +412,11 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 
 		let mapperFn = opts.mapper;
 
-		let stream = fnStream<T>(file, {
+		/**
+		 * 以參數較寬的非檔案來源工廠型別呼叫：
+		 * 兩者流程相同，僅逐行串流的來源解讀方式有別
+		 */
+		let stream = (fnStream as typeof createLoadStreamFrom)<T>(source, {
 
 			callback,
 

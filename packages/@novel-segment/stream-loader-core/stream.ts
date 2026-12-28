@@ -5,7 +5,7 @@
  * 此模組是字典載入器的核心元件，用於高效處理大型字典檔案。
  */
 
-import { createStreamLine, IOptions, IStreamLine, IStreamLineWithValue } from './line';
+import { createStreamLine, createStreamLineFrom, ILineSource, IOptions, IStreamLine, IStreamLineWithValue } from './line';
 
 /**
  * 回呼函式介面
@@ -98,14 +98,15 @@ export type ILoadStreamOptions<T> = {
  * 非同步與同步載入串流共用此建立流程，差異僅在逐行串流的來源。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @template TSource - 來源類型，由逐行串流工廠解讀
+ * @param {TSource} source - 行來源
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @param {Function} fnCreateStreamLine - 逐行串流工廠函式
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-export function createLoadStreamBy<T>(file: string,
+export function createLoadStreamBy<T, TSource = string>(source: TSource,
 	options: ILoadStreamOptions<T>,
-	fnCreateStreamLine: (file: string, fn?: (data: string) => any, options?: IOptions) => IStreamLine
+	fnCreateStreamLine: (source: TSource, fn?: (data: string) => any, options?: IOptions) => IStreamLine
 ): IStreamLineWithValue<T>
 {
 
@@ -139,7 +140,7 @@ export function createLoadStreamBy<T>(file: string,
 
 	let stream: IStreamLineWithValue<any>;
 
-	stream = fnCreateStreamLine(file, function (line)
+	stream = fnCreateStreamLine(source, function (line)
 	{
 		/**
 		 * 以 (line, self, runtime) 呼叫來源轉換函式，
@@ -185,6 +186,22 @@ export function createLoadStreamBy<T>(file: string,
 export function createLoadStream<T>(file: string, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
 {
 	return createLoadStreamBy(file, options, createStreamLine);
+}
+
+/**
+ * 建立載入串流（非檔案來源）
+ *
+ * 以字串內容或迭代器為來源建立載入串流，不讀取檔案；
+ * 與 createLoadStream 共用相同的選項、執行期與完成回呼流程。
+ *
+ * @template T - 資料類型
+ * @param {ILineSource} source - 字串內容或迭代器來源
+ * @param {ILoadStreamOptions<T>} options - 載入串流選項
+ * @returns {IStreamLineWithValue<T>} 帶值的串流
+ */
+export function createLoadStreamFrom<T>(source: ILineSource, options: ILoadStreamOptions<T> = {}): IStreamLineWithValue<T>
+{
+	return createLoadStreamBy(source, options, createStreamLineFrom);
 }
 
 export default createLoadStream;

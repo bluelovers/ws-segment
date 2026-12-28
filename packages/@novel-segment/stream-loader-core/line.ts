@@ -215,6 +215,202 @@ export function createStreamLine(file: string, fn?, options?: IOptions)
 }
 
 /**
+ * 非檔案行來源類型 (Line Source)
+ *
+ * 以字串內容或迭代器提供逐行資料，使逐行管線無需依賴檔案即可建立。
+ * 字串代表整份內容，交由逐行轉換依換行符號切分為各列；
+ * 可迭代物件與迭代器的每個項目則各代表一列。
+ */
+export type ILineSource = string | Iterable<string> | Iterator<string>;
+
+/**
+ * 建立行來源迭代器
+ *
+ * 將字串、可迭代物件與迭代器統一為迭代器介面，
+ * 字串以單一項目交付，避免於此層重複實作換行切分。
+ *
+ * @param {ILineSource} source - 行來源
+ * @returns {Iterator<string>} 行來源迭代器
+ */
+function toIterator(source: ILineSource): Iterator<string>
+{
+	/** 空字串代表無內容，不產出任何列 */
+	if (source === '')
+	{
+		return {
+			next(): IteratorResult<string>
+			{
+				return { done: true, value: undefined };
+			},
+		};
+	}
+
+	if (typeof source === 'string')
+	{
+		let done = false;
+
+		return {
+			next(): IteratorResult<string>
+			{
+				if (done)
+				{
+					return { done: true, value: undefined };
+				}
+
+				done = true;
+
+				return { done: false, value: source };
+			},
+		};
+	}
+
+	/** 迭代器本身即具 next()，可迭代物件則需先取得其迭代器 */
+	if (typeof (source as Iterator<string>).next === 'function')
+	{
+		return source as Iterator<string>;
+	}
+
+	return (source as Iterable<string>)[Symbol.iterator]();
+}
+
+/**
+ * 以來源建立的可讀串流 (Readable From Source)
+ *
+ * 自來源逐項拉取資料並推入串流：非同步路徑由 pipe 驅動並保留背壓，
+ * 同步路徑則由 run() 一次性驅動至結尾，兩路徑共用同一個來源讀取實作。
+ * 採與 ReadableSync 一致的暫停啟動模式。
+ */
+export class ReadableFromSource extends stream.Readable
+{
+	/**
+	 * 行來源迭代器
+	 */
+	protected readonly lineSource: Iterator<string>;
+
+	/**
+	 * 來源是否已取盡
+	 */
+	protected lineEnd: boolean = false;
+
+	/**
+	 * ready 事件是否已發出
+	 *
+	 * 逐行轉換僅於 pipe 時轉發來源的 ready 事件，
+	 * 故必須在管線接上後才可發出，且每次載入僅需一次。
+	 */
+	protected lineReady: boolean = false;
+
+	/**
+	 * 建構子
+	 *
+	 * @param {ILineSource} source - 行來源
+	 */
+	constructor(source: ILineSource)
+	{
+		super();
+
+		this.lineSource = toIterator(source);
+
+		/** 以暫停狀態啟動，交由 pipe 或 run() 驅動 */
+		this.pause();
+	}
+
+	/**
+	 * 內部讀取方法
+	 *
+	 * 自來源取得下一列並推入串流；來源取盡時以 null 結束串流。
+	 *
+	 * @override
+	 */
+	override _read(): void
+	{
+		this._emitReady();
+
+		if (this.lineEnd)
+		{
+			return;
+		}
+
+		let r = this.lineSource.next();
+
+		if (r.done)
+		{
+			this.lineEnd = true;
+			this.push(null);
+			return;
+		}
+
+		/**
+		 * 以換行結尾：同步驅動時串流結尾的 flush 屬於 nextTick，
+		 * 若不自行補上換行，最後一列將在載入完成後才被產出
+		 */
+		this.push(r.value.endsWith('\n') ? r.value : r.value + '\n');
+	}
+
+	/**
+	 * 發出 ready 事件
+	 *
+	 * 載入串流藉此初始化值陣列 (value)。
+	 */
+	protected _emitReady()
+	{
+		if (this.lineReady)
+		{
+			return;
+		}
+
+		this.lineReady = true;
+		this.emit('ready', this);
+	}
+
+	/**
+	 * 執行串流
+	 *
+	 * 啟動並同步讀取來源至結尾，為同步載入路徑的驅動入口。
+	 *
+	 * @returns {this} 此實例
+	 */
+	run(): this
+	{
+		this.resume();
+
+		this._emitReady();
+
+		/** 持續讀取直到來源取盡 */
+		while (!this.lineEnd)
+		{
+			this.read();
+		}
+
+		return this;
+	}
+}
+
+/**
+ * 建立非檔案來源的逐行串流讀取器
+ *
+ * @param {ILineSource} source - 字串內容或迭代器來源
+ * @param {IOptions} options - 串流選項
+ * @returns {IStreamLine} 逐行串流
+ */
+export function createStreamLineFrom(source: ILineSource, options: IOptions): IStreamLine
+
+/**
+ * 建立非檔案來源的逐行串流讀取器
+ *
+ * @param {ILineSource} source - 字串內容或迭代器來源
+ * @param {Function} [fn] - 選擇性的每行轉換函式
+ * @param {IOptions} [options] - 串流選項
+ * @returns {IStreamLine} 逐行串流
+ */
+export function createStreamLineFrom(source: ILineSource, fn?: (data: string) => any, options?: IOptions): IStreamLine
+
+export function createStreamLineFrom(source: ILineSource, fn?, options?: IOptions)
+{
+	return pipeStreamLine(new ReadableFromSource(source), fn, options);
+}
+
+/**
  * 使用 Promise 讀取檔案行
  *
  * 建立一個包裝為 Promise 的串流，用於讀取檔案行。

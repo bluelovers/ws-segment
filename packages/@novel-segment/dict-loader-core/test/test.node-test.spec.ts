@@ -1,5 +1,6 @@
 //@noUnusedParameters:false
 
+import { readFileSync } from 'fs';
 import { basename, extname, resolve } from 'path';
 import { describe, it, type TestContext } from 'node:test';
 import { LoaderClass } from '../index';
@@ -113,6 +114,59 @@ describe(basename(__filename, extname(__filename)), () =>
 
 		t.assert.ok(rows.length > 0, '逐列產出非空');
 		t.assert.ok(rows.every(v => Array.isArray(v)), '每列皆為字串陣列');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
+	/** 取得檔案各行，作為非檔案來源的迭代器素材 */
+	function readLines()
+	{
+		const lines = readFileSync(file, 'utf8').split('\n');
+
+		/** 來源以換行結尾時，split 會多出一個空字串尾元素 */
+		if (lines[lines.length - 1] === '')
+		{
+			lines.pop();
+		}
+
+		return lines;
+	}
+
+	it('以字串內容非同步載入與檔案載入一致', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[], string>();
+
+		const rows = await loader.loadFrom(readFileSync(file, 'utf8'));
+
+		t.assert.ok(rows.length > 0, '載入非空');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
+	it('以行陣列同步載入與檔案載入一致', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[], string>();
+
+		const rows = loader.loadFromSync(readLines());
+
+		t.assert.ok(rows.length > 0, '載入非空');
+		t.assert.deepEqual(rows, await loader.load(file));
+	});
+
+	it('以迭代器的同步串流可直接以 for...of 逐列取值', async (t: TestContext) =>
+	{
+		const loader = LoaderClass.create<string[], string>();
+
+		const source = (function* ()
+		{
+			yield* readLines();
+		})();
+
+		const rows: string[] = [];
+		for (let row of loader.loadStreamFromSync(source))
+		{
+			rows.push(row);
+		}
+
+		t.assert.ok(rows.length > 0, '逐列產出非空');
 		t.assert.deepEqual(rows, await loader.load(file));
 	});
 

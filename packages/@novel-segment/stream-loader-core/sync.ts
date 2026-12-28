@@ -9,7 +9,7 @@ import { Readable } from 'stream';
 import { openSync, readSync } from 'fs';
 import { resolve } from 'path';
 import EventEmitter from 'events';
-import { IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './line';
+import { ILineSource, IOptions, IStreamLine, IStreamLineWithValue, createStreamLineFrom, pipeStreamLine } from './line';
 import { createLoadStreamBy, ILoadStreamOptions } from './stream';
 
 /**
@@ -32,6 +32,37 @@ export type IStreamLineWithValueSync<T> = IStreamLineWithValue<T> & {
 };
 
 /**
+ * 完成同步載入串流
+ *
+ * 掛上同步迭代器並驅動來源至結尾；
+ * 檔案來源與非檔案來源共用此收尾流程，差異僅在逐行串流的建立方式。
+ *
+ * @template T - 資料類型
+ * @param {IStreamLineWithValue<T>} stream - 逐行串流
+ * @returns {IStreamLineWithValueSync<T>} 帶值且可同步迭代的串流
+ */
+function finishLoadStreamSync<T>(stream: IStreamLineWithValue<T>): IStreamLineWithValueSync<T>
+{
+	let s = stream as IStreamLineWithValueSync<T>;
+
+	/**
+	 * 掛上同步迭代器：於迭代時讀取已收集的值陣列，
+	 * 同步串流經 run() 後即完成整檔收集
+	 */
+	s[Symbol.iterator] = function* ()
+	{
+		/** 值型別未約束為陣列，以 any 承接以迭代已收集的值 */
+		yield* (s.value ?? []) as any;
+	};
+
+	/** 執行同步串流，開始讀取來源 */
+	// @ts-ignore
+	s.pipeFrom['run']();
+
+	return s;
+}
+
+/**
  * 建立同步載入串流
  *
  * 建立一個可讀串流，同步載入檔案並收集解析後的資料。
@@ -44,23 +75,23 @@ export type IStreamLineWithValueSync<T> = IStreamLineWithValue<T> & {
  */
 export function createLoadStreamSync<T>(file: string, options: ILoadStreamOptions<T> = {}): IStreamLineWithValueSync<T>
 {
-	let stream = createLoadStreamBy(file, options, createStreamLineSync) as IStreamLineWithValueSync<T>;
+	return finishLoadStreamSync(createLoadStreamBy(file, options, createStreamLineSync));
+}
 
-	/**
-	 * 掛上同步迭代器：於迭代時讀取已收集的值陣列，
-	 * 同步串流經 run() 後即完成整檔收集
-	 */
-	stream[Symbol.iterator] = function* ()
-	{
-		/** 值型別未約束為陣列，以 any 承接以迭代已收集的值 */
-		yield* (stream.value ?? []) as any;
-	};
-
-	/** 執行同步串流，開始讀取檔案 */
-	// @ts-ignore
-	stream.pipeFrom['run']();
-
-	return stream;
+/**
+ * 建立同步載入串流（非檔案來源）
+ *
+ * 以字串內容或迭代器為來源同步載入，不讀取檔案；
+ * 建立即完成來源讀取，回傳的串流可直接以 for...of 逐列取值。
+ *
+ * @template T - 資料類型
+ * @param {ILineSource} source - 字串內容或迭代器來源
+ * @param {ILoadStreamOptions<T>} options - 載入串流選項
+ * @returns {IStreamLineWithValueSync<T>} 帶值且可同步迭代的串流
+ */
+export function createLoadStreamFromSync<T>(source: ILineSource, options: ILoadStreamOptions<T> = {}): IStreamLineWithValueSync<T>
+{
+	return finishLoadStreamSync(createLoadStreamBy(source, options, createStreamLineFrom));
 }
 
 /**
