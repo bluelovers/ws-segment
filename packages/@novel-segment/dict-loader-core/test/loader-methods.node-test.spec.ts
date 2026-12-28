@@ -103,22 +103,71 @@ describe(basename(__filename, extname(__filename)), () =>
 			});
 		}
 
+		/** 不提供回呼時，以非同步迭代逐列取值 */
+		function iterateStreamBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
+		{
+			return (async function ()
+			{
+				const rows: string[] = [];
+
+				for await (const row of loader.loadStream(source()))
+				{
+					rows.push(row);
+				}
+
+				return rows;
+			})();
+		}
+
 		for (const [name, source] of Object.entries(sources))
 		{
 			it(`以 ${name} 於完成回呼交付與基準一致的值`, async (t: TestContext) =>
 			{
 				t.assert.deepEqual(await loadStreamBy(source), await loadReference());
 			});
+
+			it(`以 ${name} 不提供回呼時可 for await 逐列取值`, async (t: TestContext) =>
+			{
+				t.assert.deepEqual(await iterateStreamBy(source), await loadReference());
+			});
 		}
 	});
 
 	describe('loadStreamSync', () =>
 	{
+		/** 以完成回呼等待串流載入結束，回傳交付的值 */
+		function loadStreamSyncBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
+		{
+			return new Promise<string[]>((resolvePromise, reject) =>
+			{
+				loader.loadStreamSync(source(), {}, (err, data) =>
+				{
+					if (err)
+					{
+						reject(err);
+						return;
+					}
+
+					resolvePromise(data);
+				});
+			});
+		}
+
 		for (const [name, source] of Object.entries(sources))
 		{
 			it(`以 ${name} 建立即交付與基準一致的值`, async (t: TestContext) =>
 			{
 				t.assert.deepEqual(loader.loadStreamSync(source()).value, await loadReference());
+			});
+
+			it(`以 ${name} 不提供回呼時可 for...of 逐列取值`, async (t: TestContext) =>
+			{
+				t.assert.deepEqual([...loader.loadStreamSync(source())], await loadReference());
+			});
+
+			it(`以 ${name} 於完成回呼交付與基準一致的值`, async (t: TestContext) =>
+			{
+				t.assert.deepEqual(await loadStreamSyncBy(source), await loadReference());
 			});
 		}
 	});

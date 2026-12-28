@@ -150,6 +150,13 @@ export class ReadableSync extends Readable
 	protected fdEnd: boolean;
 
 	/**
+	 * 結尾是否已推入串流
+	 *
+	 * 結尾僅能推入一次，重複推入會觸發 push-after-EOF 錯誤。
+	 */
+	protected endPushed: boolean = false;
+
+	/**
 	 * 串流選項
 	 */
 	protected options = {
@@ -202,6 +209,12 @@ export class ReadableSync extends Readable
 	 */
 	override _read(size: number): Buffer
 	{
+		/** 結尾已推入後不再讀取，避免重複推入 */
+		if (this.endPushed)
+		{
+			return null;
+		}
+
 		let buffers: Buffer[] = [];
 		let bytesRead: Buffer;
 
@@ -220,7 +233,13 @@ export class ReadableSync extends Readable
 		let bufferData = Buffer.concat(buffers);
 
 		this.push(bufferData);
-		//this._destroy(null, () => undefined);
+
+		/**
+		 * 讀取迴圈僅在到達 EOF 時退出，故資料推入後即結束串流：
+		 * 逐行串流藉此關閉並觸發完成回呼，同步載入的完成契約方能成立
+		 */
+		this.endPushed = true;
+		this.push(null);
 
 		return bufferData;
 	}
