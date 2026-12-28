@@ -2,13 +2,17 @@
 
 import { basename, extname, resolve } from 'path';
 import { describe, it, type TestContext } from 'node:test';
+import { type ILineInput } from '@novel-segment/stream-loader-core/line';
 import { LoaderClass } from '../index';
 import { __TEST_FIXTURES } from './__root';
 import { createLoadSources } from './lib/helpers/load-sources';
 
+/** 載入來源建立函式：同步與非同步載入方法的入參皆為此型別的子集 */
+type ISourceFactory = () => ILineInput;
+
 describe(basename(__filename, extname(__filename)), () =>
 {
-	const sources = createLoadSources(resolve(__TEST_FIXTURES, 'slot-log.txt'));
+	const { sync: sources, async: asyncSources } = createLoadSources(resolve(__TEST_FIXTURES, 'slot-log.txt'));
 
 	/**
 	 * 共用載入器：實例本身無跨次載入的可變狀態（runtime 與選項副本皆於每次載入時建立），
@@ -26,7 +30,7 @@ describe(basename(__filename, extname(__filename)), () =>
 
 	describe('load', () =>
 	{
-		for (const [name, source] of Object.entries(sources))
+		for (const [name, source] of Object.entries(asyncSources))
 		{
 			it(`以 ${name} 載入與基準一致`, async (t: TestContext) =>
 			{
@@ -67,7 +71,7 @@ describe(basename(__filename, extname(__filename)), () =>
 
 	describe('loadIterableAsync', () =>
 	{
-		for (const [name, source] of Object.entries(sources))
+		for (const [name, source] of Object.entries(asyncSources))
 		{
 			it(`以 ${name} 逐列產出與基準一致`, async (t: TestContext) =>
 			{
@@ -86,7 +90,7 @@ describe(basename(__filename, extname(__filename)), () =>
 	describe('loadStream', () =>
 	{
 		/** 以完成回呼等待串流載入結束，回傳交付的值 */
-		function loadStreamBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
+		function loadStreamBy(source: ISourceFactory)
 		{
 			return new Promise<string[]>((resolvePromise, reject) =>
 			{
@@ -104,7 +108,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		}
 
 		/** 不提供回呼時，以非同步迭代逐列取值 */
-		function iterateStreamBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
+		function iterateStreamBy(source: ISourceFactory)
 		{
 			return (async function ()
 			{
@@ -119,7 +123,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			})();
 		}
 
-		for (const [name, source] of Object.entries(sources))
+		for (const [name, source] of Object.entries(asyncSources))
 		{
 			it(`以 ${name} 於完成回呼交付與基準一致的值`, async (t: TestContext) =>
 			{
@@ -149,7 +153,7 @@ describe(basename(__filename, extname(__filename)), () =>
 	describe('loadStreamSync', () =>
 	{
 		/** 以完成回呼等待串流載入結束，回傳交付的值 */
-		function loadStreamSyncBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
+		function loadStreamSyncBy(source: ISourceFactory)
 		{
 			return new Promise<string[]>((resolvePromise, reject) =>
 			{

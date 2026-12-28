@@ -179,7 +179,7 @@ export function createLoadStreamBy<T, TSource = string>(source: TSource,
  * 此函式是字典載入器的主要進入點，用於非同步載入字典。
  *
  * @template T - 資料類型
- * @param {ILineInput} file - 檔案路徑或行來源串流
+ * @param {ILineInput} file - 檔案路徑或可讀串流
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */

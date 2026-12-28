@@ -1,5 +1,6 @@
 import { readFileSync } from 'fs';
-import { ReadableFromSource, type ILineInput } from '@novel-segment/stream-loader-core/line';
+import { PassThrough } from 'stream';
+import { ReadableFromSource, type ILineInput, type ILineInputSync } from '@novel-segment/stream-loader-core/line';
 
 /**
  * 建立單一檔案的各型態載入來源
@@ -10,7 +11,7 @@ import { ReadableFromSource, type ILineInput } from '@novel-segment/stream-loade
  * 檔案內容不可變，僅讀取一次並由各非檔案來源共用。
  *
  * @param {string} file - 檔案路徑
- * @returns 各型態的載入來源建立函式
+ * @returns 各型態的載入來源建立函式，依可用的載入方法分組
  */
 export function createLoadSources(file: string)
 {
@@ -36,13 +37,32 @@ export function createLoadSources(file: string)
 		return lines;
 	}
 
-	return {
-		file: (): ILineInput => file,
-		string: (): ILineInput => new ReadableFromSource(readContent()),
-		lines: (): ILineInput => new ReadableFromSource(readLines()),
-		iterator: (): ILineInput => new ReadableFromSource((function* ()
+	const common = {
+		file: (): ILineInputSync => file,
+		string: (): ILineInputSync => new ReadableFromSource(readContent()),
+		lines: (): ILineInputSync => new ReadableFromSource(readLines()),
+		iterator: (): ILineInputSync => new ReadableFromSource((function* ()
 		{
 			yield* readLines();
 		})()),
+	};
+
+	return {
+		/** 同步與非同步載入方法皆可用的來源 */
+		sync: common,
+
+		/**
+		 * 非同步載入方法另接受的一般可讀串流：
+		 * 無檔案路徑與檔案描述符，用以覆蓋逐行轉換的來源尺寸判斷分支
+		 */
+		async: {
+			...common,
+			readable: (): ILineInput =>
+			{
+				const pass = new PassThrough();
+				pass.end(readContent());
+				return pass;
+			},
+		},
 	};
 }

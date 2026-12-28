@@ -145,11 +145,20 @@ export function byLine(fn?, options: IOptions = {})
 		// @ts-ignore
 		this['pipeStat'] = pipeStat;
 
-		/** 轉發來源串流的事件，確保外部可以監聽這些事件 */
+		/**
+		 * 處理來源的關閉事件：
+		 * 來源提前關閉時補上 end()，使轉換串流得以正常收尾並觸發完成回呼；
+		 * 不將來源的 close 轉發為轉換串流自身的 close——
+		 * 轉換串流可能尚未結束，轉發會使以 for await 迭代的調用端誤判為提前關閉
+		 */
 		src
-			['on']('close', function (...argv)
+			['on']('close', function ()
 			{
-				self['emit']('close', ...argv);
+				// @ts-ignore
+				if (!self._writableState.ended)
+				{
+					self.end();
+				}
 			})
 			['on']('ready', function (...argv)
 			{
@@ -191,10 +200,10 @@ export function pipeStreamLine(src: any, fn?, options?: IOptions): IStreamLine
  * 建立逐行串流讀取器
  *
  * 建立一個可讀串流，逐行輸出內容。
- * 檔案路徑以 createReadStream 讀取，行來源串流則直接沿用，
- * 使載入 API無需為非檔案來源另闢 from 版本。
+ * 檔案路徑以 createReadStream 讀取，其餘可讀串流則直接沿用，
+ * 使載入 API 得以接受任一可讀串流來源。
  *
- * @param {ILineInput} file - 檔案路徑或行來源串流
+ * @param {ILineInput} file - 檔案路徑或可讀串流
  * @param {IOptions} options - 串流選項
  * @returns {IStreamLine} 逐行串流
  */
@@ -203,7 +212,7 @@ export function createStreamLine(file: ILineInput, options: IOptions): IStreamLi
 /**
  * 建立逐行串流讀取器
  *
- * @param {ILineInput} file - 檔案路徑或行來源串流
+ * @param {ILineInput} file - 檔案路徑或可讀串流
  * @param {Function} [fn] - 選擇性的每行轉換函式
  * @param {IOptions} [options] - 串流選項
  * @returns {IStreamLine} 逐行串流
@@ -212,7 +221,7 @@ export function createStreamLine(file: ILineInput, fn?: (data: string) => any, o
 
 export function createStreamLine(file: ILineInput, fn?, options?: IOptions)
 {
-	return pipeStreamLine(file instanceof ReadableFromSource ? file : createReadStream(file), fn, options);
+	return pipeStreamLine(typeof file === 'string' ? createReadStream(file) : file, fn, options);
 }
 
 /**
@@ -227,13 +236,22 @@ export type ILineSource = string | Iterable<string> | Iterator<string>;
 /**
  * 逐行輸入類型 (Line Input)
  *
- * 載入 API 的輸入：檔案路徑 (string) 或行來源串流 (ReadableFromSource)。
+ * 非同步載入方法的輸入：檔案路徑 (string) 或任一可讀串流 (Readable)。
  * 字串一律視為檔案路徑；要以字串內容或迭代器載入時，
- * 先以 new ReadableFromSource(...) 包裝即可交由同一組載入方法處理。
+ * 先以 new ReadableFromSource(...) 包裝即可交由同一組載入方法處理，
+ * 亦可直接傳入 fs.createReadStream、PassThrough 等既有可讀串流。
  *
  * 與 ILineSource 的差異：ILineSource 是建立行來源串流的原料，ILineInput 是載入方法的入參。
  */
-export type ILineInput = string | ReadableFromSource;
+export type ILineInput = string | stream.Readable;
+
+/**
+ * 同步逐行輸入類型 (Sync Line Input)
+ *
+ * 同步載入方法的輸入：檔案路徑 (string) 或可由 run() 同步驅動至結尾的行來源串流。
+ * 一般可讀串流無法同步驅動，僅得用於非同步載入方法 (ILineInput)。
+ */
+export type ILineInputSync = string | ReadableFromSource;
 
 /**
  * 建立行來源迭代器
@@ -291,10 +309,6 @@ function toIterator(source: ILineSource): Iterator<string>
  * 自來源逐項拉取資料並推入串流：非同步路徑由 pipe 驅動並保留背壓，
  * 同步路徑則由 run() 一次性驅動至結尾，兩路徑共用同一個來源讀取實作。
  * 採與 ReadableSync 一致的暫停啟動模式。
- *
- * 不發出 close 事件：逐行轉換會轉發來源的 close 事件，而此類來源的
- * close 早於轉換串流結束，會使以 for await 迭代的調用端誤判為提前關閉。
- * 來源取盡以 end 表達，載入完成仍由轉換串流自身的 close 觸發。
  */
 export class ReadableFromSource extends stream.Readable
 {
@@ -323,7 +337,7 @@ export class ReadableFromSource extends stream.Readable
 	 */
 	constructor(source: ILineSource)
 	{
-		super({ emitClose: false });
+		super();
 
 		this.lineSource = toIterator(source);
 

@@ -9,7 +9,7 @@ import { Readable } from 'stream';
 import { openSync, readSync } from 'fs';
 import { resolve } from 'path';
 import EventEmitter from 'events';
-import { ILineInput, ReadableFromSource, IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './line';
+import { ILineInputSync, IOptions, IStreamLine, IStreamLineWithValue, pipeStreamLine } from './line';
 import { createLoadStreamBy, ILoadStreamOptions } from './stream';
 
 /**
@@ -69,11 +69,11 @@ function finishLoadStreamSync<T>(stream: IStreamLineWithValue<T>): IStreamLineWi
  * 此函式是字典載入器的同步版本，適用於需要阻塞式載入的場景。
  *
  * @template T - 資料類型
- * @param {ILineInput} file - 檔案路徑或行來源串流
+ * @param {ILineInputSync} file - 檔案路徑或行來源串流
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @returns {IStreamLineWithValueSync<T>} 帶值且可同步迭代的串流
  */
-export function createLoadStreamSync<T>(file: ILineInput, options: ILoadStreamOptions<T> = {}): IStreamLineWithValueSync<T>
+export function createLoadStreamSync<T>(file: ILineInputSync, options: ILoadStreamOptions<T> = {}): IStreamLineWithValueSync<T>
 {
 	return finishLoadStreamSync(createLoadStreamBy(file, options, createStreamLineSync));
 }
@@ -84,25 +84,25 @@ export function createLoadStreamSync<T>(file: ILineInput, options: ILoadStreamOp
  * 檔案路徑以同步檔案讀取建立，行來源串流則直接沿用；
  * 兩者皆具 run()，可由同步載入統一驅動至結尾。
  *
- * @param {ILineInput} file - 檔案路徑或行來源串流
+ * @param {ILineInputSync} file - 檔案路徑或行來源串流
  * @param {IOptions} options - 串流選項
  * @returns {IStreamLine} 逐行串流
  */
-export function createStreamLineSync(file: ILineInput, options: IOptions): IStreamLine
+export function createStreamLineSync(file: ILineInputSync, options: IOptions): IStreamLine
 
 /**
  * 建立同步逐行串流讀取器
  *
- * @param {ILineInput} file - 檔案路徑或行來源串流
+ * @param {ILineInputSync} file - 檔案路徑或行來源串流
  * @param {Function} [fn] - 選擇性的每行轉換函式
  * @param {IOptions} [options] - 串流選項
  * @returns {IStreamLine} 逐行串流
  */
-export function createStreamLineSync(file: ILineInput, fn?: (data: string) => any, options?: IOptions): IStreamLine
+export function createStreamLineSync(file: ILineInputSync, fn?: (data: string) => any, options?: IOptions): IStreamLine
 
-export function createStreamLineSync(file: ILineInput, fn?, options?: IOptions)
+export function createStreamLineSync(file: ILineInputSync, fn?, options?: IOptions)
 {
-	return pipeStreamLine(file instanceof ReadableFromSource ? file : createReadStreamSync(file), fn, options);
+	return pipeStreamLine(typeof file === 'string' ? createReadStreamSync(file) : file, fn, options);
 }
 
 /**
