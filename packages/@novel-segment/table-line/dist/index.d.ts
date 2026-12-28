@@ -13,12 +13,9 @@ export declare abstract class TableDictLine extends AbstractTableDictCore<boolea
      * 覆寫父類別方法，返回布林值而非資料物件。
      * 若詞語存在且值為布林類型，則返回該布林值；否則返回 null。
      *
-     * Overrides parent method to return a boolean value instead of a data object.
-     * Returns the boolean value if the word exists and the value is of boolean type; otherwise returns null.
-     *
-     * @param {any} data - 輸入資料 / Input data
-     * @param {...any} argv - 其他參數 / Additional arguments
-     * @returns {boolean | null} 存在時返回布林值，否則返回 null / Boolean value if exists, null otherwise
+     * @param {any} data - 輸入資料
+     * @param {...any} argv - 其他參數
+     * @returns {boolean | null} 存在時返回布林值，否則返回 null
      */
     exists(data: any, ...argv: any[]): boolean;
     /**

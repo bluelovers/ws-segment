@@ -7,13 +7,9 @@ var types = require('@novel-segment/types');
 
 /**
  * 黑名單表格類別
- * Blacklist Table Class
  *
  * 繼承自 TableDictLine，用於儲存需要被過濾或排除的詞語。
  * 黑名單中的詞語在分詞過程中會被標記或移除。
- *
- * Inherits from TableDictLine, used to store words that need to be filtered or excluded.
- * Words in the blacklist will be marked or removed during the segmentation process.
  *
  * @example
  * ```typescript
@@ -28,14 +24,12 @@ class TableDictBlacklist extends tableLine.TableDictLine {
   static type = types.EnumDictDatabase.BLACKLIST;
   /**
    * 建構函式
-   * Constructor
    *
    * 初始化黑名單表格實例。
-   * Initializes a blacklist table instance.
    *
-   * @param {string} [type] - 表格類型識別碼，預設為 TableDictBlacklist.type / Table type identifier, defaults to TableDictBlacklist.type
-   * @param {IOptions} [options] - 表格選項 / Table options
-   * @param {...any} argv - 其他參數 / Additional arguments
+   * @param {string} [type] - 表格類型識別碼，預設為 TableDictBlacklist.type
+   * @param {IOptions} [options] - 表格選項
+   * @param {...any} argv - 其他參數
    */
   constructor(type = TableDictBlacklist.type, options, ...argv) {
     super(type, options, ...argv);

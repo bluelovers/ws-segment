@@ -26,7 +26,6 @@ export type ArrayTwoOrMore<T> = T[] & {
 export declare const enum EnumDictDatabase {
     /**
      * 同義詞字典
-     * Synonym Dictionary
      *
      * 儲存詞彙的同義詞對應關係，用於詞彙轉換。
      */
@@ -39,14 +38,12 @@ export declare const enum EnumDictDatabase {
     TABLE = "TABLE",
     /**
      * 停用詞字典
-     * Stopword Dictionary
      *
      * 儲存應被過濾的停用詞列表。
      */
     STOPWORD = "STOPWORD",
     /**
      * 字典黑名單
-     * Dictionary Blacklist
      *
      * 在主字典內刪除此字典內有的條目。
      * 用於排除不需要的詞彙。
@@ -54,7 +51,6 @@ export declare const enum EnumDictDatabase {
     BLACKLIST = "BLACKLIST",
     /**
      * 優化器黑名單
-     * Optimizer Blacklist
      *
      * 會防止部分優化器去組合此字典內的詞。
      * 例如：人名自動組合之類的優化處理會跳過這些詞。
@@ -62,7 +58,6 @@ export declare const enum EnumDictDatabase {
     BLACKLIST_FOR_OPTIMIZER = "BLACKLIST_FOR_OPTIMIZER",
     /**
      * 轉換黑名單
-     * Synonym Transformation Blacklist
      *
      * 動態轉換字詞時會忽略此字典內的詞。
      * 確保特定詞彙不會被同義詞轉換影響。
@@ -91,21 +86,18 @@ export interface IWord {
     p?: number;
     /**
      * 詞性名稱
-     * Part of Speech Name
      *
      * 詞性的可讀名稱字串。
      */
     ps?: string;
     /**
      * 詞性別名
-     * Part of Speech Alias
      *
      * 詞性的替代名稱或別名。
      */
     pp?: string;
     /**
      * 權重
-     * Weight / Frequency
      *
      * 詞彙的權重或頻率值。
      * 用於排序或評估詞彙重要性。
@@ -113,14 +105,12 @@ export interface IWord {
     f?: number;
     /**
      * 開始位置
-     * Start Position
      *
      * 詞彙在原始文字中的起始字元索引。
      */
     c?: number;
     /**
      * 合併項目
-     * Merged Items
      *
      * 記錄此詞彙是由哪些子詞彙合併而成。
      * 用於追蹤複合詞的組成來源。
@@ -128,7 +118,6 @@ export interface IWord {
     m?: Array<IWord | string>;
     /**
      * 原生字典項目標記
-     * Native Dictionary Entry Flag
      *
      * 代表此項目原生存在於字典內。
      * 用於區分字典詞與動態生成的詞。
@@ -136,7 +125,6 @@ export interface IWord {
     s?: boolean;
     /**
      * 原始原生字典項目標記
-     * Original Native Dictionary Entry Flag
      *
      * 用於標記原始的字典項目狀態。
      * 用於追蹤詞彙在處理過程中的來源狀態。
