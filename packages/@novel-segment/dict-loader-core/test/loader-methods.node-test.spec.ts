@@ -110,7 +110,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			{
 				const rows: string[] = [];
 
-				for await (const row of loader.loadStream(source()))
+				for await (const row of loader.loadStream(source()) as any as AsyncIterable<string>)
 				{
 					rows.push(row);
 				}
@@ -135,7 +135,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			{
 				const rows: string[] = [];
 
-				for await (const row of loader.loadStream(source(), {}, () => undefined))
+				for await (const row of loader.loadStream(source(), {}, () => undefined) as any as AsyncIterable<string>)
 				{
 					rows.push(row);
 				}
