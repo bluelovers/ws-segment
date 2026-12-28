@@ -1,43 +1,27 @@
 /**
- * 斷言工具模組
- * Assertion Utility Module
+ * 斷言工具模組 (Assertion Utility)
  *
  * 提供用於測試斷詞結果的匹配 (Lazy Match) 功能。
  * 支援有序匹配、多重選項匹配及同義詞匹配等測試場景。
- *
- * Provides lazy match functionality for testing word segmentation results.
- * Supports ordered matching, multi-option matching, and synonym matching test scenarios.
- *
- * @module @novel-segment/assert
  */
 /**
  * 匹配選項介面
- * Lazy Match Options Interface
  *
  * 定義匹配函數的可選參數。
- * Defines optional parameters for lazy match functions.
  */
 export interface IOptionsLazyMatch {
     /**
      * 是否只取第一個匹配項
-     * Whether to take only the first match
      *
      * 當設為 true 時，對於陣列類型的匹配目標，
      * 會在找到第一個符合條件的項目後停止搜尋。
-     *
-     * When set to true, for array-type match targets,
-     * stops searching after finding the first matching item.
      */
     firstOne?: boolean;
     /**
      * 自訂檢視函式
-     * Custom Inspect Function
      *
      * 用於格式化輸出結果，便於錯誤訊息的除錯。
      * 預設使用 Node.js 的 util.inspect。
-     *
-     * Used to format output results for debugging error messages.
-     * Defaults to Node.js util.inspect.
      *
      * @example
      * inspectFn = chai.util.inspect
@@ -114,13 +98,9 @@ export declare function _handleLazyMatchOptions(options?: IOptionsLazyMatch): {
     inspectFn: (input: any, ...argv: any[]) => any;
     /**
      * 是否只取第一個匹配項
-     * Whether to take only the first match
      *
      * 當設為 true 時，對於陣列類型的匹配目標，
      * 會在找到第一個符合條件的項目後停止搜尋。
-     *
-     * When set to true, for array-type match targets,
-     * stops searching after finding the first matching item.
      */
     firstOne?: boolean;
     /**

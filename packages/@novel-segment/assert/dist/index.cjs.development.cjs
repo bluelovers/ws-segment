@@ -6,18 +6,6 @@ var util = require('util');
 var assert = require('assert');
 
 /**
- * 斷言工具模組
- * Assertion Utility Module
- *
- * 提供用於測試斷詞結果的匹配 (Lazy Match) 功能。
- * 支援有序匹配、多重選項匹配及同義詞匹配等測試場景。
- *
- * Provides lazy match functionality for testing word segmentation results.
- * Supports ordered matching, multi-option matching, and synonym matching test scenarios.
- *
- * @module @novel-segment/assert
- */
-/**
  * 處理匹配選項
  * Handle Lazy Match Options
  *
