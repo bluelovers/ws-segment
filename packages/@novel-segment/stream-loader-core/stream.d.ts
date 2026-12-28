@@ -4,7 +4,7 @@
  * 提供字典檔案的非同步串流載入功能。
  * 此模組是字典載入器的核心元件，用於高效處理大型字典檔案。
  */
-import { IOptions, IStreamLine, IStreamLineWithValue } from './line';
+import { ILineInput, IOptions, IStreamLine, IStreamLineWithValue } from './line';
 /**
  * 回呼函式介面
  *
@@ -86,22 +86,23 @@ export type ILoadStreamOptions<T> = {
  * 非同步與同步載入串流共用此建立流程，差異僅在逐行串流的來源。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @template TSource - 來源類型，由逐行串流工廠解讀
+ * @param {TSource} source - 行來源
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @param {Function} fnCreateStreamLine - 逐行串流工廠函式
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-export declare function createLoadStreamBy<T>(file: string, options: ILoadStreamOptions<T>, fnCreateStreamLine: (file: string, fn?: (data: string) => any, options?: IOptions) => IStreamLine): IStreamLineWithValue<T>;
+export declare function createLoadStreamBy<T, TSource = string>(source: TSource, options: ILoadStreamOptions<T>, fnCreateStreamLine: (source: TSource, fn?: (data: string) => any, options?: IOptions) => IStreamLine): IStreamLineWithValue<T>;
 /**
  * 建立載入串流
  *
- * 建立一個可讀串流，載入檔案並收集解析後的資料。
- * 此函式是字典載入器的主要進入點，用於非同步載入字典檔案。
+ * 建立一個可讀串流，載入資料並收集解析後的資料。
+ * 此函式是字典載入器的主要進入點，用於非同步載入字典。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @param {ILineInput} file - 檔案路徑或可讀串流
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-export declare function createLoadStream<T>(file: string, options?: ILoadStreamOptions<T>): IStreamLineWithValue<T>;
+export declare function createLoadStream<T>(file: ILineInput, options?: ILoadStreamOptions<T>): IStreamLineWithValue<T>;
 export default createLoadStream;

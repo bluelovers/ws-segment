@@ -16,25 +16,56 @@ const path_1 = require("path");
 const line_1 = require("./line");
 const stream_2 = require("./stream");
 /**
+ * 完成同步載入串流
+ *
+ * 掛上同步迭代器並驅動來源至結尾；
+ * 檔案來源與非檔案來源共用此收尾流程，差異僅在逐行串流的建立方式。
+ *
+ * @template T - 資料類型
+ * @param {IStreamLineWithValue<T>} stream - 逐行串流
+ * @returns {IStreamLineWithValueSync<T>} 帶值且可同步迭代的串流
+ */
+function finishLoadStreamSync(stream) {
+    let s = stream;
+    /**
+     * 掛上同步迭代器：於迭代時讀取已收集的值陣列，
+     * 同步串流經 run() 後即完成整檔收集
+     */
+    s[Symbol.iterator] = function* () {
+        var _a;
+        /** 值型別未約束為陣列，以 any 承接以迭代已收集的值 */
+        yield* ((_a = s.value) !== null && _a !== void 0 ? _a : []);
+    };
+    /** 執行同步串流，開始讀取來源 */
+    // @ts-ignore
+    s.pipeFrom['run']();
+    return s;
+}
+/**
  * 建立同步載入串流
  *
- * 建立一個可讀串流，同步載入檔案並收集解析後的資料。
+ * 建立一個可讀串流，同步載入並收集解析後的資料。
  * 此函式是字典載入器的同步版本，適用於需要阻塞式載入的場景。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @param {ILineInputSync} file - 檔案路徑或行來源串流
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
- * @returns {IStreamLineWithValue<T>} 帶值的串流
+ * @returns {IStreamLineWithValueSync<T>} 帶值且可同步迭代的串流
  */
 function createLoadStreamSync(file, options = {}) {
-    let stream = (0, stream_2.createLoadStreamBy)(file, options, createStreamLineSync);
-    /** 執行同步串流，開始讀取檔案 */
-    // @ts-ignore
-    stream.pipeFrom['run']();
-    return stream;
+    return finishLoadStreamSync((0, stream_2.createLoadStreamBy)(file, options, createStreamLineSync));
 }
 function createStreamLineSync(file, fn, options) {
-    return (0, line_1.pipeStreamLine)(createReadStreamSync(file), fn, options);
+    const src = (0, line_1._createReadableBy)(file, createReadStreamSync);
+    /**
+     * 同步載入須以 run() 驅動來源至結尾；
+     * 來源不具 run() 代表誤用非同步串流，於此明確拒絕，
+     * 避免延遲至收尾時才以難以辨識的錯誤失敗
+     */
+    if (typeof src.run !== 'function') {
+        throw new TypeError('Sync loading source must be drivable to the end: s.pipeFrom.run() is not a function; an async stream cannot be used with sync loading methods');
+    }
+    return (0, line_1.pipeStreamLine)(src, fn, options);
 }
 /**
  * 建立同步可讀串流
@@ -74,6 +105,12 @@ class ReadableSync extends stream_1.Readable {
          */
         this.bytesRead = 0;
         /**
+         * 結尾是否已推入串流
+         *
+         * 結尾僅能推入一次，重複推入會觸發 push-after-EOF 錯誤。
+         */
+        this.endPushed = false;
+        /**
          * 串流選項
          */
         this.options = {
@@ -106,6 +143,10 @@ class ReadableSync extends stream_1.Readable {
      * @returns {Buffer} 讀取的資料
      */
     _read(size) {
+        /** 結尾已推入後不再讀取，避免重複推入 */
+        if (this.endPushed) {
+            return null;
+        }
         let buffers = [];
         let bytesRead;
         /** 以區塊為單位讀取所有資料 */
@@ -117,7 +158,12 @@ class ReadableSync extends stream_1.Readable {
         } while (bytesRead !== null);
         let bufferData = Buffer.concat(buffers);
         this.push(bufferData);
-        //this._destroy(null, () => undefined);
+        /**
+         * 讀取迴圈僅在到達 EOF 時退出，故資料推入後即結束串流：
+         * 逐行串流藉此關閉並觸發完成回呼，同步載入的完成契約方能成立
+         */
+        this.endPushed = true;
+        this.push(null);
         return bufferData;
     }
     /**

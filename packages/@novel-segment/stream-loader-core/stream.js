@@ -16,12 +16,13 @@ const line_1 = require("./line");
  * 非同步與同步載入串流共用此建立流程，差異僅在逐行串流的來源。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @template TSource - 來源類型，由逐行串流工廠解讀
+ * @param {TSource} source - 行來源
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @param {Function} fnCreateStreamLine - 逐行串流工廠函式
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */
-function createLoadStreamBy(file, options, fnCreateStreamLine) {
+function createLoadStreamBy(source, options, fnCreateStreamLine) {
     /**
      * 本次載入的執行期物件：優先採用呼叫端注入的實例，
      * 讓載入器與串流層共享同一份跨行狀態
@@ -44,7 +45,7 @@ function createLoadStreamBy(file, options, fnCreateStreamLine) {
         return data;
     };
     let stream;
-    stream = fnCreateStreamLine(file, function (line) {
+    stream = fnCreateStreamLine(source, function (line) {
         /**
          * 以 (line, self, runtime) 呼叫來源轉換函式，
          * 使 hook 得以取得所屬串流與共享的執行期狀態
@@ -70,11 +71,11 @@ function createLoadStreamBy(file, options, fnCreateStreamLine) {
 /**
  * 建立載入串流
  *
- * 建立一個可讀串流，載入檔案並收集解析後的資料。
- * 此函式是字典載入器的主要進入點，用於非同步載入字典檔案。
+ * 建立一個可讀串流，載入資料並收集解析後的資料。
+ * 此函式是字典載入器的主要進入點，用於非同步載入字典。
  *
  * @template T - 資料類型
- * @param {string} file - 檔案路徑
+ * @param {ILineInput} file - 檔案路徑或可讀串流
  * @param {ILoadStreamOptions<T>} options - 載入串流選項
  * @returns {IStreamLineWithValue<T>} 帶值的串流
  */

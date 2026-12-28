@@ -4,9 +4,10 @@
  * 提供字典載入器的基礎類別與工具函式。
  */
 import Bluebird from 'bluebird';
-import { type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
-export type { IRuntime, ICallback, IStreamLineWithValue, };
+import { type ILineInput, type ILineInputSync, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import { type ICallback, type ILoadStreamOptions, type IRuntime } from '@novel-segment/stream-loader-core/stream';
+import { type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
+export type { IRuntime, ICallback, ILineInput, ILineInputSync, IStreamLineWithValue, IStreamLineWithValueSync, };
 /**
  * 載入器選項介面
  *
@@ -64,7 +65,7 @@ export declare class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime 
     /**
      * 預設載入方法別名
      */
-    default: (file: string, options?: IOptions<T, TRow, TRuntime>) => Bluebird<T>;
+    default: (file: ILineInput, options?: IOptions<T, TRow, TRuntime>) => Bluebird<T>;
     /**
      * 預設選項
      */
@@ -134,56 +135,81 @@ export declare class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime 
      *
      * 載入字典檔案並返回 Promise。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInput} file - 檔案路徑或可讀串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @returns {Bluebird<T>} 解析為載入資料的 Promise
      */
-    load(file: string, options?: IOptions<T, TRow, TRuntime>): Bluebird<T>;
+    load(file: ILineInput, options?: IOptions<T, TRow, TRuntime>): Bluebird<T>;
     /**
      * 同步載入字典
      *
      * 同步載入字典檔案。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInputSync} file - 檔案路徑或可同步驅動的行來源串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @returns {T} 載入的資料
      */
-    loadSync(file: string, options?: IOptions<T, TRow, TRuntime>): T;
+    loadSync(file: ILineInputSync, options?: IOptions<T, TRow, TRuntime>): T;
+    /**
+     * 以同步生成器載入字典
+     *
+     * 以同步生成器 (Sync Generator) 逐列產出字典資料，便於以 for...of 逐列處理。
+     * 內部以同步載入取得完整資料後再逐列產出。
+     *
+     * @param {ILineInputSync} file - 檔案路徑或可同步驅動的行來源串流
+     * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+     * @returns {Generator<TRow, void, undefined>} 逐列產出資料行的生成器
+     */
+    loadIterableSync(file: ILineInputSync, options?: IOptions<T, TRow, TRuntime>): Generator<TRow, void, undefined>;
+    /**
+     * 以非同步生成器載入字典
+     *
+     * 以非同步生成器 (Async Generator) 於讀取過程中逐列交付資料行，
+     * 適合大型檔案的逐列處理，無需先載入完整資料。
+     *
+     * @param {ILineInput} file - 檔案路徑或可讀串流
+     * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+     * @returns {AsyncGenerator<TRow, void, undefined>} 逐列產出資料行的非同步生成器
+     */
+    loadIterableAsync(file: ILineInput, options?: IOptions<T, TRow, TRuntime>): AsyncGenerator<TRow, void, undefined>;
     /**
      * 以串流方式載入字典
      *
      * 建立可讀取串流以載入字典檔案。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInput} file - 檔案路徑或可讀串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @param {ICallback<T>} callback - 完成回呼
      * @returns {IStreamLineWithValue<T>} 帶有值的串流
      */
-    loadStream(file: string, options?: IOptions<T, TRow, TRuntime>, callback?: ICallback<T>): IStreamLineWithValue<T>;
+    loadStream(file: ILineInput, options?: IOptions<T, TRow, TRuntime>, callback?: ICallback<T>): IStreamLineWithValue<T>;
     /**
      * 以同步串流方式載入字典
      *
      * 建立可讀取串流以同步載入字典檔案。
+     * 返回的串流已載入完畢，可直接以 for...of 逐列取得資料行。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInputSync} file - 檔案路徑或可同步驅動的行來源串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @param {ICallback<T>} callback - 完成回呼
-     * @returns {IStreamLineWithValue<T>} 帶有值的串流
+     * @returns {IStreamLineWithValueSync<T>} 帶有值且可同步迭代的串流
      */
-    loadStreamSync(file: string, options?: IOptions<T, TRow, TRuntime>, callback?: ICallback<T>): IStreamLineWithValue<T>;
+    loadStreamSync(file: ILineInputSync, options?: IOptions<T, TRow, TRuntime>, callback?: ICallback<T>): IStreamLineWithValueSync<T>;
     /**
      * 內部方法：建立串流
      *
      * 使用提供的串流工廠函式建立串流。
+     * 輸入型別隨所選工廠推導，同步工廠僅接受可同步驅動的來源。
      *
      * @protected
      * @template T
-     * @param {typeof createLoadStream} fnStream - 串流工廠函式
-     * @param {string} file - 檔案路徑
+     * @template TFile - 輸入型別，由串流工廠與入參共同推導
+     * @param {(file: TFile, options?: ILoadStreamOptions<T>) => IStreamLineWithValue<T>} fnStream - 串流工廠函式
+     * @param {TFile} file - 檔案路徑或可讀串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @param {ICallback<T>} callback - 完成回呼
      * @returns {IStreamLineWithValue<T>} 帶有值的串流
      */
-    protected _createStream<T>(fnStream: typeof createLoadStream, file: string, options?: IOptions<T, TRow, TRuntime>, callback?: ICallback<T>): IStreamLineWithValue<T>;
+    protected _createStream<T, TFile extends ILineInput>(fnStream: (file: TFile, options?: ILoadStreamOptions<T>) => IStreamLineWithValue<T>, file: TFile, options?: IOptions<T, TRow, TRuntime>, callback?: ICallback<T>): IStreamLineWithValue<T>;
 }
 export default LoaderClass;

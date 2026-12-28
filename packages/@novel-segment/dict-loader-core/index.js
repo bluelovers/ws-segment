@@ -118,7 +118,7 @@ let LoaderClass = class LoaderClass {
      *
      * 載入字典檔案並返回 Promise。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInput} file - 檔案路徑或可讀串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @returns {Bluebird<T>} 解析為載入資料的 Promise
      */
@@ -133,7 +133,7 @@ let LoaderClass = class LoaderClass {
      *
      * 同步載入字典檔案。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInputSync} file - 檔案路徑或可同步驅動的行來源串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @returns {T} 載入的資料
      */
@@ -145,11 +145,43 @@ let LoaderClass = class LoaderClass {
         return value;
     }
     /**
+     * 以同步生成器載入字典
+     *
+     * 以同步生成器 (Sync Generator) 逐列產出字典資料，便於以 for...of 逐列處理。
+     * 內部以同步載入取得完整資料後再逐列產出。
+     *
+     * @param {ILineInputSync} file - 檔案路徑或可同步驅動的行來源串流
+     * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+     * @returns {Generator<TRow, void, undefined>} 逐列產出資料行的生成器
+     */
+    *loadIterableSync(file, options = {}) {
+        let stream = this.loadSync(file, options);
+        for (let row of stream) {
+            yield row;
+        }
+    }
+    /**
+     * 以非同步生成器載入字典
+     *
+     * 以非同步生成器 (Async Generator) 於讀取過程中逐列交付資料行，
+     * 適合大型檔案的逐列處理，無需先載入完整資料。
+     *
+     * @param {ILineInput} file - 檔案路徑或可讀串流
+     * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
+     * @returns {AsyncGenerator<TRow, void, undefined>} 逐列產出資料行的非同步生成器
+     */
+    async *loadIterableAsync(file, options = {}) {
+        let stream = this.loadStream(file, options);
+        for await (let row of stream) {
+            yield row;
+        }
+    }
+    /**
      * 以串流方式載入字典
      *
      * 建立可讀取串流以載入字典檔案。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInput} file - 檔案路徑或可讀串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @param {ICallback<T>} callback - 完成回呼
      * @returns {IStreamLineWithValue<T>} 帶有值的串流
@@ -161,11 +193,12 @@ let LoaderClass = class LoaderClass {
      * 以同步串流方式載入字典
      *
      * 建立可讀取串流以同步載入字典檔案。
+     * 返回的串流已載入完畢，可直接以 for...of 逐列取得資料行。
      *
-     * @param {string} file - 檔案路徑
+     * @param {ILineInputSync} file - 檔案路徑或可同步驅動的行來源串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @param {ICallback<T>} callback - 完成回呼
-     * @returns {IStreamLineWithValue<T>} 帶有值的串流
+     * @returns {IStreamLineWithValueSync<T>} 帶有值且可同步迭代的串流
      */
     loadStreamSync(file, options = {}, callback) {
         return this._createStream(sync_1.default, file, options, callback);
@@ -174,11 +207,13 @@ let LoaderClass = class LoaderClass {
      * 內部方法：建立串流
      *
      * 使用提供的串流工廠函式建立串流。
+     * 輸入型別隨所選工廠推導，同步工廠僅接受可同步驅動的來源。
      *
      * @protected
      * @template T
-     * @param {typeof createLoadStream} fnStream - 串流工廠函式
-     * @param {string} file - 檔案路徑
+     * @template TFile - 輸入型別，由串流工廠與入參共同推導
+     * @param {(file: TFile, options?: ILoadStreamOptions<T>) => IStreamLineWithValue<T>} fnStream - 串流工廠函式
+     * @param {TFile} file - 檔案路徑或可讀串流
      * @param {IOptions<T, TRow, TRuntime>} options - 載入器選項
      * @param {ICallback<T>} callback - 完成回呼
      * @returns {IStreamLineWithValue<T>} 帶有值的串流
