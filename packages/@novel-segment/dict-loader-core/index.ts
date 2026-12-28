@@ -7,7 +7,7 @@
 import Bluebird from 'bluebird';
 import { LF } from 'crlf-normalize';
 import { wrapStreamToPromise, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
-import createLoadStream, { type ICallback } from '@novel-segment/stream-loader-core/stream';
+import createLoadStream, { type ICallback, type IRuntime } from '@novel-segment/stream-loader-core/stream';
 import createLoadStreamSync from '@novel-segment/stream-loader-core/sync';
 import { autobind } from 'core-decorators';
 
@@ -22,23 +22,24 @@ export type IOptions<T, R> = {
 	 * 解析行函式
 	 *
 	 * 自訂解析字典檔案每行的函式。
+	 * 第二參數為預設解析函式，其後為載入器實例與本次載入的執行期物件。
 	 */
-	parseLine?(input: string, oldFn?: (input: string) => R): R,
+	parseLine?(input: string, oldFn?: (input: string) => R, self?: LoaderClass<T, R>, runtime?: IRuntime): R,
 
 	/**
 	 * 映射函式
 	 *
-	 * 解析後轉換每行的函式。
+	 * 解析後轉換每行的函式；接收行內容、載入器實例與執行期物件。
 	 */
-	mapper?(line),
+	mapper?(line, self?: LoaderClass<T, R>, runtime?: IRuntime),
 
 	/**
 	 * 過濾函式
 	 *
-	 * 解析前過濾行的函式。
+	 * 解析前過濾行的函式；接收行內容、載入器實例與執行期物件。
 	 * 返回 undefined 或 null 可跳過該行。
 	 */
-	filter?(line),
+	filter?(line, self?: LoaderClass<T, R>, runtime?: IRuntime),
 
 	/**
 	 * 字串化行函式
@@ -270,23 +271,38 @@ export class LoaderClass<T, R>
 
 		opts.parseLine = parseLine;
 
+		/**
+		 * 本次載入的執行期物件：注入串流層後於各 hook 間共享，
+		 * 供分析器累積跨行狀態（例如以續行判斷目前行所屬的群組）
+		 */
+		let runtime: IRuntime = {};
+
+		let mapperFn = opts.mapper;
+
 		let stream = fnStream<T>(file, {
 
 			callback,
 
-			mapper: opts.mapper || function mapper(line)
-			{
-				if (filter)
-				{
-					line = filter(line);
-				}
+			runtime,
 
-				if (line)
+			mapper: mapperFn
+				? function mapper(line)
 				{
-					// @ts-ignore
-					return parseLine(line, self.parseLine);
+					return mapperFn(line, self, runtime);
 				}
-			},
+				: function mapper(line)
+				{
+					if (filter)
+					{
+						line = filter(line, self, runtime);
+					}
+
+					if (line)
+					{
+						// @ts-ignore
+						return parseLine(line, self.parseLine, self, runtime);
+					}
+				},
 
 		});
 

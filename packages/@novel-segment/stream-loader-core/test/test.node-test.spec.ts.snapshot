@@ -1,0 +1,7 @@
+exports[`test.node-test.spec > mapper 接收 (line, self, runtime) 1`] = `
+[
+  "alpha",
+  "beta",
+  "gamma"
+]
+`;

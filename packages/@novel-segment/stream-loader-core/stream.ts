@@ -28,6 +28,14 @@ export interface ICallback<T>
 }
 
 /**
+ * 分析執行期物件 (Runtime)
+ *
+ * 每次載入建立一份，於該次載入的各 hook 間共享；
+ * 分析器可用它累積跨行狀態，例如以續行 (Continuation) 判斷目前行所屬的群組。
+ */
+export type IRuntime = Record<string, any>;
+
+/**
  * 載入串流選項介面
  *
  * 建立載入串流的共用選項契約，非同步與同步載入串流皆依此設定逐行處理與完成回呼。
@@ -40,10 +48,21 @@ export type ILoadStreamOptions<T> = {
 	 * 每行轉換函式
 	 *
 	 * 將原始行字串轉換為目標格式；未提供時原樣保留每行資料。
+	 * 第二參數為串流實例，第三參數為本次載入的執行期物件。
 	 *
 	 * @param {string} line - 原始行內容
+	 * @param {IStreamLineWithValue<T>} self - 所屬串流
+	 * @param {IRuntime} runtime - 本次載入的執行期物件
 	 */
-	mapper?(line: string),
+	mapper?(line: string, self?: IStreamLineWithValue<T>, runtime?: IRuntime),
+
+	/**
+	 * 執行期物件
+	 *
+	 * 由呼叫端注入的共享狀態容器；未提供時於建立串流時自行建立，
+	 * 並掛載於串流的 pipeRuntime 屬性供載入完成後取用。
+	 */
+	runtime?: IRuntime,
 
 	/**
 	 * 資料事件處理器
@@ -90,17 +109,17 @@ export function createLoadStreamBy<T>(file: string,
 ): IStreamLineWithValue<T>
 {
 
+	/**
+	 * 本次載入的執行期物件：優先採用呼叫端注入的實例，
+	 * 讓載入器與串流層共享同一份跨行狀態
+	 */
+	const runtime = options.runtime = options.runtime || {};
+
 	/** 預設的就緒處理器：初始化值陣列 */
 	options.onready = options.onready || function (src, ...argv)
 	{
 		// @ts-ignore
 		this['value'] = this['value'] || [];
-	};
-
-	/** 預設的轉換函式：原樣返回每行資料 */
-	options.mapper = options.mapper || function (data)
-	{
-		return data;
 	};
 
 	/** 預設的資料處理器：將資料推入值陣列 */
@@ -112,7 +131,22 @@ export function createLoadStreamBy<T>(file: string,
 		(this['value'] as any[]).push(data);
 	};
 
-	let stream: IStreamLineWithValue<any> = fnCreateStreamLine(file, options.mapper, {
+	/** 未提供轉換函式時原樣保留每行資料 */
+	const mapperFn = options.mapper || function (data, self, runtime)
+	{
+		return data;
+	};
+
+	let stream: IStreamLineWithValue<any>;
+
+	stream = fnCreateStreamLine(file, function (line)
+	{
+		/**
+		 * 以 (line, self, runtime) 呼叫來源轉換函式，
+		 * 使 hook 得以取得所屬串流與共享的執行期狀態
+		 */
+		return mapperFn(line, stream, runtime);
+	}, {
 
 		onready: options.onready,
 
@@ -129,6 +163,10 @@ export function createLoadStreamBy<T>(file: string,
 			}
 		},
 	});
+
+	/** 掛載執行期物件，供完成回呼於載入完成後取用 */
+	// @ts-ignore
+	stream['pipeRuntime'] = runtime;
 
 	return stream;
 }
