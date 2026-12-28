@@ -1,7 +1,7 @@
 {
   "name": "@novel-segment/dict-loader-core",
   "version": "1.0.36",
-  "description": "",
+  "description": "Base loader class for dictionary files with line parsing, filtering and sync/async loading",
   "homepage": "https://github.com/bluelovers/ws-segment/tree/master/packages/@novel-segment/dict-loader-core#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-segment/issues"
@@ -13,6 +13,14 @@
   },
   "license": "ISC",
   "author": "bluelovers",
+  "keywords": [
+    "dictionary",
+    "loader",
+    "line-parser",
+    "stream",
+    "generator",
+    "typescript"
+  ],
   "main": "index.js",
   "scripts": {
     "coverage": "nyc pnpm run test",

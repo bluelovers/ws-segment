@@ -1,7 +1,7 @@
 {
   "name": "@novel-segment/stream-loader-core",
   "version": "1.0.33",
-  "description": "",
+  "description": "Line-based stream loading utilities with line splitting, sync/async stream loaders and line source adapters",
   "homepage": "https://github.com/bluelovers/ws-segment/tree/master/packages/@novel-segment/stream-loader-core#readme",
   "bugs": {
     "url": "https://github.com/bluelovers/ws-segment/issues"
@@ -13,6 +13,14 @@
   },
   "license": "ISC",
   "author": "bluelovers",
+  "keywords": [
+    "stream",
+    "line-split",
+    "loader",
+    "readable",
+    "async-generator",
+    "typescript"
+  ],
   "main": "index.js",
   "scripts": {
     "coverage": "nyc pnpm run test",
