@@ -25,9 +25,6 @@ export type IOptions = {
 	 *
 	 * 用於將每行原始字串轉換為目標格式。
 	 * 若未提供，則保留原始字串格式。
-	 *
-	 * @param {string} data - 原始行資料
-	 * @returns {any} 轉換後的資料
 	 */
 	mapper?(data: string),
 
@@ -35,8 +32,6 @@ export type IOptions = {
 	 * pipe 事件處理器
 	 *
 	 * 當來源串流連接到此串流時觸發。
-	 *
-	 * @param {*} src - 來源串流
 	 */
 	onpipe?(src),
 
@@ -44,8 +39,6 @@ export type IOptions = {
 	 * close 事件處理器
 	 *
 	 * 當串流關閉時觸發，表示資源已釋放。
-	 *
-	 * @param {...any[]} argv - 事件參數
 	 */
 	onclose?(...argv),
 
@@ -53,8 +46,6 @@ export type IOptions = {
 	 * finish 事件處理器
 	 *
 	 * 當所有資料已刷新到底層系統時觸發。
-	 *
-	 * @param {...any[]} argv - 事件參數
 	 */
 	onfinish?(...argv),
 
@@ -62,8 +53,6 @@ export type IOptions = {
 	 * ready 事件處理器
 	 *
 	 * 當串流準備好開始處理資料時觸發。
-	 *
-	 * @param {...any[]} argv - 事件參數
 	 */
 	onready?(...argv),
 
@@ -71,8 +60,6 @@ export type IOptions = {
 	 * data 事件處理器
 	 *
 	 * 當有新資料可用時觸發，每筆資料代表一行。
-	 *
-	 * @param {...any[]} argv - 事件參數
 	 */
 	ondata?(...argv),
 
