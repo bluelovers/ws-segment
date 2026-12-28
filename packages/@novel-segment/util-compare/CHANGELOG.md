@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/util-compare@2.0.0...@novel-segment/util-compare@2.0.1) (2026-12-28)
+
+**Note:** Version bump only for package @novel-segment/util-compare
+
+
+
+
+
 # [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/util-compare@1.0.32...@novel-segment/util-compare@2.0.0) (2026-12-28)
 
 

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/types@2.0.0...@novel-segment/types@2.0.1) (2026-12-28)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([fdfd2cb](https://github.com/bluelovers/ws-segment/commit/fdfd2cb000d18ccb7f8e398f56bd3feb785fda1b))
+
+
 # [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/types@1.0.16...@novel-segment/types@2.0.0) (2026-12-28)
 
 

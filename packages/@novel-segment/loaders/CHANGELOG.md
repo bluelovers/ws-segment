@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loaders@2.0.0...@novel-segment/loaders@2.0.1) (2026-12-28)
+
+**Note:** Version bump only for package @novel-segment/loaders
+
+
+
+
+
 # [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loaders@1.0.59...@novel-segment/loaders@2.0.0) (2026-12-28)
 
 

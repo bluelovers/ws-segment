@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/util-compare",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "",
   "keywords": [
     "NLP",
@@ -135,7 +135,7 @@
   },
   "dependencies": {
     "@novel-segment/loader-line": "^2.0.0",
-    "@novel-segment/loaders": "^2.0.0",
+    "@novel-segment/loaders": "^2.0.1",
     "array-hyper-unique": "^2.1.10",
     "bluebird": "^3.7.2"
   },

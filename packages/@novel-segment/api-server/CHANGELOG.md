@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.90](https://github.com/bluelovers/ws-segment/compare/@novel-segment/api-server@1.0.89...@novel-segment/api-server@1.0.90) (2026-12-28)
+
+
+
+### 📚　Documentation
+
+* **core:** 移除程式碼中的英文註解與說明 ([5b087be](https://github.com/bluelovers/ws-segment/commit/5b087be8fbd93417f89baf63d6817a3edd58b711))
+
+
+### 🔖　Miscellaneous
+
+* . ([fdfd2cb](https://github.com/bluelovers/ws-segment/commit/fdfd2cb000d18ccb7f8e398f56bd3feb785fda1b))
+* . ([90c2266](https://github.com/bluelovers/ws-segment/commit/90c2266b540a5406107a9758d0001cedbbbae9d0))
+* . ([d85fc9e](https://github.com/bluelovers/ws-segment/commit/d85fc9ea4a6dc25eb9496cb988bea22cb69303ff))
+
+
 ## [1.0.89](https://github.com/bluelovers/ws-segment/compare/@novel-segment/api-server@1.0.88...@novel-segment/api-server@1.0.89) (2026-12-09)
 
 
