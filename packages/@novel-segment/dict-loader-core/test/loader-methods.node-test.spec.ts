@@ -10,28 +10,18 @@ describe(basename(__filename, extname(__filename)), () =>
 {
 	const sources = createLoadSources(resolve(__TEST_FIXTURES, 'slot-log.txt'));
 
-	/** 建立預設載入器：各載入方法共用同一設定，結果方能互相比對 */
-	function createLoader()
-	{
-		return LoaderClass.create<string[], string>();
-	}
+	/**
+	 * 共用載入器：實例本身無跨次載入的可變狀態（runtime 與選項副本皆於每次載入時建立），
+	 * 各載入方法共用同一設定，結果方能互相比對
+	 */
+	const loader = LoaderClass.create<string[], string>();
 
-	/** 基準資料：以檔案路徑非同步載入取得，其餘組合須與之相同 */
+	/** 基準資料：以檔案路徑非同步載入取得，僅讀取一次，其餘組合須與之相同 */
+	let reference: Promise<string[]> | undefined;
+
 	function loadReference()
 	{
-		return createLoader().load(sources.file());
-	}
-
-	/** 以指定來源呼叫非同步載入，回傳載入結果 */
-	function loadBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
-	{
-		return createLoader().load(source());
-	}
-
-	/** 以指定來源呼叫同步載入，回傳載入結果 */
-	function loadSyncBy(source: ReturnType<typeof createLoadSources>[keyof ReturnType<typeof createLoadSources>])
-	{
-		return createLoader().loadSync(source());
+		return reference ??= loader.load(sources.file());
 	}
 
 	describe('load', () =>
@@ -40,7 +30,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		{
 			it(`以 ${name} 載入與基準一致`, async (t: TestContext) =>
 			{
-				const rows = await loadBy(source);
+				const rows = await loader.load(source());
 
 				t.assert.ok(rows.length > 0, '載入非空');
 				t.assert.deepEqual(rows, await loadReference());
@@ -59,7 +49,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		{
 			it(`以 ${name} 載入與基準一致`, async (t: TestContext) =>
 			{
-				t.assert.deepEqual(loadSyncBy(source), await loadReference());
+				t.assert.deepEqual(loader.loadSync(source()), await loadReference());
 			});
 		}
 	});
@@ -70,7 +60,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		{
 			it(`以 ${name} 逐列產出與基準一致`, async (t: TestContext) =>
 			{
-				t.assert.deepEqual([...createLoader().loadIterableSync(source())], await loadReference());
+				t.assert.deepEqual([...loader.loadIterableSync(source())], await loadReference());
 			});
 		}
 	});
@@ -83,7 +73,7 @@ describe(basename(__filename, extname(__filename)), () =>
 			{
 				const rows: string[] = [];
 
-				for await (const row of createLoader().loadIterableAsync(source()))
+				for await (const row of loader.loadIterableAsync(source()))
 				{
 					rows.push(row);
 				}
@@ -100,7 +90,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		{
 			return new Promise<string[]>((resolvePromise, reject) =>
 			{
-				createLoader().loadStream(source(), {}, (err, data) =>
+				loader.loadStream(source(), {}, (err, data) =>
 				{
 					if (err)
 					{
@@ -128,7 +118,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		{
 			it(`以 ${name} 建立即交付與基準一致的值`, async (t: TestContext) =>
 			{
-				t.assert.deepEqual(createLoader().loadStreamSync(source()).value, await loadReference());
+				t.assert.deepEqual(loader.loadStreamSync(source()).value, await loadReference());
 			});
 		}
 	});
