@@ -80,6 +80,9 @@ importers:
       diff:
         specifier: ^9.0.0
         version: 9.0.0
+      fast-glob:
+        specifier: ^3.3.3
+        version: 3.3.3
       fs-extra:
         specifier: ^11.4.1
         version: 11.4.1
@@ -756,6 +759,9 @@ importers:
       '@novel-segment/sort-synonym':
         specifier: ^1.0.32
         version: link:../@novel-segment/sort-synonym
+      fast-glob:
+        specifier: ^3.3.3
+        version: 3.3.3
 
 packages:
 

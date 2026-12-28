@@ -72,5 +72,5 @@ export declare const stringifyLine: typeof libLoader.stringifyLine;
  * Loader Instance
  */
 export declare const Loader: LoaderClass<IDict, string, import("@novel-segment/dict-loader-core").IRuntime>;
-declare const _default: (file: string, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, string, import("@novel-segment/dict-loader-core").IRuntime>) => import("bluebird")<IDict>;
+declare const _default: (file: import("@novel-segment/dict-loader-core").ILineInput, options?: import("@novel-segment/dict-loader-core").IOptions<IDict, string, import("@novel-segment/dict-loader-core").IRuntime>) => import("bluebird")<IDict>;
 export default _default;

@@ -4,26 +4,26 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 const tslib_1 = require("tslib");
-const bluebird_1 = tslib_1.__importDefault(require("@bluelovers/fast-glob/bluebird"));
+const fast_glob_1 = require("fast-glob");
 const path_1 = require("path");
 const __root_ws_1 = tslib_1.__importDefault(require("../../__root_ws"));
 const fs_extra_1 = require("fs-extra");
 const cross_spawn_extra_1 = tslib_1.__importDefault(require("cross-spawn-extra"));
 const add_to_postpublish_task_1 = require("../util/add-to-postpublish-task");
-const Bluebird = require("bluebird");
+const bluebird_1 = tslib_1.__importDefault(require("bluebird"));
 const logger_1 = tslib_1.__importDefault(require("debug-color2/logger"));
 const create_cache_name_1 = tslib_1.__importDefault(require("../util/create-cache-name"));
 bluebird_1.default
-    .async([
+    .resolve((0, fast_glob_1.async)([
     '**/*',
 ], {
     cwd: (0, path_1.join)(__root_ws_1.default, 'temp', 'postpublish'),
     absolute: true,
-})
+}))
     .map(file => (0, fs_extra_1.readFile)(file, 'utf8'))
     .then(async (ls) => {
     logger_1.default.dir(ls);
-    return Bluebird
+    return bluebird_1.default
         .mapSeries([
         'segment-dict',
         'novel-segment',

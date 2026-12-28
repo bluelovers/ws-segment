@@ -6,7 +6,7 @@ exports.baseSortList = baseSortList;
 exports.all_default_load_dict = all_default_load_dict;
 exports.all_extra_dict = all_extra_dict;
 const tslib_1 = require("tslib");
-const fast_glob_1 = tslib_1.__importDefault(require("@bluelovers/fast-glob"));
+const fast_glob_1 = require("fast-glob");
 const string_natural_compare_1 = tslib_1.__importDefault(require("@bluelovers/string-natural-compare"));
 const util_1 = require("@novel-segment/util");
 Object.defineProperty(exports, "getCjkName", { enumerable: true, get: function () { return util_1.getCjkName; } });
@@ -22,7 +22,7 @@ exports.DEFAULT_IGNORE = [
 ];
 function globDict(cwd, pattern, ignore = exports.DEFAULT_IGNORE) {
     return bluebird_1.default
-        .resolve((0, fast_glob_1.default)(pattern, {
+        .resolve((0, fast_glob_1.async)(pattern, {
         cwd,
         absolute: true,
         ignore,

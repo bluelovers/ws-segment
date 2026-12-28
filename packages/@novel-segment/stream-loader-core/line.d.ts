@@ -334,6 +334,13 @@ export type IStreamLineWithValue<T> = IStreamLine & {
      * 已載入的資料
      */
     value?: T;
+    /**
+     * 非同步迭代器
+     *
+     * 逐行串流本身即可讀，得直接以 for await 逐列取得已轉換的資料行；
+     * 值型別未約束為陣列時逐項交付自身。
+     */
+    [Symbol.asyncIterator](): AsyncIterableIterator<T extends readonly (infer R)[] ? R : T>;
 };
 /**
  * Promise 串流類型

@@ -45,6 +45,10 @@ function createLoadStreamBy(source, options, fnCreateStreamLine) {
         return data;
     };
     let stream;
+    /**
+     * 工廠回傳的 IStreamLine 未宣告可迭代性（執行期為可讀的轉換串流），
+     * 於此收窄為掛載 value 之後的帶值串流
+     */
     stream = fnCreateStreamLine(source, function (line) {
         /**
          * 以 (line, self, runtime) 呼叫來源轉換函式，
