@@ -88,9 +88,9 @@ export class TableDictSynonym extends TableDictSynonymPanGu
 	 * 初始化同義詞表格實例。
 	 * Initializes a synonym table instance.
 	 *
-	 * @param {string} [type] - 表格類型識別碼，預設為 TableDictSynonym.type / Table type identifier, defaults to TableDictSynonym.type
-	 * @param {IOptionsTableDictSynonym} [options] - 表格選項 / Table options
-	 * @param {...any} argv - 其他參數 / Additional arguments
+	 * @param {string} [type] - 表格類型識別碼，預設為 TableDictSynonym.type
+	 * @param {IOptionsTableDictSynonym} [options] - 表格選項
+	 * @param {...any} argv - 其他參數
 	 */
 	constructor(type: string = TableDictSynonym.type, options?: IOptionsTableDictSynonym, ...argv)
 	{
@@ -108,11 +108,11 @@ export class TableDictSynonym extends TableDictSynonymPanGu
 	 * The first element of the array is the correct word (main key),
 	 * subsequent elements are variant words.
 	 *
-	 * @param {ArrayTwoOrMore<string>} data - 同義詞對應陣列，至少需兩個元素 / Synonym mapping array, requires at least two elements
-	 * @param {boolean} [skipExists] - 若變體詞已存在則跳過 / Skip if variant word already exists
-	 * @param {boolean} [forceOverwrite] - 強制覆寫已存在的對應 / Force overwrite existing mappings
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
-	 * @throws {TypeError} 當輸入格式不正確時拋出錯誤 / Throws error when input format is incorrect
+	 * @param {ArrayTwoOrMore<string>} data - 同義詞對應陣列，至少需兩個元素
+	 * @param {boolean} [skipExists] - 若變體詞已存在則跳過
+	 * @param {boolean} [forceOverwrite] - 強制覆寫已存在的對應
+	 * @returns {this} 返回實例以支援鏈式呼叫
+	 * @throws {TypeError} 當輸入格式不正確時拋出錯誤
 	 */
 	override add(data: ArrayTwoOrMore<string>, skipExists?: boolean, forceOverwrite?: boolean)
 	{

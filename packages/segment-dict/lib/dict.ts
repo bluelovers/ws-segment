@@ -1,3 +1,7 @@
+/**
+ * Created by user on 2020/5/11.
+ */
+
 import { DICT_ROOT } from '../';
 import { join } from 'path';
 

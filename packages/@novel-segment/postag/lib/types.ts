@@ -15,7 +15,7 @@ import type { StringKeyOf } from "ts-enum-util/src/types";
  * 定義類似列舉的物件類型。
  * 支援數字或字串作為列舉值。
  *
- * @template T - 列舉物件類型 / Enum object type
+ * @template T - 列舉物件類型
  * @template V - 列舉值類型（預設為 number | string）/ Enum value type (defaults to number | string)
  */
 export type IEnumLike<T extends Record<StringKeyOf<T>, V>, V extends number | string = number | string> = T
@@ -26,7 +26,7 @@ export type IEnumLike<T extends Record<StringKeyOf<T>, V>, V extends number | st
  * 提取列舉物件的所有鍵名稱組成的聯合類型。
  * 用於型別安全的列舉鍵引用。
  *
- * @template T - 列舉物件類型 / Enum object type
+ * @template T - 列舉物件類型
  * @template V - 列舉值類型（預設為 number | string）/ Enum value type (defaults to number | string)
  */
 export type IEnumKeyOf<T extends Record<StringKeyOf<T>, V>, V extends number | string = number | string> = StringKeyOf<T>

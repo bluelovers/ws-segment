@@ -30,7 +30,7 @@ export { notNpxMaybe }
  * 檢查 novel-segment-cli 本身是否有可用的更新。
  * Checks if there is an available update for novel-segment-cli itself.
  *
- * @returns 更新通知物件 / Update notification object
+ * @returns 更新通知物件
  */
 export function checkUpdateSelf(): IUpdateNotifierObject
 {
@@ -44,8 +44,8 @@ export function checkUpdateSelf(): IUpdateNotifierObject
  * 檢查指定 NPM 套件是否有可用的更新。
  * Checks if there is an available update for the specified NPM package.
  *
- * @param name - 套件名稱 / Package name
- * @returns 更新通知物件 / Update notification object
+ * @param name - 套件名稱
+ * @returns 更新通知物件
  */
 export function checkUpdate(name: string): IUpdateNotifierObject
 {
@@ -59,8 +59,8 @@ export function checkUpdate(name: string): IUpdateNotifierObject
  * 根據套件名稱解析其在系統中的安裝路徑。
  * Resolves the installation path of a package in the system based on its name.
  *
- * @param name - 套件名稱 / Package name
- * @returns 套件根目錄路徑 / Package root directory path
+ * @param name - 套件名稱
+ * @returns 套件根目錄路徑
  */
 export function findPackagePath(name: string): string
 {
@@ -76,8 +76,8 @@ export function findPackagePath(name: string): string
  * 讀取指定套件的 package.json 檔案內容。
  * Reads the package.json file content of the specified package.
  *
- * @param name - 套件名稱 / Package name
- * @returns package.json 內容 / package.json content
+ * @param name - 套件名稱
+ * @returns package.json 內容
  */
 export function readPackageJson<T>(name: string): T & typeof PACKAGE_JSON
 {

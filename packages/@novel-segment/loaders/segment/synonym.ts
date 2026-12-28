@@ -57,9 +57,9 @@ const libLoader = new LoaderClass<IDict, IDictRow>({
 	 * Parses a comma-separated line into a synonym array.
 	 * Each line must contain at least two words.
 	 *
-	 * @param {string} input - 原始行資料 / Raw line data
-	 * @returns {IDictRow} 解析後的行資料 / Parsed row data
-	 * @throws {ReferenceError} 當行格式無效時 / When line format is invalid
+	 * @param {string} input - 原始行資料
+	 * @returns {IDictRow} 解析後的行資料
+	 * @throws {ReferenceError} 當行格式無效時
 	 */
 	parseLine(input: string): IDictRow
 	{
@@ -96,8 +96,8 @@ const libLoader = new LoaderClass<IDict, IDictRow>({
 	 * 移除 BOM、修剪空白，並跳過註解行。
 	 * Removes BOM, trims whitespace, and skips comment lines.
 	 *
-	 * @param {string} line - 原始行資料 / Raw line data
-	 * @returns {string | undefined} 過濾後的行，或 undefined 表示跳過 / Filtered line, or undefined to skip
+	 * @param {string} line - 原始行資料
+	 * @returns {string | undefined} 過濾後的行，或 undefined 表示跳過
 	 */
 	filter(line: string)
 	{

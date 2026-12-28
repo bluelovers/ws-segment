@@ -18,9 +18,9 @@ import { enumIsNaN } from './enum';
  * 建立一個轉換函數，將詞性標記代碼轉換為對應的語言名稱。
  * 支援單一詞性或多重詞性組合（使用位元運算）。
  *
- * @param {typeof POSTAG} POSTagDict - 詞性標記列舉字典 / POS tag enumeration dictionary
- * @param {ITSPartialRecord<IPOSTAG_KEYS, string>} I18NDict - 國際化名稱字典 / i18n name dictionary
- * @returns {Function} 詞性標記轉換函數 / POS tag translator function
+ * @param {typeof POSTAG} POSTagDict - 詞性標記列舉字典
+ * @param {ITSPartialRecord<IPOSTAG_KEYS, string>} I18NDict - 國際化名稱字典
+ * @returns {Function} 詞性標記轉換函數
  *
  * @example
  * // 建立英文轉換器
@@ -33,8 +33,8 @@ export function getPOSTagTranslator(POSTagDict: typeof POSTAG, I18NDict: ITSPart
 	/**
 	 * 詞性標記轉換函數 (POS Tag Translator)
 	 *
-	 * @param {POSTAG | IPOSTAG_KEYS | number} p - 詞性標記代碼或名稱 / POS tag code or name
-	 * @returns {string} 對應的語言名稱 / Corresponding language name
+	 * @param {POSTAG | IPOSTAG_KEYS | number} p - 詞性標記代碼或名稱
+	 * @returns {string} 對應的語言名稱
 	 */
 	return (p: POSTAG | IPOSTAG_KEYS | number): string =>
 	{

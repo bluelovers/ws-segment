@@ -51,9 +51,9 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 	 * 初始化盤古同義詞表格實例。
 	 * Initializes a Pangu synonym table instance.
 	 *
-	 * @param {string} [type] - 表格類型識別碼，預設為 TableDictSynonymPanGu.type / Table type identifier, defaults to TableDictSynonymPanGu.type
-	 * @param {IOptions} [options] - 表格選項 / Table options
-	 * @param {...any} argv - 其他參數 / Additional arguments
+	 * @param {string} [type] - 表格類型識別碼，預設為 TableDictSynonymPanGu.type
+	 * @param {IOptions} [options] - 表格選項
+	 * @param {...any} argv - 其他參數
 	 */
 	constructor(type: string = TableDictSynonymPanGu.type, options?: IOptions, ...argv)
 	{
@@ -70,10 +70,10 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 	 * Adds a one-to-one synonym mapping relationship.
 	 * Input format is [original_word, mapped_word], length must be 2.
 	 *
-	 * @param {[string, string] & string[]} data - 同義詞對應陣列 / Synonym mapping array
-	 * @param {boolean} [skipExists] - 若原詞已存在則跳過 / Skip if original word already exists
-	 * @returns {this} 返回實例以支援鏈式呼叫 / Returns instance for method chaining
-	 * @throws {TypeError} 當輸入格式不正確時拋出錯誤 / Throws error when input format is incorrect
+	 * @param {[string, string] & string[]} data - 同義詞對應陣列
+	 * @param {boolean} [skipExists] - 若原詞已存在則跳過
+	 * @returns {this} 返回實例以支援鏈式呼叫
+	 * @throws {TypeError} 當輸入格式不正確時拋出錯誤
 	 */
 	add(data: [string, string] & string[], skipExists?: boolean)
 	{
@@ -118,8 +118,8 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 	 * If bidirectional mapping exists (A->B and B->A), remove reverse mapping to avoid cycles.
 	 *
 	 * @protected
-	 * @param {string} n1 - 原詞 / Original word
-	 * @param {string} n2 - 對應詞 / Mapped word
+	 * @param {string} n1 - 原詞
+	 * @param {string} n2 - 對應詞
 	 */
 	_add(n1: string, n2: string)
 	{

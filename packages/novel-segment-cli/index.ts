@@ -203,10 +203,10 @@ export interface ISegmentCLIOptions
  * 執行實際的分詞處理，將文字分割為詞語陣列。
  * Performs actual segmentation processing, splitting text into word arrays.
  *
- * @param segment - 分詞器實例 / Segmenter instance
- * @param text - 待分詞的文字 / Text to segment
- * @param options - 選項物件 / Options object
- * @returns 分詞結果 / Segmentation result
+ * @param segment - 分詞器實例
+ * @param text - 待分詞的文字
+ * @param options - 選項物件
+ * @returns 分詞結果
  */
 export function textSegmentCore(segment: ITSResolvable<Segment2>, text: string, options?: ISegmentCLIOptions)
 {
@@ -229,9 +229,9 @@ export function textSegmentCore(segment: ITSResolvable<Segment2>, text: string, 
  * 取得分詞器並對文字進行分詞處理的便捷函數。
  * Convenience function to get segmenter and perform text segmentation.
  *
- * @param text - 待分詞的文字 / Text to segment
- * @param options - 選項物件 / Options object
- * @returns 分詞結果 / Segmentation result
+ * @param text - 待分詞的文字
+ * @param options - 選項物件
+ * @returns 分詞結果
  */
 export function textSegment(text: string, options?: ISegmentCLIOptions)
 {
@@ -245,10 +245,10 @@ export function textSegment(text: string, options?: ISegmentCLIOptions)
  * 讀取檔案並對其內容進行分詞處理。
  * Reads a file and performs segmentation on its content.
  *
- * @param segment - 分詞器實例 / Segmenter instance
- * @param file - 檔案路徑 / File path
- * @param options - 選項物件 / Options object
- * @returns 分詞結果 / Segmentation result
+ * @param segment - 分詞器實例
+ * @param file - 檔案路徑
+ * @param options - 選項物件
+ * @returns 分詞結果
  */
 export function fileSegmentCore(segment: ITSResolvable<Segment2>, file: string, options?: ISegmentCLIOptions)
 {
@@ -267,9 +267,9 @@ export function fileSegmentCore(segment: ITSResolvable<Segment2>, file: string, 
  * 取得分詞器並對檔案內容進行分詞處理的便捷函數。
  * Convenience function to get segmenter and perform file content segmentation.
  *
- * @param file - 檔案路徑 / File path
- * @param options - 選項物件 / Options object
- * @returns 分詞結果 / Segmentation result
+ * @param file - 檔案路徑
+ * @param options - 選項物件
+ * @returns 分詞結果
  */
 export function fileSegment(file: string, options?: ISegmentCLIOptions)
 {
@@ -288,9 +288,9 @@ export function fileSegment(file: string, options?: ISegmentCLIOptions)
  * 對文字進行分詞、格式化（換行符號、簡繁轉換）並返回最終結果。
  * Performs segmentation, formatting (line breaks, Traditional/Simplified conversion) on text and returns final result.
  *
- * @param text - 待處理的文字 / Text to process
- * @param options - 選項物件 / Options object
- * @returns 處理後的文字 / Processed text
+ * @param text - 待處理的文字
+ * @param options - 選項物件
+ * @returns 處理後的文字
  */
 export function processText(text: string, options?: ISegmentCLIOptions)
 {
@@ -304,10 +304,10 @@ export function processText(text: string, options?: ISegmentCLIOptions)
  * 執行文字處理的核心邏輯，包括分詞、換行符號處理、簡繁轉換。
  * Executes core text processing logic including segmentation, line break handling, Traditional/Simplified conversion.
  *
- * @param segment - 分詞器實例 / Segmenter instance
- * @param text - 待處理的文字 / Text to process
- * @param options - 選項物件 / Options object
- * @returns 處理後的文字 / Processed text
+ * @param segment - 分詞器實例
+ * @param text - 待處理的文字
+ * @param options - 選項物件
+ * @returns 處理後的文字
  */
 export function processTextCore(segment: ITSResolvable<Segment2>, text: string, options?: ISegmentCLIOptions)
 {
@@ -358,9 +358,9 @@ export function processTextCore(segment: ITSResolvable<Segment2>, text: string, 
  * 讀取檔案內容，進行分詞處理並返回格式化後的結果。
  * Reads file content, performs segmentation processing and returns formatted result.
  *
- * @param file - 檔案路徑 / File path
- * @param options - 選項物件 / Options object
- * @returns 處理後的文字 / Processed text
+ * @param file - 檔案路徑
+ * @param options - 選項物件
+ * @returns 處理後的文字
  */
 export function processFile(file: string, options?: ISegmentCLIOptions)
 {
@@ -391,9 +391,9 @@ export class SegmentCliError extends Error
  * 讀取指定檔案並自動偵測編碼，回傳 Buffer 物件。
  * Reads specified file and auto-detects encoding, returns Buffer object.
  *
- * @param file - 檔案路徑 / File path
- * @param options - 選項物件 / Options object
- * @returns 檔案內容的 Buffer / Buffer of file content
+ * @param file - 檔案路徑
+ * @param options - 選項物件
+ * @returns 檔案內容的 Buffer
  */
 export function readFile(file: string, options?: ISegmentCLIOptions): Bluebird<Buffer>
 {
@@ -448,8 +448,8 @@ export function readFile(file: string, options?: ISegmentCLIOptions): Bluebird<B
  * 處理選項物件，設定預設值並根據 mode 選擇正確的快取鍵名。
  * Processes options object, sets default values and selects correct cache key based on mode.
  *
- * @param options - 原始選項物件 / Original options object
- * @returns 修正後的選項物件 / Fixed options object
+ * @param options - 原始選項物件
+ * @returns 修正後的選項物件
  */
 export function fixOptions<T extends ISegmentCLIOptions>(options?: T): T & ISegmentCLIOptions
 {
@@ -486,8 +486,8 @@ export function fixOptions<T extends ISegmentCLIOptions>(options?: T): T & ISegm
  * 回傳快取管理實例，若不存在則建立新的單例。
  * Returns cache management instance, creates new singleton if not exists.
  *
- * @param options - 選項物件 / Options object
- * @returns Cacache 實例 / Cacache instance
+ * @param options - 選項物件
+ * @returns Cacache 實例
  */
 export function getCacache(options?: ISegmentCLIOptions)
 {
@@ -552,8 +552,8 @@ export function resetSegment()
  * 5. Build final dictionary table
  * 6. Save updated cache (if needed)
  *
- * @param options - 選項物件 / Options object
- * @returns 分詞器實例 / Segmenter instance
+ * @param options - 選項物件
+ * @returns 分詞器實例
  */
 export function getSegment(options?: ISegmentCLIOptions)
 {
@@ -774,8 +774,8 @@ export interface IDataCache
  * 讀取快取的中繼資訊（版本、大小等），用於判斷快取有效性。
  * Reads cached metadata (version, size, etc.), used to determine cache validity.
  *
- * @param options - 選項物件 / Options object
- * @returns 快取資訊物件 / Cache info object
+ * @param options - 選項物件
+ * @returns 快取資訊物件
  */
 export function loadCacheInfo(options?: ISegmentCLIOptions)
 {
@@ -828,8 +828,8 @@ export function loadCacheInfo(options?: ISegmentCLIOptions)
  * 讀取儲存的字典資料庫，包含完整的字典內容。
  * Reads stored dictionary database, containing complete dictionary content.
  *
- * @param options - 選項物件 / Options object
- * @returns 快取資料庫或 null / Cache database or null
+ * @param options - 選項物件
+ * @returns 快取資料庫或 null
  */
 export function loadCacheDb(options?: ISegmentCLIOptions): Bluebird<IDataCache>
 {
@@ -886,7 +886,7 @@ export function loadCacheDb(options?: ISegmentCLIOptions): Bluebird<IDataCache>
  * 清除所有相關的快取資料，包括不同模式（一般/小說）的快取。
  * Clears all related cache data, including different modes (normal/novel) caches.
  *
- * @param options - 選項物件 / Options object
+ * @param options - 選項物件
  */
 export function removeCache(options?: ISegmentCLIOptions)
 {

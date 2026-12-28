@@ -19,9 +19,9 @@ export abstract class TableDictLine extends AbstractTableDictCore<boolean>
 	 * Overrides parent method to return a boolean value instead of a data object.
 	 * Returns the boolean value if the word exists and the value is of boolean type; otherwise returns null.
 	 *
-	 * @param {any} data - 輸入資料 / Input data
-	 * @param {...any} argv - 其他參數 / Additional arguments
-	 * @returns {boolean | null} 存在時返回布林值，否則返回 null / Boolean value if exists, null otherwise
+	 * @param {any} data - 輸入資料
+	 * @param {...any} argv - 其他參數
+	 * @returns {boolean | null} 存在時返回布林值，否則返回 null
 	 */
 	public override exists(data, ...argv)
 	{

@@ -36,10 +36,10 @@ export type IStringifyWordInput = ITSArrayListMaybeReadonly<IWord | string>;
  * Converts each item in the segmentation result to its corresponding string.
  * If the item is a string, returns it directly; if it's a word object, takes its w property (word content).
  *
- * @param {IStringifyWordInput} words - 斷詞結果陣列 / Segmentation result array
+ * @param {IStringifyWordInput} words - 斷詞結果陣列
  * @param {...any[]} argv - 額外參數（保留供擴充使用）/ Additional parameters (reserved for extension)
- * @returns {string[]} 字串陣列 / String array
- * @throws {TypeError} 當項目不是有效的斷詞結果時拋出 / Throws when item is not a valid segmentation result
+ * @returns {string[]} 字串陣列
+ * @throws {TypeError} 當項目不是有效的斷詞結果時拋出
  */
 export function stringifyList(words: IStringifyWordInput, ...argv: any[]): string[]
 {
@@ -73,9 +73,9 @@ export function stringifyList(words: IStringifyWordInput, ...argv: any[]): strin
  * Joins word array into a string.
  * Converts segmentation result to continuous text string for display or comparison.
  *
- * @param {IStringifyWordInput} words - 断词结果数组 / Segmentation result array
+ * @param {IStringifyWordInput} words - 断词结果数组
  * @param {...any[]} argv - 額外參數（保留供擴充使用）/ Additional parameters (reserved for extension)
- * @returns {string} 連接後的字串 / Joined string
+ * @returns {string} 連接後的字串
  */
 export function stringify(words: IStringifyWordInput, ...argv: any[]): string
 {

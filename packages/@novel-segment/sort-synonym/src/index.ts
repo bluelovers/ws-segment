@@ -34,9 +34,9 @@ export type IHandleDictSynonym = ILoadDictFileRow2<ArrayTwoOrMore<string>>
  * Parses, filters, and sorts raw synonym dictionary line array into structured synonym data.
  * Each line format: main_word,synonym1,synonym2,...
  *
- * @param {string[]} lines - 原始同義詞字典行字串陣列 / Raw synonym dictionary line string array
+ * @param {string[]} lines - 原始同義詞字典行字串陣列
  * @param {string} [file] - 來源檔案路徑（選填）/ Source file path (optional)
- * @returns {IHandleDictSynonym[]} 排序後的同義詞資料陣列 / Sorted synonym data array
+ * @returns {IHandleDictSynonym[]} 排序後的同義詞資料陣列
  */
 export function sortLines(lines: string[], file?: string)
 {
@@ -113,8 +113,8 @@ export function sortLines(lines: string[], file?: string)
  * 非同步載入同義詞字典檔案，並將其內容排序為結構化的同義詞資料。
  * Asynchronously loads a synonym dictionary file and sorts its content into structured synonym data.
  *
- * @param {string} file - 同義詞字典檔案路徑 / Synonym dictionary file path
- * @returns {Promise<IHandleDictSynonym[]>} 排序後的同義詞資料陣列 Promise / Promise of sorted synonym data array
+ * @param {string} file - 同義詞字典檔案路徑
+ * @returns {Promise<IHandleDictSynonym[]>} 排序後的同義詞資料陣列 Promise
  */
 export function loadFile(file: string)
 {
@@ -137,9 +137,9 @@ export function loadFile(file: string)
  * 2. Regular comment lines (COMMENT) are ordered by original index
  * 3. Base lines (BASE) are sorted by CJK character order, with original index as tiebreaker
  *
- * @template T - 行資料類型，繼承自 ILoadDictFileRow2 / Row data type, extends ILoadDictFileRow2
- * @param {T[]} ls - 待排序的列表 / List to be sorted
- * @returns {T[]} 排序後的列表 / Sorted list
+ * @template T - 行資料類型，繼承自 ILoadDictFileRow2
+ * @param {T[]} ls - 待排序的列表
+ * @returns {T[]} 排序後的列表
  */
 export function SortList<T extends ILoadDictFileRow2<any> = ILoadDictFileRow2>(ls: T[])
 {
