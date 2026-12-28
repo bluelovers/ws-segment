@@ -1,6 +1,5 @@
 /**
- * 盤古同義詞表格模組
- * Pangu Synonym Table Module
+ * 盤古同義詞表格模組 (Pangu Synonym Table)
  *
  * Created by user on 2018/4/19/019.
  */
@@ -10,8 +9,7 @@ import { ITSTypeAndStringLiteral } from 'ts-type/lib/helper/string';
 import { EnumDictDatabase } from '@novel-segment/types';
 
 /**
- * 盤古同義詞表格類別
- * Pangu Synonym Table Class
+ * 盤古同義詞表格類別 (Pangu Synonym Table)
  *
  * 原版 node-segment 的格式，實作一對一的同義詞對應。
  * 格式為 [錯字, 正字]，將錯字對應到正確的字詞。
@@ -19,13 +17,7 @@ import { EnumDictDatabase } from '@novel-segment/types';
  * 此類別已標記為廢棄，建議使用 TableDictSynonym 類別，
  * 其支援一對多的同義詞對應，功能更為完整。
  *
- * Original node-segment format, implementing one-to-one synonym mapping.
- * Format is [wrong_word, correct_word], mapping wrong words to correct ones.
- *
- * This class is marked as deprecated. It is recommended to use the TableDictSynonym class,
- * which supports one-to-many synonym mapping with more complete functionality.
- *
- * @deprecated 建議使用 TableDictSynonym 類別 / Recommend using TableDictSynonym class
+ * @deprecated 建議使用 TableDictSynonym 類別
  *
  * @example
  * ```typescript
@@ -37,19 +29,15 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 {
 	/**
 	 * 表格類型識別碼
-	 * Table Type Identifier
 	 *
 	 * 固定為 EnumDictDatabase.SYNONYM，用於識別此表格類型。
-	 * Fixed as EnumDictDatabase.SYNONYM, used to identify this table type.
 	 */
 	static override readonly type: ITSTypeAndStringLiteral<EnumDictDatabase.SYNONYM> = EnumDictDatabase.SYNONYM;
 
 	/**
 	 * 建構函式
-	 * Constructor
 	 *
 	 * 初始化盤古同義詞表格實例。
-	 * Initializes a Pangu synonym table instance.
 	 *
 	 * @param {string} [type] - 表格類型識別碼，預設為 TableDictSynonymPanGu.type
 	 * @param {IOptions} [options] - 表格選項
@@ -62,13 +50,9 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 
 	/**
 	 * 新增同義詞對應
-	 * Add Synonym Mapping
 	 *
 	 * 新增一對一的同義詞對應關係。
 	 * 輸入格式為 [原詞, 對應詞]，長度必須為 2。
-	 *
-	 * Adds a one-to-one synonym mapping relationship.
-	 * Input format is [original_word, mapped_word], length must be 2.
 	 *
 	 * @param {[string, string] & string[]} data - 同義詞對應陣列
 	 * @param {boolean} [skipExists] - 若原詞已存在則跳過
@@ -77,13 +61,13 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 	 */
 	add(data: [string, string] & string[], skipExists?: boolean)
 	{
-		// 驗證輸入格式 / Validate input format
+		/** 驗證輸入格式 */
 		if (!Array.isArray(data) || data.length !== 2)
 		{
 			throw new TypeError(JSON.stringify(data));
 		}
 
-		// 去除原詞空白 / Trim whitespace from original word
+		/** 去除原詞空白 */
 		data[0] = this._trim(data[0]);
 
 		if (!data[0]?.length)
@@ -91,10 +75,10 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 			throw new TypeError(JSON.stringify(data));
 		}
 
-		// 去除對應詞空白 / Trim whitespace from mapped word
+		/** 去除對應詞空白 */
 		data[1] = this._trim(data[1]);
 
-		// 若原詞已存在且設定跳過，則直接返回 / Return if original word exists and skip is enabled
+		/** 若原詞已存在且設定跳過，則直接返回 */
 		if (skipExists && this.exists(data[0]))
 		{
 			return this;
@@ -107,15 +91,10 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 
 	/**
 	 * 內部新增方法
-	 * Internal Add Method
 	 *
 	 * 實際執行將同義詞對應加入表格的邏輯。
 	 * 若原詞與對應詞相同，則不加入。
 	 * 若存在雙向對應（A->B 且 B->A），則移除反向對應以避免循環。
-	 *
-	 * Actually performs the logic of adding synonym mapping to the table.
-	 * If original word and mapped word are the same, do not add.
-	 * If bidirectional mapping exists (A->B and B->A), remove reverse mapping to avoid cycles.
 	 *
 	 * @protected
 	 * @param {string} n1 - 原詞
@@ -123,13 +102,13 @@ export class TableDictSynonymPanGu extends AbstractTableDictCore<string>
 	 */
 	_add(n1: string, n2: string)
 	{
-		// 若原詞與對應詞相同，則不加入 / Do not add if original and mapped words are the same
+		/** 若原詞與對應詞相同，則不加入 */
 		if (n1 !== n2)
 		{
 			this.TABLE[n1] = n2;
 		}
 
-		// 移除反向對應以避免循環 / Remove reverse mapping to avoid cycles
+		/** 移除反向對應以避免循環 */
 		if (this.TABLE[n2] === n1)
 		{
 			delete this.TABLE[n2];

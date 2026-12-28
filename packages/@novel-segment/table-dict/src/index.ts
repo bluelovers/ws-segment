@@ -125,7 +125,7 @@ export class TableDict extends AbstractTableDictCore<ITableDictRow>
 			throw new TypeError(JSON.stringify(data));
 		}
 
-		/*
+		/**
 		 * 若未跳過查詢且詞性或詞頻為 null，則嘗試從現有詞條繼承值
 		 *
 		 * 此邏輯用於更新現有詞條時保留原有的詞性或詞頻值。

@@ -194,7 +194,6 @@ export enum POSTAG
 	 * Person Name
 	 *
 	 * 人物姓名。
-	 * Names of people.
 	 */
 	A_NR = 0x00000080,
 
@@ -203,7 +202,6 @@ export enum POSTAG
 	 * Place Name
 	 *
 	 * 地理位置名稱。
-	 * Names of geographical locations.
 	 */
 	A_NS = 0x00000040,
 
@@ -212,7 +210,6 @@ export enum POSTAG
 	 * Organization Name
 	 *
 	 * 組織、機構、團體名稱。
-	 * Names of organizations, institutions, or groups.
 	 */
 	A_NT = 0x00000020,
 
@@ -221,7 +218,6 @@ export enum POSTAG
 	 * Foreign Character
 	 *
 	 * 非中文的外文字元。
-	 * Non-Chinese foreign characters.
 	 */
 	A_NX = 0x00000010,
 
@@ -232,7 +228,6 @@ export enum POSTAG
 	 * Other Proper Noun
 	 *
 	 * 不屬於上述類別的專有名詞。
-	 * Proper nouns not belonging to the above categories.
 	 */
 	A_NZ = 0x00000008,
 
@@ -241,7 +236,6 @@ export enum POSTAG
 	 * Prefix
 	 *
 	 * 詞的前綴成分。
-	 * Prefix component of words.
 	 */
 	D_ZH = 0x00000004,
 
@@ -250,7 +244,6 @@ export enum POSTAG
 	 * Suffix
 	 *
 	 * 詞的後綴成分。
-	 * Suffix component of words.
 	 */
 	D_K = 0x00000002,
 
@@ -259,16 +252,13 @@ export enum POSTAG
 	 * URL / Email Address
 	 *
 	 * 網路相關的地址格式。
-	 * Internet-related address formats.
 	 */
 	URL = 0x00000001,
 
 	/**
 	 * 未知詞性
-	 * Unknown POS
 	 *
 	 * 無法確定詞性的詞。
-	 * Words with undeterminable part of speech.
 	 */
 	UNK = 0x00000000,
 }

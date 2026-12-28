@@ -1,6 +1,5 @@
 /**
  * 黑名單表格模組
- * Blacklist Table Module
  */
 
 import { AbstractTableDictCore, IDICT, IDICT2, IOptions } from '@novel-segment/table-core-abstract';

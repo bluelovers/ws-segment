@@ -3,6 +3,9 @@ import { array_unique } from 'array-hyper-unique';
 import UString from 'uni-string';
 import { _re_cjk_conv } from 'regexp-helper/lib/cjk-conv';
 
+/**
+ * 排序比較結果列舉：UP（提前）、DOWN（延後）、KEEP（維持）
+ */
 export const enum EnumSortCompareOrder
 {
 	KEEP = 0,
@@ -62,6 +65,11 @@ export let _zhDictCompareTable_chars = array_unique(_zhDictCompareTable.flat());
 //export const RE_ZH = /[\u3400-\u4DBF\u4E00-\u9FFF\u{20000}-\u{2FA1F}]/u;
 export const RE_ZH = _re_cjk_conv('u', 'のと㊥㊦㊤');
 
+/**
+ * 字串排序比較函數型別
+ *
+ * 回傳負數（a 排前）、0（相等）或正數（b 排前）的標準比較結果。
+ */
 export interface IFnCompare
 {
 	(a: string, b: string): number
