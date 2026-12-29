@@ -24,7 +24,7 @@
   "scripts": {
     "coverage": "nyc pnpm run test",
     "lint": "eslint **/*.ts",
-    "test": "node --run test:jest --",
+    "test": "node --run test:node --",
     "test:jest": "jest --passWithNoTests",
     "test:jest:coverage": "node --run test:jest -- --coverage",
     "test:jest:snapshot": "pnpm run test:jest -- -u",
