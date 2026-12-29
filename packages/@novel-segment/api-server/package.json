@@ -19,7 +19,7 @@
     "coverage": "nyc npm run test",
     "lint": "eslint **/*.ts",
     "pretest": "node --run test:tsc:all --",
-    "test": "node --run test:jest --",
+    "test": "node --run test:node --",
     "test:jest": "jest --passWithNoTests",
     "test:jest:coverage": "pnpm run test:jest -- --coverage",
     "test:jest:snapshot": "pnpm run test:jest -- -u",
