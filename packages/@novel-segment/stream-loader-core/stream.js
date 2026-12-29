@@ -9,6 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.createLoadStreamBy = createLoadStreamBy;
 exports.createLoadStream = createLoadStream;
 const line_1 = require("./line");
+const lru_1 = require("./lru");
 /**
  * 以指定的逐行串流工廠建立載入串流
  *
@@ -38,7 +39,16 @@ function createLoadStreamBy(source, options, fnCreateStreamLine) {
         // @ts-ignore
         this['value'] = this['value'] || [];
         // @ts-ignore
-        this['value'].push(data);
+        const value = this['value'];
+        value.push(data);
+        /** 提供保留策略時，逾越極限即由最舊一端剪裁回上限，使 value 有界 */
+        if (options.valueRetention && (0, lru_1.shouldTrimBounded)(value.length, options.valueRetention)) {
+            /**
+             * 單次移除多餘項目：多次 shift 各自重搬整個陣列，
+             * 成本為多餘項目數 × 陣列長度，而 splice 只搬一次
+             */
+            value.splice(0, value.length - options.valueRetention.limit);
+        }
     };
     /** 未提供轉換函式時原樣保留每行資料 */
     const mapperFn = options.mapper || function (data, self, runtime) {

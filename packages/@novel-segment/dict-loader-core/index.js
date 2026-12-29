@@ -36,6 +36,12 @@ let LoaderClass = class LoaderClass {
          * 預設載入方法別名
          */
         this.default = this.load;
+        /**
+         * 預設選項
+         *
+         * 建構子會將選項中的 mapper 寫入此處，故須以空物件起始。
+         */
+        this.defaultOptions = {};
         if (options.parseLine) {
             this.parseLine = options.parseLine.bind(this);
         }
@@ -234,6 +240,7 @@ let LoaderClass = class LoaderClass {
         let stream = fnStream(file, {
             callback,
             runtime,
+            valueRetention: opts.valueRetention,
             mapper: mapperFn
                 ? function mapper(line) {
                     return mapperFn(line, self, runtime);

@@ -5,9 +5,10 @@
  */
 import Bluebird from 'bluebird';
 import { type ILineInput, type ILineInputSync, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import { type IBoundedOptions } from '@novel-segment/stream-loader-core/lru';
 import { type ICallback, type ILoadStreamOptions, type IRuntime } from '@novel-segment/stream-loader-core/stream';
 import { type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
-export type { IRuntime, ICallback, ILineInput, ILineInputSync, IStreamLineWithValue, IStreamLineWithValueSync, };
+export type { IRuntime, ICallback, ILineInput, ILineInputSync, IBoundedOptions, IStreamLineWithValue, IStreamLineWithValueSync, };
 /**
  * 載入器選項介面
  *
@@ -45,6 +46,13 @@ export type IOptions<T = any, R = any, TRuntime extends IRuntime = IRuntime> = {
      */
     runtime?: TRuntime;
     /**
+     * value 保留策略 (Value Retention)
+     *
+     * 提供時 value 以有界陣列累積，逾越 limit + buffer 時由最舊一端剪裁回 limit，
+     * 使長時間載入的 value 不會無界增長；淘汰依加入順序決定。
+     */
+    valueRetention?: IBoundedOptions;
+    /**
      * 字串化行函式
      *
      * 將資料轉換回字串格式的函式。
@@ -68,6 +76,8 @@ export declare class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime 
     default: (file: ILineInput, options?: IOptions<T, TRow, TRuntime>) => Bluebird<T>;
     /**
      * 預設選項
+     *
+     * 建構子會將選項中的 mapper 寫入此處，故須以空物件起始。
      */
     protected defaultOptions: IOptions<T, TRow, TRuntime>;
     /**

@@ -5,6 +5,7 @@
  * 此模組是字典載入器的核心元件，用於高效處理大型字典檔案。
  */
 import { ILineInput, IOptions, IStreamLine, IStreamLineWithValue } from './line';
+import { type IBoundedOptions } from './lru';
 /**
  * 回呼函式介面
  *
@@ -56,6 +57,14 @@ export type ILoadStreamOptions<T> = {
      * 並掛載於串流的 pipeRuntime 屬性供載入完成後取用。
      */
     runtime?: IRuntime;
+    /**
+     * value 保留策略 (Value Retention)
+     *
+     * 提供時 value 以有界陣列累積：項目數達 limit + buffer 時由最舊一端剪裁回 limit，
+     * 使長駐串流的 value 不會隨時間無界增長。
+     * value 僅單向追加、不依讀取更新順序，故淘汰依加入順序決定。
+     */
+    valueRetention?: IBoundedOptions;
     /**
      * 資料事件處理器
      *

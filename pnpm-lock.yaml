@@ -227,7 +227,11 @@ importers:
         specifier: '*'
         version: 11.0.4
 
-  packages/@novel-segment/assert: {}
+  packages/@novel-segment/assert:
+    dependencies:
+      ts-type:
+        specifier: ^3.0.29
+        version: 3.0.29(ts-toolbelt@9.6.0)
 
   packages/@novel-segment/dict-loader-core:
     dependencies:
@@ -4562,11 +4566,6 @@ packages:
       '@types/node': '*'
       ts-toolbelt: ^9.6.0
 
-  ts-type@3.0.19:
-    resolution: {integrity: sha512-TiOULsPS+p6WCE4PFXVh9A5/OfgpsWbFpIOfaalGxLOMtlTANp6hmAn3dT46ppWnpBVxz8PcJshg6JqZABpETQ==}
-    peerDependencies:
-      ts-toolbelt: ^9.6.0
-
   ts-type@3.0.24:
     resolution: {integrity: sha512-NOlZgJLPCAmdr+/q48KXcGVzHe0Jmpi9dYaE/uHI/cotDZxJWvO24WQXTrSgO4qbuFlrTd/GFfZ6/2jQENxJoQ==}
     peerDependencies:
@@ -5076,7 +5075,7 @@ snapshots:
       jest-cache-directory: 1.0.10
       jest-chain-transform: 0.0.8(@jest/transform@30.5.2(supports-color@8.1.1))
       regexp-helper-core: 2.0.13
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - '@jest/transform'
       - '@types/bluebird'
@@ -5200,7 +5199,7 @@ snapshots:
       '@git-lazy/spawn': 2.0.3(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(ts-toolbelt@9.6.0)
       debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
       git-root2: 2.0.3(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)(ts-toolbelt@9.6.0)
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
       upath2: 3.1.29(ts-toolbelt@9.6.0)
       yargs: 18.2.1
@@ -5487,7 +5486,7 @@ snapshots:
     dependencies:
       big.js: 7.0.1
       lodash: 4.18.1
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -5541,7 +5540,7 @@ snapshots:
   '@lazy-cjk/jp-table-voice@2.0.0(ts-toolbelt@9.6.0)':
     dependencies:
       array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -5629,7 +5628,7 @@ snapshots:
       '@lazy-cjk/zh-convert': 1.0.58(ts-toolbelt@9.6.0)
       array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       deepmerge-plus: 4.0.1(ts-toolbelt@9.6.0)
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -5640,7 +5639,7 @@ snapshots:
       '@lazy-cjk/zh-convert': 2.0.1(ts-toolbelt@9.6.0)
       array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       deepmerge-plus: 4.0.1(ts-toolbelt@9.6.0)
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -5731,7 +5730,7 @@ snapshots:
   '@lazy-node/types-path@1.0.7(ts-toolbelt@9.6.0)':
     dependencies:
       '@types/node': 26.6.11
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -5982,7 +5981,7 @@ snapshots:
 
   '@lazy-random/shared-lib@2.0.1(ts-toolbelt@9.6.0)':
     dependencies:
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       typedarray-dts: 1.0.0
     transitivePeerDependencies:
       - ts-toolbelt
@@ -6008,7 +6007,7 @@ snapshots:
   '@lazy-spawn/stringify@2.0.3(ts-toolbelt@9.6.0)':
     dependencies:
       '@lazy-spawn/strip-ansi': 2.0.3
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -6222,7 +6221,7 @@ snapshots:
   '@ts-type/package-dts@3.0.14(ts-toolbelt@9.6.0)':
     dependencies:
       '@types/semver': 7.8.0
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -6230,7 +6229,7 @@ snapshots:
   '@ts-type/package-dts@3.0.15(ts-toolbelt@9.6.0)':
     dependencies:
       '@types/semver': 7.8.0
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -6667,7 +6666,7 @@ snapshots:
     dependencies:
       fs-extra: 11.4.1
       sort-object-keys2: 3.0.10
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
       upath2: 3.1.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
@@ -6677,7 +6676,7 @@ snapshots:
     dependencies:
       fs-extra: 11.4.1
       sort-object-keys2: 3.0.8
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
       upath2: 3.1.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
@@ -6738,7 +6737,7 @@ snapshots:
     dependencies:
       '@lazy-node/semver-part': 1.0.27
       debug-color2: 1.3.2(@types/bluebird@3.5.42)(@types/node@26.6.11)(debug@4.4.3(supports-color@8.1.1))(ts-toolbelt@9.6.0)
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -6907,7 +6906,7 @@ snapshots:
     dependencies:
       deep-eql: 4.0.0
       lodash: 4.18.1
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -7159,7 +7158,7 @@ snapshots:
     dependencies:
       '@lazy-assert/check-basic': 1.0.15
       '@types/type-detect': 4.0.3
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       type-detect: 4.1.0
     transitivePeerDependencies:
       - ts-toolbelt
@@ -7351,13 +7350,13 @@ snapshots:
 
   crlf-normalize@1.0.20(ts-toolbelt@9.6.0):
     dependencies:
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
   crlf-normalize@1.0.26(ts-toolbelt@9.6.0):
     dependencies:
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
     transitivePeerDependencies:
       - ts-toolbelt
 
@@ -7439,7 +7438,7 @@ snapshots:
   deepmerge-plus@4.0.1(ts-toolbelt@9.6.0):
     dependencies:
       is-mergeable-object: 1.1.1
-      ts-type: 3.0.24(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.8.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -9250,7 +9249,7 @@ snapshots:
     dependencies:
       regexp-helper-core: 3.0.0
       regexp-support: 2.0.0(ts-toolbelt@9.6.0)
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -9260,7 +9259,7 @@ snapshots:
       array-hyper-unique: 2.1.10(ts-toolbelt@9.6.0)
       regexp-parser-literal: 2.0.0(ts-toolbelt@9.6.0)
       regexpp2: 2.0.0
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
     transitivePeerDependencies:
       - ts-toolbelt
@@ -9754,13 +9753,6 @@ snapshots:
       tslib: 2.8.1
       typedarray-dts: 1.0.0
 
-  ts-type@3.0.19(ts-toolbelt@9.6.0):
-    dependencies:
-      '@types/node': 26.6.11
-      ts-toolbelt: 9.6.0
-      tslib: 2.9.1
-      typedarray-dts: 1.0.0
-
   ts-type@3.0.24(ts-toolbelt@9.6.0):
     dependencies:
       '@types/node': 26.6.11
@@ -10030,7 +10022,7 @@ snapshots:
       find-yarn-workspace-root2: 1.2.61(ts-toolbelt@9.6.0)
       fs-extra: 11.4.1
       micromatch: 4.0.8
-      ts-type: 3.0.19(ts-toolbelt@9.6.0)
+      ts-type: 3.0.29(ts-toolbelt@9.6.0)
       tslib: 2.9.1
       upath2: 3.1.29(ts-toolbelt@9.6.0)
       workspaces-config: 2.0.18(ts-toolbelt@9.6.0)

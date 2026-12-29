@@ -17,7 +17,7 @@ export type IHandleDictSynonym = ILoadDictFileRow2<ArrayTwoOrMore<string>>;
  * @param {string} [file] - 來源檔案路徑（選填）
  * @returns {IHandleDictSynonym[]} 排序後的同義詞資料陣列
  */
-export declare function sortLines(lines: string[], file?: string): IHandleDictSynonym[];
+export declare function sortLines(lines: string[], file?: string): ILoadDictFileRow2[];
 /**
  * 載入並排序同義詞字典檔案
  *
@@ -26,7 +26,7 @@ export declare function sortLines(lines: string[], file?: string): IHandleDictSy
  * @param {string} file - 同義詞字典檔案路徑
  * @returns {Promise<IHandleDictSynonym[]>} 排序後的同義詞資料陣列 Promise
  */
-export declare function loadFile(file: string): import("bluebird")<IHandleDictSynonym[]>;
+export declare function loadFile(file: string): import("bluebird")<ILoadDictFileRow2[]>;
 /**
  * 排序同義詞列表
  *
