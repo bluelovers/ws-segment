@@ -1,7 +1,7 @@
+/// <reference types="node" />
+import { describe, test } from 'node:test';
 import { lazyMatch002, IOptionsLazyMatch, lazyMatch, lazyMatchSynonym001, lazyMatchSynonym001Not, lazyMatchNot } from '../../src';
 import { ITSRequireAtLeastOne } from 'ts-type';
-
-jest.setTimeout(10000);
 
 export type ITestSuiteData = ITSRequireAtLeastOne<{
 	tests_base: Parameters<typeof lazyMatch>[]
@@ -89,7 +89,7 @@ export function _subTestEach<T extends (...args: any) => any>(testName: string, 
 
 				const title = Array.isArray(a) ? a.join('') : a;
 
-				test(title, () => {
+				test(title, (t: test.TestContext) => {
 					options = _handleOptions(options);
 
 					let actual = fnTest(a, b, options);
@@ -99,11 +99,11 @@ export function _subTestEach<T extends (...args: any) => any>(testName: string, 
 						actual.ret = a.join('/');
 					}
 
-					expect(actual).toMatchSnapshot();
+					t.assert.snapshot(actual);
 
 					if (typeof runtimeOptions?.strict === 'boolean')
 					{
-						expect(actual).toHaveProperty('matched', runtimeOptions.strict);
+						t.assert.partialDeepStrictEqual(actual, { matched: runtimeOptions.strict });
 					}
 
 					runtimeOptions?.fnHook?.(actual, {

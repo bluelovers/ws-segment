@@ -1,7 +1,9 @@
 
+/// <reference types="node" />
+import { describe } from 'node:test';
 import { lazyMatch002, IOptionsLazyMatch, lazyMatch, lazyMatchSynonym001, lazyMatchSynonym001Not, lazyMatchNot } from '../../src'
 import { _testSuite, ITestSuiteData } from '../lib/utils';
-import { stringify } from '@novel-segment/stringify';
+import { stringify } from '../../../stringify';
 import { Segment } from '../../../../novel-segment/lib/Segment';
 import { createSegment } from '../../../../novel-segment/test/lib';
 import { toStringArray } from '../../../../novel-segment/test/lib/util';

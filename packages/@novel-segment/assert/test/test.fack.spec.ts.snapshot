@@ -1,0 +1,137 @@
+exports[`fakeData > lazyMatch > 在這裡有兩具自動人偶隨侍在側的烏列爾 1`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "會議/会议"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatch > 胡锦涛出席APEC领导人会议后回京 1`] = `
+{
+  "matched": true,
+  "failedWords": []
+}
+`;
+
+exports[`fakeData > lazyMatch > 胡锦涛出席APEC领导人会议后回京 2`] = `
+{
+  "matched": true,
+  "failedWords": []
+}
+`;
+
+exports[`fakeData > lazyMatch002 > 在這裡有兩具胡锦涛人偶隨侍 1`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "自動人偶"
+  ],
+  "entryIndex": -1
+}
+`;
+
+exports[`fakeData > lazyMatch002 > 在這裡有兩具自動人偶隨侍在側的烏列爾 1`] = `
+{
+  "matched": true,
+  "failedWords": [],
+  "entryIndex": 0,
+  "entryMatched": [
+    "兩具",
+    "自動",
+    "人偶",
+    "隨侍"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchNot > 在這裡有兩具自動人偶隨侍在側的烏列爾 1`] = `
+{
+  "matched": true,
+  "failedWords": []
+}
+`;
+
+exports[`fakeData > lazyMatchNot > 胡锦涛出席APEC领导人会议后回京 1`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "会议"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchNot > 胡锦涛出席APEC领导人会议后回京 2`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "會議/会议"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchNot > 這份毫不守舊的率直 1`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "份毫/份/毫"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchNot > 這份毫不守舊的率直 2`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "份"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchSynonym001 > 大家干的好 1`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "幹"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchSynonym001 > 大家干的好 2`] = `
+{
+  "matched": true,
+  "failedWords": []
+}
+`;
+
+exports[`fakeData > lazyMatchSynonym001Not > 大家干的好 1`] = `
+{
+  "matched": true,
+  "failedWords": []
+}
+`;
+
+exports[`fakeData > lazyMatchSynonym001Not > 大家干的好 2`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "幹/干"
+  ]
+}
+`;
+
+exports[`fakeData > lazyMatchSynonym001Not > 那是里靈魂的世界。 1`] = `
+{
+  "matched": true,
+  "failedWords": []
+}
+`;
+
+exports[`fakeData > lazyMatchSynonym001Not > 那是里靈魂的世界。 2`] = `
+{
+  "matched": false,
+  "failedWords": [
+    "裡/里"
+  ]
+}
+`;

@@ -1,7 +1,7 @@
 
+/// <reference types="node" />
+import { describe, test } from 'node:test';
 import { lazyMatch002, IOptionsLazyMatch, lazyMatch, lazyMatchSynonym001, lazyMatchSynonym001Not, lazyMatchNot } from '../src'
-
-jest.setTimeout(10000);
 
 /**
  * 本測試數據並非代表正確的分詞結果，僅用來測試 assert lazyMatch 系列函數的結果
@@ -150,10 +150,10 @@ function _subTestEach<T extends (...args: any) => any>(testName: string, fnTest:
 
 			const title = Array.isArray(a) ? a.join('') : a;
 
-			test(title, () => {
+			test(title, (t: test.TestContext) => {
 				options = _handleOptions(options);
 
-				expect(fnTest(a, b, options)).toMatchSnapshot();
+				t.assert.snapshot(fnTest(a, b, options));
 			})
 		})
 
