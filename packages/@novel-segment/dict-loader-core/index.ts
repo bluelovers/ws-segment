@@ -90,8 +90,10 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 
 	/**
 	 * 預設選項
+	 *
+	 * 建構子會將選項中的 mapper 寫入此處，故須以空物件起始。
 	 */
-	protected defaultOptions: IOptions<T, TRow, TRuntime>;
+	protected defaultOptions: IOptions<T, TRow, TRuntime> = {};
 
 	/**
 	 * 建構子
