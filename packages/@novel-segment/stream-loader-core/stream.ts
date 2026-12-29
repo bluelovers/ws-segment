@@ -146,10 +146,11 @@ export function createLoadStreamBy<T, TSource = string>(source: TSource,
 		/** 提供保留策略時，逾越極限即由最舊一端剪裁回上限，使 value 有界 */
 		if (options.valueRetention && shouldTrimBounded(value.length, options.valueRetention))
 		{
-			while (value.length > options.valueRetention.limit)
-			{
-				value.shift();
-			}
+			/**
+			 * 單次移除多餘項目：多次 shift 各自重搬整個陣列，
+			 * 成本為多餘項目數 × 陣列長度，而 splice 只搬一次
+			 */
+			value.splice(0, value.length - options.valueRetention.limit);
 		}
 	};
 
