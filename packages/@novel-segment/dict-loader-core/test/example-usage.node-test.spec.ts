@@ -139,4 +139,13 @@ describe(basename(__filename, extname(__filename)), () =>
 		t.assert.deepStrictEqual(loader.loadSync(new ReadableFromSource(expected)), expected);
 	});
 
+	it('範例：value 以有界方式累積，僅保留最近的列', async (t: TestContext) =>
+	{
+		const expected = await loadReference();
+
+		const rows = await loader.load(file, { valueRetention: { limit: 3, buffer: 0 } });
+
+		t.assert.deepStrictEqual(rows, expected.slice(-3), '僅保留最近 3 列');
+	});
+
 });

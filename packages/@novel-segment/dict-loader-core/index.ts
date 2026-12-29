@@ -7,6 +7,7 @@
 import Bluebird from 'bluebird';
 import { LF } from 'crlf-normalize';
 import { wrapStreamToPromise, type ILineInput, type ILineInputSync, type IStreamLineWithValue } from '@novel-segment/stream-loader-core/line';
+import { type IBoundedOptions } from '@novel-segment/stream-loader-core/lru';
 import createLoadStream, { type ICallback, type ILoadStreamOptions, type IRuntime } from '@novel-segment/stream-loader-core/stream';
 import createLoadStreamSync, { type IStreamLineWithValueSync } from '@novel-segment/stream-loader-core/sync';
 import { autobind } from 'core-decorators';
@@ -16,6 +17,7 @@ export type {
 	ICallback,
 	ILineInput,
 	ILineInputSync,
+	IBoundedOptions,
 	IStreamLineWithValue,
 	IStreamLineWithValueSync,
 }
@@ -60,6 +62,14 @@ export type IOptions<T = any, R = any, TRuntime extends IRuntime = IRuntime> = {
 	 * 由呼叫端注入的本次載入共享狀態；未提供時於建立串流時自行建立。
 	 */
 	runtime?: TRuntime,
+
+	/**
+	 * value 保留策略 (Value Retention)
+	 *
+	 * 提供時 value 以有界陣列累積，逾越 limit + buffer 時由最舊一端剪裁回 limit，
+	 * 使長時間載入的 value 不會無界增長；淘汰依加入順序決定。
+	 */
+	valueRetention?: IBoundedOptions,
 
 	/**
 	 * 字串化行函式
@@ -355,6 +365,8 @@ export class LoaderClass<T = any, TRow = any, TRuntime extends IRuntime = IRunti
 			callback,
 
 			runtime,
+
+			valueRetention: opts.valueRetention,
 
 			mapper: mapperFn
 				? function mapper(line)

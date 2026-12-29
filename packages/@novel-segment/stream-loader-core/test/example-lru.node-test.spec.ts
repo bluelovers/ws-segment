@@ -71,7 +71,7 @@ describe(basename(__filename, extname(__filename)), () =>
 		t.assert.strictEqual(lru.get(9999), 'row 9999', '保留的是最近寫入的項目');
 	});
 
-	it('範例：長駐串流只保留最近的列，不以 value 無界累積', async (t: TestContext) =>
+	it('範例：自訂 ondata 攔截逐列資料（不經由 value 的另類做法）', async (t: TestContext) =>
 	{
 		const lru = new LRU<number, string>(options);
 		const source = new PassThrough();
@@ -97,6 +97,25 @@ describe(basename(__filename, extname(__filename)), () =>
 		t.assert.strictEqual(lru.size, 10, '僅保留上限數量');
 		t.assert.strictEqual(lru.get(99), 'row 99', '保留的是最近寫入的列');
 		t.assert.strictEqual((stream.value ?? []).length, 0, '未在 value 無界累積');
+	});
+
+	it('範例：value 以有界方式累積，長駐串流只保留最近的列', async (t: TestContext) =>
+	{
+		const source = new PassThrough();
+		const stream = createLoadStream<string[]>(source, { valueRetention: options });
+
+		for (let i = 0; i < 100; i++)
+		{
+			source.write(`row ${i}\n`);
+		}
+
+		const closed = once(stream, 'close');
+		source.end();
+		await closed;
+
+		t.assert.ok(Array.isArray(stream.value), 'value 仍是陣列，既有機制未被取代');
+		t.assert.strictEqual(stream.value?.length, 10, 'value 僅保留上限數量');
+		t.assert.deepStrictEqual(stream.value, Array.from({ length: 10 }, (_, i) => `row ${90 + i}`), '保留最近寫入的 10 列');
 	});
 
 	it('範例：基本操作', (t: TestContext) =>

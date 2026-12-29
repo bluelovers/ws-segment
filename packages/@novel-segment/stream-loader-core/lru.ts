@@ -6,9 +6,12 @@
  */
 
 /**
- * LRU 選項 (LRU Options)
+ * 有界保留門檻 (Bounded Retention Options)
+ *
+ * 由保留上限與緩衝量組成兩段式門檻：項目數達 limit + buffer 才剪裁回 limit。
+ * LRU 與串流的 value 保留策略共用此定義。
  */
-export type ILRUOptions = {
+export type IBoundedOptions = {
 
 	/**
 	 * 保留上限：剪裁後保留的項目數
@@ -23,6 +26,21 @@ export type ILRUOptions = {
 };
 
 /**
+ * 是否已達有界保留門檻
+ *
+ * 項目數達 limit + buffer 才需剪裁，使高於 limit 的部分僅在逾越極限時發生；
+ * 若每次寫入皆淘汰，實際容量會退化為 limit，緩衝形同虛設。
+ *
+ * @param {number} size - 目前項目數
+ * @param {IBoundedOptions} options - 有界保留門檻
+ * @returns {boolean} 是否需要剪裁
+ */
+export function shouldTrimBounded(size: number, options: IBoundedOptions): boolean
+{
+	return size >= options.limit + (options.buffer ?? 0);
+}
+
+/**
  * 有界 LRU 集合 (Bounded Least Recently Used)
  *
  * 依最近使用順序淘汰：讀取與寫入皆使該項目成為最近使用，
@@ -34,14 +52,11 @@ export type ILRUOptions = {
 export class LRU<TKey, TValue>
 {
 	/**
-	 * 保留上限
+	 * 有界保留門檻
+	 *
+	 * 建立時複製，避免外部後續變更設定影響此實例。
 	 */
-	protected readonly limit: number;
-
-	/**
-	 * 緩衝量
-	 */
-	protected readonly buffer: number;
+	protected readonly options: IBoundedOptions;
 
 	/**
 	 * 項目存放
@@ -53,12 +68,11 @@ export class LRU<TKey, TValue>
 	/**
 	 * 建構子
 	 *
-	 * @param {ILRUOptions} options - LRU 選項
+	 * @param {IBoundedOptions} options - 有界保留門檻
 	 */
-	constructor(options: ILRUOptions)
+	constructor(options: IBoundedOptions)
 	{
-		this.limit = options.limit;
-		this.buffer = options.buffer ?? 0;
+		this.options = { ...options };
 		this.entries = new Map();
 	}
 
@@ -139,21 +153,16 @@ export class LRU<TKey, TValue>
 
 	/**
 	 * 剪裁至保留上限
-	 *
-	 * 項目數達 limit + buffer 才剪裁，使高於 limit 的部分僅在逾越極限時發生；
-	 * 若每次寫入皆淘汰，實際容量會退化為 limit，緩衝形同虛設。
 	 */
 	protected trim(): void
 	{
-		const threshold = this.limit + this.buffer;
-
-		if (this.entries.size < threshold)
+		if (!shouldTrimBounded(this.entries.size, this.options))
 		{
 			return;
 		}
 
 		/** Map 迭代序即插入序，居首者為最久未使用 */
-		while (this.entries.size > this.limit)
+		while (this.entries.size > this.options.limit)
 		{
 			const oldest = this.entries.keys().next();
 

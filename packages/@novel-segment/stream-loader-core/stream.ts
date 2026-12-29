@@ -6,6 +6,7 @@
  */
 
 import { createStreamLine, ILineInput, IOptions, IStreamLine, IStreamLineWithValue } from './line';
+import { shouldTrimBounded, type IBoundedOptions } from './lru';
 
 /**
  * 回呼函式介面
@@ -63,6 +64,15 @@ export type ILoadStreamOptions<T> = {
 	 * 並掛載於串流的 pipeRuntime 屬性供載入完成後取用。
 	 */
 	runtime?: IRuntime,
+
+	/**
+	 * value 保留策略 (Value Retention)
+	 *
+	 * 提供時 value 以有界陣列累積：項目數達 limit + buffer 時由最舊一端剪裁回 limit，
+	 * 使長駐串流的 value 不會隨時間無界增長。
+	 * value 僅單向追加、不依讀取更新順序，故淘汰依加入順序決定。
+	 */
+	valueRetention?: IBoundedOptions,
 
 	/**
 	 * 資料事件處理器
@@ -129,7 +139,18 @@ export function createLoadStreamBy<T, TSource = string>(source: TSource,
 		// @ts-ignore
 		this['value'] = this['value'] || [];
 		// @ts-ignore
-		(this['value'] as any[]).push(data);
+		const value = this['value'] as any[];
+
+		value.push(data);
+
+		/** 提供保留策略時，逾越極限即由最舊一端剪裁回上限，使 value 有界 */
+		if (options.valueRetention && shouldTrimBounded(value.length, options.valueRetention))
+		{
+			while (value.length > options.valueRetention.limit)
+			{
+				value.shift();
+			}
+		}
 	};
 
 	/** 未提供轉換函式時原樣保留每行資料 */
