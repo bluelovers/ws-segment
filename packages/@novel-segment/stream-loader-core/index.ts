@@ -1,6 +1,7 @@
 
 import { createStreamLine, type IAsyncLineSource, type ILineInput, type ILineInputSync, type ILineSource, type IStreamLineWithValue, ReadableFromAsyncSource, ReadableFromSource } from './line';
-import { createLoadStream, type ICallback, type IRuntime } from './stream';
+import { LRU, type ILRUOptions } from './lru';
+import { createLoadStream, createLoadStreamBy, type ICallback, type IRuntime } from './stream';
 import { createLoadStreamSync } from './sync';
 
 export type {
@@ -9,6 +10,7 @@ export type {
 	ILineInputSync,
 	IAsyncLineSource,
 	ILineSource,
+	ILRUOptions,
 	ICallback,
 	IRuntime,
 };
@@ -16,7 +18,9 @@ export type {
 export {
 	ReadableFromSource,
 	ReadableFromAsyncSource,
+	LRU,
 	createStreamLine,
 	createLoadStream,
+	createLoadStreamBy,
 	createLoadStreamSync,
 };
