@@ -4,8 +4,9 @@ import { once } from 'events';
 import { PassThrough } from 'stream';
 import { basename, extname } from 'path';
 import { describe, it, type TestContext } from 'node:test';
-import { byLine, pipeStreamLine } from '../line';
-import createLoadStream from '../stream';
+import { byLine, pipeStreamLine, createStreamLine, ReadableFromSource, type IOptions } from '../line';
+import createLoadStream, { createLoadStreamBy } from '../stream';
+import { createStreamLineSync } from '../sync';
 
 /** 讓已寫入的資料排入逐行串流並完成回呼 */
 function flush()
@@ -125,6 +126,83 @@ describe(basename(__filename, extname(__filename)), () =>
 		await iterate;
 
 		t.assert.deepStrictEqual(received, ['alpha', 'beta'], '來源結束後迭代隨之結束');
+	});
+
+	describe('createLoadStreamBy：注入行串流工廠', () =>
+	{
+		it('範例：注入 async 工廠，長駐來源的 value 持續累積、完成回呼於收尾', async (t: TestContext) =>
+		{
+			const source = new PassThrough();
+
+			let callbackValue: string[] | undefined;
+			const stream = createLoadStreamBy<string[], PassThrough>(source, {
+				mapper: line => line.trim(),
+				callback(err, data)
+				{
+					callbackValue = data;
+				},
+			}, createStreamLine);
+
+			/** 模擬外部持續寫入；期間不呼叫 source.end() */
+			let n = 0;
+			const timer = setInterval(() => source.write(`ping ${++n}\n`), 5);
+
+			await new Promise(resolve => setTimeout(resolve, 40));
+			clearInterval(timer);
+
+			t.assert.ok((stream.value || []).length >= 2, '未結束前 value 持續累積');
+			t.assert.strictEqual(callbackValue, undefined, '未結束前完成回呼不觸發');
+
+			const closed = once(stream, 'close');
+			source.end();
+			await closed;
+
+			t.assert.deepStrictEqual(callbackValue, stream.value, '完成回呼交付與 value 相同的資料');
+		});
+
+		it('範例：注入自訂工廠，替換逐列處理管線', async (t: TestContext) =>
+		{
+			const source = new PassThrough();
+
+			/** 自訂工廠：在既有的逐列轉換之前加上行號前綴 */
+			function createLineNumberedStream(file: PassThrough, fn?: (data: string) => any, options?: IOptions)
+			{
+				let n = 0;
+
+				return pipeStreamLine(file, line => `${++n}. ${fn ? fn(line) : line}`, options);
+			}
+
+			const stream = createLoadStreamBy<string[], PassThrough>(source, {}, createLineNumberedStream);
+
+			source.write('alpha\n');
+			source.write('beta\n');
+			await flush();
+
+			t.assert.deepStrictEqual(stream.value, ['1. alpha', '2. beta'], '輸出行為由注入的工廠決定');
+		});
+
+		it('範例：注入 sync 工廠，長駐來源於建立當下即被拒絕', (t: TestContext) =>
+		{
+			t.assert.throws(() =>
+			{
+				// @ts-expect-error sync 工廠僅接受可同步驅動的入參 ILineInputSync
+				createLoadStreamBy(new PassThrough(), {}, createStreamLineSync);
+			}, {
+				message: /s\.pipeFrom\.run\(\) is not a function/,
+			});
+		});
+
+		it('範例：sync 工廠建立後需另行驅動，createLoadStreamSync 即為其公開包裝', (t: TestContext) =>
+		{
+			const stream = createLoadStreamBy(new ReadableFromSource(['alpha', 'beta']), {}, createStreamLineSync);
+
+			t.assert.strictEqual(stream.value, undefined, '建立不等於載入：未驅動前無資料');
+
+			/** 同步路徑的驅動入口；createLoadStreamSync 內部即以 finishLoadStreamSync 呼叫它 */
+			(stream.pipeFrom as any).run();
+
+			t.assert.deepStrictEqual(stream.value, ['alpha', 'beta'], '驅動後同步取得完整資料');
+		});
 	});
 
 });
