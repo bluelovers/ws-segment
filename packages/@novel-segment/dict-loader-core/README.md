@@ -9,6 +9,7 @@
 - hook 簽名為 `(line, self, runtime)`；`runtime` 於單次載入的各 hook 間共享，供續行 (Continuation) 判斷累積跨行狀態
 - 泛型 `TRuntime` 約束 hook 收到的 `runtime` 型別
 - 多種輸入來源：檔案路徑、任一 `Readable`、`AsyncGenerator`；sync 方法僅接受可同步驅動的來源
+- `valueRetention` 使 `value` 有界累積，長時間載入或大量內容也不會在記憶體塞滿項目
 
 ## 安裝 (Install)
 
@@ -85,6 +86,13 @@ await loader.load(createReadStream('./dict.txt'));
 loader.loadSync(new ReadableFromSource(['a', 'b']));
 ```
 
+### 有界保留
+
+```ts
+// value 逾 limit + buffer 時由最舊一端剪裁回 limit，僅保留最近的項目
+const recent = await loader.load('./dict.txt', { valueRetention: { limit: 10, buffer: 10 } });
+```
+
 ## API
 
 ### `LoaderClass.create<T, R, TRuntime>(options?)`
@@ -99,6 +107,7 @@ loader.loadSync(new ReadableFromSource(['a', 'b']));
 | `mapper` | `(line, self, runtime)` | 解析後逐行轉換 |
 | `filter` | `(line, self, runtime)` | 解析前過濾；回傳 `undefined`／`null` 可跳過該行 |
 | `runtime` | `TRuntime` | 注入本次載入的共享執行期狀態 |
+| `valueRetention` | `IBoundedOptions` | `value` 保留策略：達 `limit + buffer` 時由最舊一端剪裁回 `limit` |
 
 `parseLine` 回傳 `undefined` 時該行不單獨成組，可併入目前群組，用以處理續行。
 
@@ -117,4 +126,4 @@ loader.loadSync(new ReadableFromSource(['a', 'b']));
 
 ## 相關套件
 
-- [`@novel-segment/stream-loader-core`](../stream-loader-core) — 逐行串流 (Line Stream) 底層：`ReadableFromSource`、`ReadableFromAsyncSource` 與載入串流工廠
+- [`@novel-segment/stream-loader-core`](../stream-loader-core) — 逐行串流 (Line Stream) 底層：`ReadableFromSource`、`ReadableFromAsyncSource`、載入串流工廠與有界保留 (`LRU` / `valueRetention`)
