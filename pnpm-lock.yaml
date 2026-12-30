@@ -95,6 +95,9 @@ importers:
       n-readlines:
         specifier: ^3.4.1
         version: 3.4.1
+      ndjson-readablestream:
+        specifier: ^1.4.0
+        version: 1.4.0
       prettyuse:
         specifier: ^0.0.0
         version: 0.0.0
@@ -3756,6 +3759,9 @@ packages:
 
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
+
+  ndjson-readablestream@1.4.0:
+    resolution: {integrity: sha512-aufwPqwZzsS+NTekCJbHz8kJ6VlyeI8LD7owYSWm3cs4rx3CkY+J+DoD1af/ySLbc4ESJkESgJeMj1V4t3ZYPg==}
 
   negotiator@1.1.0:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
@@ -8886,6 +8892,8 @@ snapshots:
   napi-postinstall@0.3.4: {}
 
   natural-compare@1.4.0: {}
+
+  ndjson-readablestream@1.4.0: {}
 
   negotiator@1.1.0:
     dependencies:

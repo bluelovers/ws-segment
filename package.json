@@ -175,6 +175,7 @@
     "git-root2": "^2.0.3",
     "jest": "^30.5.2",
     "n-readlines": "^3.4.1",
+    "ndjson-readablestream": "^1.4.0",
     "prettyuse": "^0.0.0",
     "random-extra": "^7.0.0",
     "regexp-cjk": "^4.0.3",

@@ -93,6 +93,51 @@ loader.loadSync(new ReadableFromSource(['a', 'b']));
 const recent = await loader.load('./dict.txt', { valueRetention: { limit: 10, buffer: 10 } });
 ```
 
+### 與 ndjson-readablestream 串接
+
+需另行安裝 `ndjson-readablestream`。NDJSON 以換行分隔、且其 web 解讀以位元組為單位，故輸出須補換行並轉為 `Buffer`。
+
+```ts
+import { Readable, Transform } from 'stream';
+import readNDJSONStream from 'ndjson-readablestream';
+
+// 串接為 ndjson-readablestream：逐列序列化為 JSON，補上 NDJSON 所需的換行
+const stream = loader.loadStream('./dict.txt', {
+	mapper(line)
+	{
+		return `${JSON.stringify({ line })}\n`;
+	},
+});
+
+// 字串列轉為位元組
+const bytes = stream.pipe(new Transform({
+	transform(chunk, _enc, callback)
+	{
+		callback(null, Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)));
+	},
+}));
+
+// Node 與全域的 ReadableStream 型別定義不同，於邊界轉為全域型別
+for await (const obj of readNDJSONStream<{ line: string }>(Readable.toWeb(bytes) as unknown as ReadableStream))
+{
+	console.log(obj.line);
+}
+
+// 從 ndjson-readablestream 串接：以其解析結果作為載入來源
+const ndjson = '{"line":"a"}\n{"line":"b"}\n';
+const webStream = Readable.toWeb(Readable.from([Buffer.from(ndjson)])) as unknown as ReadableStream;
+
+async function* lines()
+{
+	for await (const obj of readNDJSONStream<{ line: string }>(webStream))
+	{
+		yield JSON.stringify(obj);
+	}
+}
+
+await loader.load(lines());
+```
+
 ## API
 
 ### `LoaderClass.create<T, R, TRuntime>(options?)`
