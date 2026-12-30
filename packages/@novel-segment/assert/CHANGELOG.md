@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/assert@2.0.1...@novel-segment/assert@2.0.2) (2026-12-30)
+
+
+
+### 🚨　Tests
+
+* **assert:** 將測試框架從 Jest 遷移至 Node.js 原生測試執行器 ([b664878](https://github.com/bluelovers/ws-segment/commit/b664878c016e63f15c4a6d1eb33cf1bdd5e81de8))
+
+
 ## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/assert@2.0.0...@novel-segment/assert@2.0.1) (2026-12-28)
 
 

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loader-stopword@2.0.0...@novel-segment/loader-stopword@2.0.1) (2026-12-30)
+
+
+
+### 🛠　Build System
+
+* **deps:** 將測試框架從 Jest 遷移至 Node.js 原生測試執行器 ([6c5ee40](https://github.com/bluelovers/ws-segment/commit/6c5ee4000322e89c23dabd60bd8025841d7fbf11))
+
+
 # [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/loader-stopword@1.0.37...@novel-segment/loader-stopword@2.0.0) (2026-12-28)
 
 

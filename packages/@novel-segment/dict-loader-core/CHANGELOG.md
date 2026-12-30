@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/dict-loader-core@2.0.0...@novel-segment/dict-loader-core@2.0.1) (2026-12-30)
+
+
+
+### ✨　Features
+
+* **loader:** 整合有界保留策略至串流與字典載入器 ([7fe8310](https://github.com/bluelovers/ws-segment/commit/7fe83101ca4e6a0c79f2d3e54ee54b8c35dfe277))
+
+
+### 📚　Documentation
+
+* **readme:** 更新載入器與串流核心的說明文件以支援有界保留功能 ([516f452](https://github.com/bluelovers/ws-segment/commit/516f452a5e4c03f3f4cba39a4108e14bbe6bac0a))
+
+
+### 🚨　Tests
+
+* **dict-loader-core:** 新增範例測試與初始化優化 ([965a2c2](https://github.com/bluelovers/ws-segment/commit/965a2c2e046236d25cacf2714eb21ca712a33824))
+
+
+### 🛠　Build System
+
+* update build ([be94d71](https://github.com/bluelovers/ws-segment/commit/be94d713dc8f820c4e3116b57b2f7ec9827d3647))
+
+
+### ♻️　Chores
+
+* **config:** 重新整理套件關鍵字配置 ([24acd0c](https://github.com/bluelovers/ws-segment/commit/24acd0c0655ea7d5f825f9fcfcd5a49750760380))
+
+
 # [2.0.0](https://github.com/bluelovers/ws-segment/compare/@novel-segment/dict-loader-core@1.0.36...@novel-segment/dict-loader-core@2.0.0) (2026-12-28)
 
 

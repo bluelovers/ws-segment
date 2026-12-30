@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/loader-line",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "",
   "homepage": "https://github.com/bluelovers/ws-segment/tree/master/packages/@novel-segment/loader-line#readme",
   "bugs": {
@@ -44,7 +44,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/dict-loader-core": "^2.0.0",
+    "@novel-segment/dict-loader-core": "^2.0.1",
     "tslib": ">=2"
   },
   "publishConfig": {

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.0.91](https://github.com/bluelovers/ws-segment/compare/@novel-segment/api-server@1.0.90...@novel-segment/api-server@1.0.91) (2026-12-30)
+
+
+
+### ♻️　Chores
+
+* **config:** 重新整理套件關鍵字配置 ([24acd0c](https://github.com/bluelovers/ws-segment/commit/24acd0c0655ea7d5f825f9fcfcd5a49750760380))
+
+
 ## [1.0.90](https://github.com/bluelovers/ws-segment/compare/@novel-segment/api-server@1.0.89...@novel-segment/api-server@1.0.90) (2026-12-28)
 
 

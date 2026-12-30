@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/dict-loader-core",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Base loader class for dictionary files with line parsing, filtering and sync/async loading",
   "keywords": [
     "dictionary",
@@ -52,7 +52,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/stream-loader-core": "^2.0.0",
+    "@novel-segment/stream-loader-core": "^2.0.1",
     "bluebird": "^3.7.2",
     "core-decorators": "^0.20.0",
     "crlf-normalize": "^1.0.26",

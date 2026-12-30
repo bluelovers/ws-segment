@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/table-synonym",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "",
   "keywords": [
     "NLP",
@@ -128,9 +128,9 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/table-core-abstract": "^2.0.1",
-    "@novel-segment/table-synonym-pangu": "^2.0.1",
-    "@novel-segment/types": "^2.0.1"
+    "@novel-segment/table-core-abstract": "^2.0.2",
+    "@novel-segment/table-synonym-pangu": "^2.0.2",
+    "@novel-segment/types": "^2.0.2"
   },
   "publishConfig": {
     "access": "public"

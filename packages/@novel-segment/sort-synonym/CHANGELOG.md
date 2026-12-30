@@ -3,6 +3,21 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/sort-synonym@2.0.1...@novel-segment/sort-synonym@2.0.2) (2026-12-30)
+
+
+
+### 🛠　Build System
+
+* update build ([be94d71](https://github.com/bluelovers/ws-segment/commit/be94d713dc8f820c4e3116b57b2f7ec9827d3647))
+* **deps:** 將測試框架從 Jest 遷移至 Node.js 原生測試執行器 ([6c5ee40](https://github.com/bluelovers/ws-segment/commit/6c5ee4000322e89c23dabd60bd8025841d7fbf11))
+
+
+### 🔖　Miscellaneous
+
+* . ([441621c](https://github.com/bluelovers/ws-segment/commit/441621cf5cd42128496c479e3eab2735e8af636f))
+
+
 ## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/sort-synonym@2.0.0...@novel-segment/sort-synonym@2.0.1) (2026-12-28)
 
 
