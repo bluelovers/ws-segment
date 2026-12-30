@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stream-loader-core@2.0.1...@novel-segment/stream-loader-core@2.0.2) (2026-12-30)
+
+
+
+### 📚　Documentation
+
+* **stream-loader-core:** 新增持續讀取日誌 (Tail) 的使用範例與測試 ([1ea4140](https://github.com/bluelovers/ws-segment/commit/1ea41405743d5c5c0808c8ec23fc70f0ce3e5a8f))
+
+
 ## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stream-loader-core@2.0.0...@novel-segment/stream-loader-core@2.0.1) (2026-12-30)
 
 

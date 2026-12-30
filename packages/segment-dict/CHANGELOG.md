@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [3.0.4](https://github.com/bluelovers/ws-segment/compare/segment-dict@3.0.3...segment-dict@3.0.4) (2026-12-30)
+
+
+
+### ♻️　Chores
+
+* sync version ([a3e4b45](https://github.com/bluelovers/ws-segment/commit/a3e4b451abf125bba579f664dfe75239ed85ab6c))
+
+
 ## [3.0.3](https://github.com/bluelovers/ws-segment/compare/segment-dict@3.0.2...segment-dict@3.0.3) (2026-12-30)
 
 
