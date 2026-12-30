@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.3](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stream-loader-core@2.0.2...@novel-segment/stream-loader-core@2.0.3) (2026-12-30)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([004dd01](https://github.com/bluelovers/ws-segment/commit/004dd0175d86b20f086b73ec94d3d64a9e8044dd))
+
+
 ## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stream-loader-core@2.0.1...@novel-segment/stream-loader-core@2.0.2) (2026-12-30)
 
 

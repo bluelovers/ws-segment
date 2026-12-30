@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/table-stopword",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "",
   "keywords": [
     "NLP",
@@ -128,8 +128,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/table-core-abstract": "^2.0.4",
-    "@novel-segment/table-line": "^2.0.4",
+    "@novel-segment/table-core-abstract": "^2.0.5",
+    "@novel-segment/table-line": "^2.0.5",
     "@novel-segment/types": "^2.0.2",
     "ts-type": "^3.0.24"
   },

@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/loaders",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "",
   "homepage": "https://github.com/bluelovers/ws-segment/tree/master/packages/@novel-segment/loaders#readme",
   "bugs": {
@@ -43,10 +43,10 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/dict-loader-core": "^2.0.3",
-    "@novel-segment/loader-line": "^2.0.3",
-    "@novel-segment/loader-stopword": "^2.0.3",
-    "@novel-segment/stream-loader-core": "^2.0.2",
+    "@novel-segment/dict-loader-core": "^2.0.4",
+    "@novel-segment/loader-line": "^2.0.4",
+    "@novel-segment/loader-stopword": "^2.0.4",
+    "@novel-segment/stream-loader-core": "^2.0.3",
     "@novel-segment/types": "^2.0.2",
     "tslib": ">=2"
   },

@@ -1,6 +1,6 @@
 {
   "name": "segment-dict",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "description": "novel-segment segment data",
   "keywords": [
     "NLP",
@@ -105,13 +105,13 @@
   "dependencies": {
     "@bluelovers/fast-glob": "^3.0.4",
     "@bluelovers/string-natural-compare": "^2.0.17",
-    "@novel-segment/dict-loader-core": "^2.0.3",
-    "@novel-segment/loader-line": "^2.0.3",
-    "@novel-segment/loader-stopword": "^2.0.3",
-    "@novel-segment/loaders": "^2.0.4",
-    "@novel-segment/stream-loader-core": "^2.0.2",
+    "@novel-segment/dict-loader-core": "^2.0.4",
+    "@novel-segment/loader-line": "^2.0.4",
+    "@novel-segment/loader-stopword": "^2.0.4",
+    "@novel-segment/loaders": "^2.0.5",
+    "@novel-segment/stream-loader-core": "^2.0.3",
     "@novel-segment/util": "^2.0.1",
-    "@novel-segment/util-compare": "^2.0.4",
+    "@novel-segment/util-compare": "^2.0.5",
     "bluebird": "^3.7.2",
     "core-decorators": "^0.20.0",
     "crlf-normalize": "^1.0.26",
@@ -119,8 +119,8 @@
   },
   "devDependencies": {
     "@novel-segment/postag": "^2.0.1",
-    "@novel-segment/sort-dict-table": "^2.0.4",
-    "@novel-segment/sort-synonym": "^2.0.4",
+    "@novel-segment/sort-dict-table": "^2.0.5",
+    "@novel-segment/sort-synonym": "^2.0.5",
     "fast-glob": "^3.3.3"
   },
   "gitHead": "b53ee34cb7a1abaf060f872ed0030effdc50e1ec"

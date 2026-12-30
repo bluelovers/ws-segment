@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/util-compare",
-  "version": "2.0.4",
+  "version": "2.0.5",
   "description": "",
   "keywords": [
     "NLP",
@@ -134,8 +134,8 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/loader-line": "^2.0.3",
-    "@novel-segment/loaders": "^2.0.4",
+    "@novel-segment/loader-line": "^2.0.4",
+    "@novel-segment/loaders": "^2.0.5",
     "array-hyper-unique": "^2.1.10",
     "bluebird": "^3.7.2"
   },
