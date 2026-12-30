@@ -55,6 +55,35 @@ lru.set('key', 'value');
 lru.get('key');
 ```
 
+### 持續讀取日誌 (Tail)
+
+`tail` 與 `@logdna/tail-file` 皆可作為長駐來源串入載入串流，搭配 `valueRetention` 使記憶體有界；兩者皆需自行安裝。
+
+```ts
+import { PassThrough } from 'stream';
+import { Tail } from 'tail';
+import TailFile from '@logdna/tail-file';
+import { createLoadStream } from '@novel-segment/stream-loader-core';
+
+const valueRetention = { limit: 10, buffer: 10 };
+
+// tail：以 line 事件寫入中繼串流；follow 為 true 時，檔案被移動或重建後會重新追蹤
+const source = new PassThrough();
+const tailStream = createLoadStream<string[]>(source, { valueRetention });
+
+const tail = new Tail('./server.log', { follow: true, nLines: 5 });
+tail.on('line', line => source.write(`${line}\n`));
+// 收尾：tail.unwatch(); source.end();
+
+// @logdna/tail-file：本身即為可讀串流，直接作為載入來源
+// startPos 0 自檔首讀取；輪詢會處理重建與截斷
+const tailFile = new TailFile('./server.log', { encoding: 'utf8', startPos: 0 });
+const tailFileStream = createLoadStream<string[]>(tailFile, { valueRetention });
+
+await tailFile.start();
+// 收尾：持續消耗至 await tailFile.quit()，優雅關閉並釋放檔案資源
+```
+
 ## API
 
 ### 串流工廠 (Stream Factory)
