@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/table-core-abstract",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "",
   "keywords": [
     "NLP",
@@ -128,7 +128,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/loaders": "^2.0.2",
+    "@novel-segment/loaders": "^2.0.3",
     "@novel-segment/types": "^2.0.2",
     "lodash": "^4.18.1",
     "ts-type": "^3.0.24"

@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/dict-loader-core",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Base loader class for dictionary files with line parsing, filtering and sync/async loading",
   "keywords": [
     "dictionary",

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/dict-loader-core@2.0.1...@novel-segment/dict-loader-core@2.0.2) (2026-12-30)
+
+
+
+### 📚　Documentation
+
+* **dict-loader-core:** 新增與 ndjson-readablestream 串接的使用範例 ([986489b](https://github.com/bluelovers/ws-segment/commit/986489b1580bf5c2e801a07d36d473c7b3083c5c))
+
+
 ## [2.0.1](https://github.com/bluelovers/ws-segment/compare/@novel-segment/dict-loader-core@2.0.0...@novel-segment/dict-loader-core@2.0.1) (2026-12-30)
 
 

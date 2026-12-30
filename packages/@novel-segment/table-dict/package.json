@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/table-dict",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "",
   "keywords": [
     "NLP",
@@ -129,8 +129,8 @@
   },
   "dependencies": {
     "@lazy-cjk/zh-table-list": "^2.0.3",
-    "@novel-segment/loaders": "^2.0.2",
-    "@novel-segment/table-core-abstract": "^2.0.2",
+    "@novel-segment/loaders": "^2.0.3",
+    "@novel-segment/table-core-abstract": "^2.0.3",
     "@novel-segment/types": "^2.0.2"
   },
   "publishConfig": {

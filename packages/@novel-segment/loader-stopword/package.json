@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/loader-stopword",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "",
   "homepage": "https://github.com/bluelovers/ws-segment/tree/master/packages/@novel-segment/loader-stopword#readme",
   "bugs": {
@@ -44,7 +44,7 @@
     "tsc:showConfig": "ynpx get-current-tsconfig -p"
   },
   "dependencies": {
-    "@novel-segment/dict-loader-core": "^2.0.1",
+    "@novel-segment/dict-loader-core": "^2.0.2",
     "tslib": ">=2"
   },
   "publishConfig": {
