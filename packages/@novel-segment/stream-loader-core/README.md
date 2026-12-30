@@ -84,6 +84,11 @@ await tailFile.start();
 // 收尾：持續消耗至 await tailFile.quit()，優雅關閉並釋放檔案資源
 ```
 
+> [!NOTE]
+> **檔案閒置 (Idle) 的注意事項**：兩個工具預設皆自檔案結尾 (EOF) 開始追蹤，檔案閒置、沒有新寫入時不會產出任何列，等待新列的程式會一直等不到資料。
+> 需要既有內容時，`tail` 以 `nLines`（或 `fromBeginning`）指定起始位置，`@logdna/tail-file` 則以 `startPos: 0`。
+> 若日誌可能長期無活動，等待新列的邏輯應設逾時並優雅跳過，而非無限期等待或直接失敗。
+
 ## API
 
 ### 串流工廠 (Stream Factory)
