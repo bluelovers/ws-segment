@@ -9,7 +9,7 @@
 import { crlf } from 'crlf-normalize';
 import { chalkByConsole, console } from 'debug-color2';
 import { ITSValueOrArrayMaybeReadonly } from 'ts-type/lib/type/base';
-import { IStylesColorNames } from 'debug-color2/lib/styles';
+import { IStylesColorNames } from 'debug-color2/lib/types';
 import { diffChars } from 'diff';
 import { cn2tw_min } from '@lazy-cjk/zh-convert/min';
 import { IWord } from '@novel-segment/types';
