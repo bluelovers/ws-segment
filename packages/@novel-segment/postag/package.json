@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "ts-enum-util": "^4.1.0",
-    "ts-type": "^3.0.24",
+    "ts-type": "^3.0.29",
     "tslib": ">=2"
   },
   "publishConfig": {

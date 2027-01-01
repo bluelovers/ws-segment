@@ -128,7 +128,7 @@
   },
   "dependencies": {
     "@novel-segment/types": "^2.0.2",
-    "ts-type": "^3.0.24"
+    "ts-type": "^3.0.29"
   },
   "publishConfig": {
     "access": "public"
