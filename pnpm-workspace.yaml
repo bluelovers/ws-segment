@@ -30,6 +30,8 @@ minimumReleaseAgeExclude:
   - random-extra
   - undici-types
 
+minimumReleaseAge: 0
+
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
