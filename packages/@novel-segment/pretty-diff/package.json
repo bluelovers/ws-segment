@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/pretty-diff",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "",
   "keywords": [
     "NLP",
@@ -128,7 +128,7 @@
   },
   "dependencies": {
     "@lazy-cjk/zh-convert": "^2.0.1",
-    "@novel-segment/stringify": "^2.0.2",
+    "@novel-segment/stringify": "^2.0.3",
     "@novel-segment/types": "^2.0.2",
     "crlf-normalize": "^1.0.26",
     "debug-color2": "^3.0.2",

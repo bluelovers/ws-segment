@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.3](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stringify@2.0.2...@novel-segment/stringify@2.0.3) (2027-01-01)
+
+
+
+### 🛠　Build System
+
+* **deps:** 更新多個依賴套件版本 ([c000a35](https://github.com/bluelovers/ws-segment/commit/c000a351687465d3123ccb7f067282eeb85165a2))
+
+
 ## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/stringify@2.0.1...@novel-segment/stringify@2.0.2) (2026-12-30)
 
 

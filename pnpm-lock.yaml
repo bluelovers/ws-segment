@@ -324,7 +324,7 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(ts-toolbelt@9.6.0)
       '@novel-segment/stringify':
-        specifier: ^2.0.2
+        specifier: ^2.0.3
         version: link:../stringify
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -406,10 +406,10 @@ importers:
   packages/@novel-segment/table-blacklist:
     dependencies:
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-core-abstract
       '@novel-segment/table-line':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-line
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -442,7 +442,7 @@ importers:
         specifier: ^2.0.5
         version: link:../loaders
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-core-abstract
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -454,7 +454,7 @@ importers:
         specifier: ^2.0.4
         version: link:../loader-line
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-core-abstract
       lodash:
         specifier: ^4.18.1
@@ -463,10 +463,10 @@ importers:
   packages/@novel-segment/table-stopword:
     dependencies:
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-core-abstract
       '@novel-segment/table-line':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-line
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -478,10 +478,10 @@ importers:
   packages/@novel-segment/table-synonym:
     dependencies:
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-core-abstract
       '@novel-segment/table-synonym-pangu':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-synonym-pangu
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -490,7 +490,7 @@ importers:
   packages/@novel-segment/table-synonym-pangu:
     dependencies:
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../table-core-abstract
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -525,25 +525,25 @@ importers:
         specifier: ^2.0.3
         version: 2.0.3(ts-toolbelt@9.6.0)
       '@novel-segment/postag':
-        specifier: ^2.0.1
+        specifier: ^2.0.2
         version: link:../@novel-segment/postag
       '@novel-segment/stringify':
-        specifier: ^2.0.2
+        specifier: ^2.0.3
         version: link:../@novel-segment/stringify
       '@novel-segment/table-blacklist':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../@novel-segment/table-blacklist
       '@novel-segment/table-core-abstract':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../@novel-segment/table-core-abstract
       '@novel-segment/table-dict':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../@novel-segment/table-dict
       '@novel-segment/table-stopword':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../@novel-segment/table-stopword
       '@novel-segment/table-synonym':
-        specifier: ^2.0.5
+        specifier: ^2.0.6
         version: link:../@novel-segment/table-synonym
       '@novel-segment/types':
         specifier: ^2.0.2
@@ -573,7 +573,7 @@ importers:
         specifier: ^4.0.3
         version: 4.0.3(ts-toolbelt@9.6.0)
       segment-dict:
-        specifier: ^3.0.5
+        specifier: ^3.0.6
         version: link:../segment-dict
       sort-object-keys2:
         specifier: ^3.0.10
@@ -673,7 +673,7 @@ importers:
         specifier: ^4.18.1
         version: 4.18.1
       novel-segment:
-        specifier: ^3.0.5
+        specifier: ^3.0.6
         version: link:../novel-segment
       pkg-up:
         specifier: <4 >=3.1.0
@@ -764,7 +764,7 @@ importers:
         version: 2.8.1
     devDependencies:
       '@novel-segment/postag':
-        specifier: ^2.0.1
+        specifier: ^2.0.2
         version: link:../@novel-segment/postag
       '@novel-segment/sort-dict-table':
         specifier: ^2.0.5

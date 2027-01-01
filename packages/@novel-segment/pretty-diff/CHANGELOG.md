@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.3](https://github.com/bluelovers/ws-segment/compare/@novel-segment/pretty-diff@2.0.2...@novel-segment/pretty-diff@2.0.3) (2027-01-01)
+
+
+
+### 🐛　Bug Fixes
+
+* **@novel-segment/pretty-diff:** 修正 debug-color2 類型導入路徑 ([5b9980f](https://github.com/bluelovers/ws-segment/commit/5b9980fe5328b626869e6bc4e23f71a62f470458))
+
+
+### 🚨　Tests
+
+* **@novel-segment/pretty-diff:** 新增單元測試 ([ca9a999](https://github.com/bluelovers/ws-segment/commit/ca9a9997335e8f67d457ee1ae2cf4de43fc75215))
+
+
+### 🛠　Build System
+
+* **deps:** 更新多個依賴套件版本 ([c000a35](https://github.com/bluelovers/ws-segment/commit/c000a351687465d3123ccb7f067282eeb85165a2))
+
+
 ## [2.0.2](https://github.com/bluelovers/ws-segment/compare/@novel-segment/pretty-diff@2.0.1...@novel-segment/pretty-diff@2.0.2) (2026-12-30)
 
 
