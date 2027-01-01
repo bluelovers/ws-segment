@@ -1,0 +1,34 @@
+exports[`diff_log > keeps both removed and added segments when text differs 1`] = `
+"\\u001b[90mab\\u001b[39m\\u001b[31mc\\u001b[39m\\u001b[32md\\u001b[39m"
+`;
+
+exports[`diff_log > returns the source text unchanged when both sides match 1`] = `
+"\\u001b[90msame text\\u001b[39m"
+`;
+
+exports[`printPrettyDiff > derives text_new2 via simplified-to-traditional conversion 1`] = `
+{
+  "text_old": "汉字",
+  "text_new": "汉字",
+  "changed": false,
+  "text_new2": "漢字"
+}
+`;
+
+exports[`printPrettyDiff > reports change for different input 1`] = `
+{
+  "text_old": "hello",
+  "text_new": "world",
+  "changed": true,
+  "text_new2": "world"
+}
+`;
+
+exports[`printPrettyDiff > reports no change for identical input 1`] = `
+{
+  "text_old": "hello",
+  "text_new": "hello",
+  "changed": false,
+  "text_new2": "hello"
+}
+`;
