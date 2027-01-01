@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/table-line",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "description": "原版 node-segment 的格式",
   "keywords": [
     "NLP",
@@ -129,7 +129,7 @@
   },
   "dependencies": {
     "@novel-segment/loader-line": "^2.0.4",
-    "@novel-segment/table-core-abstract": "^2.0.6",
+    "@novel-segment/table-core-abstract": "^2.0.7",
     "lodash": "^4.18.1"
   },
   "publishConfig": {

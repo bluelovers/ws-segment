@@ -178,3 +178,7 @@ openspec/
 !/README.md
 !/CHANGELOG.md
 
+src/index.js
+src/index.js.map
+src/**/*.map
+

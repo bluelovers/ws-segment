@@ -275,3 +275,8 @@ test/temp*/
 !__root-core.d.mts
 !__root-core.d.ts
 !__root-core.ts
+
+src/index.js
+src/index.js.map
+src/**/*.map
+

@@ -3,6 +3,15 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.4](https://github.com/bluelovers/ws-segment/compare/@novel-segment/pretty-diff@2.0.3...@novel-segment/pretty-diff@2.0.4) (2027-01-01)
+
+
+
+### 🔖　Miscellaneous
+
+* . ([c3f737d](https://github.com/bluelovers/ws-segment/commit/c3f737dc0ae62134519130873bd49ffd3b7b86d1))
+
+
 ## [2.0.3](https://github.com/bluelovers/ws-segment/compare/@novel-segment/pretty-diff@2.0.2...@novel-segment/pretty-diff@2.0.3) (2027-01-01)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "@novel-segment/sort-synonym",
-  "version": "2.0.5",
+  "version": "2.0.6",
   "description": "",
   "keywords": [
     "NLP",
@@ -130,7 +130,7 @@
     "@novel-segment/loader-line": "^2.0.4",
     "@novel-segment/types": "^2.0.2",
     "@novel-segment/util": "^2.0.1",
-    "@novel-segment/util-compare": "^2.0.5",
+    "@novel-segment/util-compare": "^2.0.6",
     "array-hyper-unique": "^2.1.10"
   },
   "publishConfig": {
